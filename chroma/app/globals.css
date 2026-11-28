@@ -1067,3 +1067,27 @@ a:hover{text-decoration-color:var(--ac)}
 *,*::before,*::after{border-radius:0!important}
 .thm .sw,.thm .sw *{border-radius:99px!important}
 .mi,.mib{clip-path:none}
+
+/* ---- boot screen + status line ---- */
+.boot{position:fixed;inset:0;z-index:2147483500;background:var(--bg);display:grid;align-content:start;padding:8vh 6vw;cursor:pointer}
+.boot pre{margin:0;font:500 13px/1.7 var(--mono);color:var(--ink);letter-spacing:-.02em;white-space:pre-wrap}
+.boot .cur{color:var(--ac);animation:blink 1s steps(1) infinite}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:400;display:flex;gap:22px;align-items:center;height:26px;padding:0 16px;background:var(--bg);border-top:1px solid var(--gb);font:500 10px/1 var(--mono);letter-spacing:0;color:var(--mu);white-space:nowrap;overflow:hidden}
+.sbar span:first-child{color:var(--ac)}
+.sbar .sb-r{margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.sbar .sb-m{display:none}}
+body{padding-bottom:26px}
+
+/* ---- numbered nav, mono clock, images that start as raw monochrome ---- */
+nav .nl{counter-reset:nv}
+nav .nl a:not(.pill):before{counter-increment:nv;content:"0" counter(nv) " ";color:var(--ac)}
+.h3m h1{font-family:var(--mono);font-weight:500;letter-spacing:-.1em;opacity:1;color:var(--ink)}
+.h3m h1 .cl{color:var(--ac)}
+.fl2 i,.mi img,.cc img,.wkt img,.pdd img,.pg .it{filter:grayscale(1) contrast(1.25) brightness(.92);transition:filter .35s ease}
+.cw:hover .fl2 i,.mi:hover img,.cc:hover img,.wkt:hover img,.pg .it:hover{filter:none}
+.fl2 i{box-shadow:0 0 0 1px var(--gb)}
+.ch h3{font-family:var(--mono);font-weight:500;letter-spacing:-.04em;font-size:15px}
+.ch .rk{font-family:var(--mono);color:var(--ac);margin-right:8px}
+.open b{font-family:var(--mono);font-weight:500}
+.open b:before{content:"[ "}.open b:after{content:" ]"}
+footer.w{border-top:1px solid var(--gb);padding-top:14px;font-size:11px}
