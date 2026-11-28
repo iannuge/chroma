@@ -209,7 +209,7 @@ export default function Home() {
           <div className="hd">
             <h2 style={{ margin: 0 }}>choose a direction</h2>
             <p className="mu" style={{ margin: 0 }}>
-              one of these will guide the tee. vote for your favorites, add to other people's clusters, or start your own.
+              one of these will guide the tee. vote for your favorites, add to a cluster, or start your own.
             </p>
           </div>
           <Notice />
