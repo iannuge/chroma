@@ -36,7 +36,7 @@ export default function Aberration() {
       ty += (my - ty) * 0.05
 
       const energy = Math.min(1, Math.abs(vel) / 36)
-      const amt = 1.3 + Math.sin(t / 1900) * 0.3 + energy * 3.4
+      const amt = 2.8 + Math.sin(t / 1900) * 0.3 + energy * 3.4
       const px = tx * 2.4
       const py = ty * 1.8
 
@@ -45,7 +45,7 @@ export default function Aberration() {
       b.setAttribute('dx', (amt + px).toFixed(2))
       b.setAttribute('dy', (py + vel * 0.015).toFixed(2))
 
-      const cx = +(0.75 + energy * 1.7 + Math.abs(tx) * 0.5).toFixed(2)
+      const cx = +(1.4 + energy * 1.7 + Math.abs(tx) * 0.5).toFixed(2)
       const cy = +(ty * 0.6).toFixed(2)
       if (Math.abs(cx - lastX) > 0.02 || Math.abs(cy - lastY) > 0.02) {
         root.style.setProperty('--cx', cx)
