@@ -96,7 +96,7 @@ function Row({ c, n, top }) {
   const thumbs = c.items.slice(0, 4)
   return (
     <li
-      className={'row' + (top ? ' top' : '')}
+      className={'row' + (top ? ' lead' : '')}
       data-flip={c.id}
       onClick={(e) => {
         if (e.target.closest('button,a')) return

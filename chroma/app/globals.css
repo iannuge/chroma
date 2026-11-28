@@ -1110,7 +1110,7 @@ input[type=text],input[type=email],textarea{background:transparent;border:1px so
 .row{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:20px;align-items:center;padding:20px;border-top:1px solid var(--rule);cursor:pointer;transition:background .12s}
 .row:hover{background:var(--gl)}
 .rn{font:500 12px/1 var(--ocr);color:var(--mu)}
-.row.top .rn{color:var(--ac)}
+.row.lead .rn{color:var(--ac)}
 .rt h3{margin:0 0 8px;font:700 clamp(26px,4.6vw,64px)/.95 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.075em}
 .rt h3 a{text-decoration:none}
 .rt .mu{font-size:11px}
