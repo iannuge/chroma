@@ -1111,3 +1111,11 @@ nav a.brand,.brand{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-
 :root[data-theme="light"]{--scan:repeating-linear-gradient(0deg,rgba(20,21,15,.08) 0 1px,transparent 1px 4px)}
 body{background-image:var(--scan);background-attachment:fixed}
 .sbar,.boot{background-image:var(--scan)}
+
+/* scanlines back over the whole page; the moodboard (cluster cards, tiles, lightbox) is lifted above them */
+body{background-image:none}
+.sbar,.boot{background-image:none}
+body:after{z-index:350;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.5}
+:root[data-theme="light"] body:after{opacity:.22}
+.sbar{z-index:340}
+.cw,.mi{z-index:360}
