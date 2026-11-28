@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useMemo, useRef, useState } from 'react'
+import Marquee from '../components/Marquee'
 import HeroClock from '../components/HeroClock'
 import TeeHero from '../components/TeeHero'
 import VoteBox from '../components/VoteBox'
@@ -190,19 +191,44 @@ export default function Home() {
   return (
     <>
       <div className="hero3">
-        <TeeHero />
-        <div className="h3m">
-          <p className="mu">
-            [drop {String(drop ? drop.number : 0).padStart(2, '0')}: {drop ? drop.theme : 'genesis'}]
-          </p>
-          <HeroClock target={drop ? drop.next_iteration_at : null} />
-          <p className="mu">until clusters are chosen</p>
-          <div className="cta g one">{pre}</div>
+        <div className="hwin">
+          <div className="hwt">
+            <span>chroma_tee.pxl</span>
+            <span className="mu">
+              drop {String(drop ? drop.number : 0).padStart(2, '0')}
+              {drop && drop.theme ? ' · ' + drop.theme : ''}
+            </span>
+            <span aria-hidden="true">[x]</span>
+          </div>
+          <div className="hwtabs">
+            <span>
+              <i className="on" />
+              claimed <b>{String(claimed).padStart(2, '0')}</b>
+            </span>
+            <span>
+              <i />
+              open <b>{String(Math.max(0, goal - claimed)).padStart(2, '0')}</b>
+            </span>
+            <span>
+              <i />
+              clusters <b>{String(clusters.length).padStart(2, '0')}</b>
+            </span>
+          </div>
+          <div className="hwb">
+            <TeeHero />
+          </div>
+          <div className="h3m">
+            <HeroClock target={drop ? drop.next_iteration_at : null} />
+            <p className="mu">until clusters are chosen</p>
+            <div className="cta g one">{pre}</div>
+          </div>
         </div>
         <a className="dn mu" href="#board" aria-label="Jump to the moodboard">
           choose a direction ↓
         </a>
       </div>
+
+      <Marquee />
 
       <section id="board">
         <div className="w" ref={siftRef}>
