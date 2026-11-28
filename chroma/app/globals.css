@@ -1023,8 +1023,8 @@ input,textarea,select,.cmf textarea,.cform textarea{border-radius:14px}
 body{background:var(--bg);font-weight:500;letter-spacing:-.03em}
 body:before{background:none}
 /* scanlines + film grain over everything, never blocking clicks */
-body:after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
-background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body:after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.3;mix-blend-mode:overlay;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root[data-theme="light"] body:after{opacity:.22}
 @media(prefers-reduced-motion:reduce){body:after{opacity:.25}}
 /* the glows go; the spec grid stays */
@@ -1079,15 +1079,14 @@ a:hover{text-decoration-color:var(--ac)}
 body{padding-bottom:26px}
 
 /* ---- numbered nav, mono clock, images that start as raw monochrome ---- */
-nav .nl{counter-reset:nv}
-nav .nl a:not(.pill):before{counter-increment:nv;content:"0" counter(nv) " ";color:var(--ac)}
 .h3m h1{font-family:var(--mono);font-weight:500;letter-spacing:-.1em;opacity:1;color:var(--ink)}
 .h3m h1 .cl{color:var(--ac)}
-.fl2 i,.mi img,.cc img,.wkt img,.pdd img,.pg .it{filter:grayscale(1) contrast(1.25) brightness(.92);transition:filter .35s ease}
-.cw:hover .fl2 i,.mi:hover img,.cc:hover img,.wkt:hover img,.pg .it:hover{filter:none}
 .fl2 i{box-shadow:0 0 0 1px var(--gb)}
 .ch h3{font-family:var(--mono);font-weight:500;letter-spacing:-.04em;font-size:15px}
 .ch .rk{font-family:var(--mono);color:var(--ac);margin-right:8px}
 .open b{font-family:var(--mono);font-weight:500}
 .open b:before{content:"[ "}.open b:after{content:" ]"}
 footer.w{border-top:1px solid var(--gb);padding-top:14px;font-size:11px}
+
+/* clusters, popups and captions had their own !important radii: square them too */
+.cw.cd,.cw.cd *,.cc,.cc *,.cap,.ncw .ncp,.ncw .ncp *,.fl2,.fl2 i,.cen,.oii{border-radius:0!important}
