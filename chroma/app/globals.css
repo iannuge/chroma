@@ -1105,3 +1105,9 @@ footer.w{border-top:1px solid var(--gb);padding-top:14px;font-size:11px}
 /* helvetica a touch heavier; the wordmark goes back to helvetica */
 body{font-weight:600}
 nav a.brand,.brand{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.06em}
+
+/* scanlines live in the page itself (behind everything), so cards' images and the moodboard stay clean */
+:root{--scan:repeating-linear-gradient(0deg,rgba(220,223,210,.07) 0 1px,transparent 1px 4px)}
+:root[data-theme="light"]{--scan:repeating-linear-gradient(0deg,rgba(20,21,15,.08) 0 1px,transparent 1px 4px)}
+body{background-image:var(--scan);background-attachment:fixed}
+.sbar,.boot{background-image:var(--scan)}
