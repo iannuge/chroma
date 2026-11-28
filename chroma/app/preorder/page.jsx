@@ -66,7 +66,7 @@ export default function ClaimShirt() {
         </div>
         {confirmForfeit ? (
           <div className="clf">
-            <span className="mu">give up your spot? it goes to the next person on the waitlist.</span>
+            <span className="mu">{full ? 'give up your spot? it goes to the next person on the waitlist.' : 'give up your spot? it opens back up for someone else.'}</span>
             <div className="row2">
               <button className="pill" onClick={() => run(forfeitClaim)} disabled={busy}>
                 yes, forfeit
@@ -160,7 +160,7 @@ export default function ClaimShirt() {
               <i style={{ width: pct + '%' }} />
             </div>
             <span className="mu">
-              {claimed} of {goal} claimed{waiting > 0 ? ' · ' + waiting + ' on the waitlist' : ''}
+              {claimed} of {goal} claimed{full && waiting > 0 ? ' · ' + waiting + ' on the waitlist' : ''}
             </span>
           </div>
 
@@ -208,14 +208,18 @@ export default function ClaimShirt() {
               purchase their shirt.
             </li>
             <li>
-              <b>Or let it go.</b> If you don&apos;t buy in time, or you forfeit, your spot goes to the next
-              person on the waitlist. Hit forfeit any time before then if you change your mind.
+              <b>Or let it go.</b>{' '}
+              {full
+                ? "If you don't buy in time, or you forfeit, your spot goes to the next person on the waitlist. Hit forfeit any time before then if you change your mind."
+                : "If you don't buy in time, or you forfeit, your spot opens back up for someone else. Hit forfeit any time before then if you change your mind."}
             </li>
           </ol>
-          <p>
-            Full? Join the waitlist with the size you want. It&apos;s first come, first served, and you&apos;ll
-            see your place in line.
-          </p>
+          {full && (
+            <p>
+              Full? Join the waitlist with the size you want. It&apos;s first come, first served, and you&apos;ll
+              see your place in line.
+            </p>
+          )}
           <p>
             I&apos;m not planning to make any money off this drop. I just want to get some work out there.
           </p>
