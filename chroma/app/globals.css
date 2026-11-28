@@ -1176,3 +1176,12 @@ body{background:linear-gradient(180deg,var(--bg) 0,var(--bg) 55%,color-mix(in sr
 /* section titles: oversized helvetica, small ocr-a captions */
 section h2{font-size:clamp(38px,6.6vw,96px);line-height:.92;letter-spacing:-.075em;font-weight:700}
 .hd p.mu{font-family:"OCR-A",var(--sysmono);font-size:12px;max-width:44ch}
+
+/* ---- performance pass ---- */
+/* no blend-mode overlay, no fixed-attachment background: both force a repaint of the whole screen every scroll/animation frame */
+body{background:var(--bg)!important;background-attachment:scroll!important}
+body:before{display:block;content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
+background:linear-gradient(180deg,transparent 0,transparent 55%,color-mix(in srgb,var(--ac) 16%,transparent) 100%)}
+body:after{mix-blend-mode:normal!important;opacity:1!important;transform:translateZ(0);
+background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)!important}
+:root[data-theme="light"] body:after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)!important}
