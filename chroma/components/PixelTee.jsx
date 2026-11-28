@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 
 const VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,1.-(p.y*.5+.5));gl_Position=vec4(p,0.,1.);}'
 
-// The tee as chunky, partly see-through pixels. A soft lens around the pointer resolves into the sharp photo.
+// The tee as chunky, partly see-through pixels. The whole shirt stays pixelated.
 // Pixel size, dropout and the colour split all react to scroll.
 const FS = [
   'precision mediump float;',
@@ -27,10 +27,7 @@ const FS = [
   '  vec2 o=(v-.5)*ca;',
   '  vec4 pr=pix(v+o,g),pg=pix(v,g),pb=pix(v-o,g);',
   '  vec4 px=vec4(pr.r,pg.g,pb.b,max(pr.a,max(pg.a,pb.a)));',
-  '  vec4 sr=texture2D(t,v+o*.5),sg=texture2D(t,v),sb=texture2D(t,v-o*.5);',
-  '  vec4 sharp=vec4(sr.r,sg.g,sb.b,max(sr.a,max(sg.a,sb.a)));',
-  '  float k=1.-smoothstep(r*.5,r,length((v-m)*vec2(asp,1.)));',
-  '  gl_FragColor=mix(px,sharp,k);',
+  '  gl_FragColor=px;',
   '}',
 ].join('\n')
 
