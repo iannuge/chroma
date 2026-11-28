@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useMemo, useRef, useState } from 'react'
-import Marquee from '../components/Marquee'
 import HeroClock from '../components/HeroClock'
 import TeeHero from '../components/TeeHero'
 import VoteBox from '../components/VoteBox'
@@ -227,8 +226,6 @@ export default function Home() {
           choose a direction ↓
         </a>
       </div>
-
-      <Marquee />
 
       <section id="board">
         <div className="w" ref={siftRef}>

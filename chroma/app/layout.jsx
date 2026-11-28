@@ -7,7 +7,6 @@ import Aberration from '../components/Aberration'
 import Backdrop from '../components/Backdrop'
 import PageReveal from '../components/PageReveal'
 import BootScreen from '../components/BootScreen'
-import Ticker from '../components/Ticker'
 import StatusBar from '../components/StatusBar'
 import Link from 'next/link'
 
@@ -39,7 +38,6 @@ export default function RootLayout({ children }) {
             <BootScreen />
             <Backdrop />
             <Aberration />
-            <Ticker />
             <Nav />
             <AuthPrompt />
             <PageReveal>{children}</PageReveal>
