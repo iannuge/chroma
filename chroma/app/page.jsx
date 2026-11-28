@@ -1,37 +1,39 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import HeroClock from '../components/HeroClock'
 import TeeHero from '../components/TeeHero'
 import VoteBox from '../components/VoteBox'
 import Notice from '../components/Notice'
-import HowItWorks from '../components/HowItWorks'
 import { useMoodboard } from '../components/MoodboardProvider'
 import { useAuth } from '../components/AuthProvider'
-import { hash, fmtScore, thumbUrl } from '../lib/util'
-import { shopOpen } from '../lib/shop'
-import useFlip from '../lib/useFlip'
-import useSift from '../lib/useSift'
+import { thumbUrl } from '../lib/util'
 
-const PHASES = ['Moodboard open', 'Design in progress', 'Sold out', 'Approval vote', 'Printing']
-const ORDER = ['moodboard', 'design', 'sold_out', 'approval', 'printing']
+const q = (n) => String(n).padStart(2, '0')
+
+const STEPS = [
+  'submit: start a cluster of images around a theme, or add to one.',
+  'vote: plus and minus clusters and images.',
+  'top three advance: each gets a mockup, and you vote on which becomes the tee.',
+  'revise: i post a draft, you give feedback, it is revised before print.',
+  'production: claim a shirt for free. once the design is final you have 48 hours to buy yours, then shirts are printed and sent.',
+]
 
 function NewCluster() {
   const { addCluster, setPrompt } = useMoodboard()
   const { user } = useAuth()
+  const [on, setOn] = useState(false)
   const [name, setName] = useState('')
   const [file, setFile] = useState(null)
   const [busy, setBusy] = useState(false)
   const [hint, setHint] = useState('')
-  const preview = useMemo(() => (file ? URL.createObjectURL(file) : ''), [file])
 
   const submit = async (e) => {
     e.preventDefault()
     const form = e.currentTarget
     if (!name.trim() || !file) {
-      setHint(!name.trim() && !file ? 'Add a title and a first image.' : !name.trim() ? 'Add a title.' : 'Add a first image.')
+      setHint(!name.trim() && !file ? 'add a title and an image.' : !name.trim() ? 'add a title.' : 'add an image.')
       return
     }
     setHint('')
@@ -42,271 +44,140 @@ function NewCluster() {
       setName('')
       setFile(null)
       form.reset()
+      setOn(false)
     }
   }
 
   return (
-    <form
-      className="nc ncw"
-      onSubmit={submit}
-      onClickCapture={(e) => {
-        if (!user) {
-          e.preventDefault()
-          e.stopPropagation()
-          setPrompt(true)
-        }
-      }}
-    >
-      <label
-        className="ncp ncc"
-        style={preview ? { backgroundImage: 'url("' + preview + '")' } : undefined}
-        aria-label="Add a first image"
+    <div className="q4new">
+      <button
+        type="button"
+        className="q4lk"
+        onClick={() => (user ? setOn((o) => !o) : setPrompt(true))}
+        aria-expanded={on}
       >
-        {!preview && <span className="plus">+</span>}
-        {!preview && <span className="mu">make a cluster</span>}
-        <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files[0] || null)} />
-      </label>
-      <input
-        type="text"
-        placeholder="Cluster title"
-        aria-label="Cluster title"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        maxLength={60}
-      />
-      {hint && (
-        <p className="mu" role="status" style={{ margin: 0, fontSize: 13, textAlign: 'center' }}>
-          {hint}
-        </p>
-      )}
-      <button className="pill" disabled={busy}>
-        {busy ? 'Adding…' : 'Start cluster'}
+        {on ? '− cancel' : '+ start a cluster'}
       </button>
-    </form>
-  )
-}
-
-// Where each floating image rests inside a cluster: [centerX, centerY, size] in % of the card.
-const SLOTS = [
-  [50, 50, 42],
-  [24, 25, 30],
-  [77, 24, 29],
-  [24, 77, 29],
-  [77, 76, 30],
-  [50, 14, 22],
-  [50, 87, 22],
-  [12, 51, 20],
-  [88, 50, 20],
-]
-
-function ClusterCard({ c, rank }) {
-  const router = useRouter()
-  const { vote } = useMoodboard()
-  const bg = (it) =>
-    it.img ? { backgroundImage: 'url("' + thumbUrl(it.img) + '")' } : { backgroundColor: it.color }
-  return (
-    <article
-      data-flip={c.id}
-      className={'cw cd g' + (rank ? ' r' + rank : '')}
-      onClick={(e) => {
-        if (e.target.closest('button,a')) return
-        router.push('/cluster/' + c.id)
-      }}
-    >
-      <div className="ch">
-        <div>
-          {rank ? <span className="rk">#{rank}</span> : null}
-          <h3>
-            <Link href={'/cluster/' + c.id}>{c.name}</Link>
-          </h3>
-          <span className="by2">
-            by <Link href={'/u/' + c.byId}>{c.by}</Link>
-          </span>
-        </div>
-        <VoteBox score={c.score} mine={c.mine} onVote={(d) => vote('cluster', c.id, d)} />
-      </div>
-      <div className="stg">
-        {c.items.slice(0, SLOTS.length).map((it, k) => {
-          const [x, y, sz] = SLOTS[k]
-          const q = hash(it.id)
-          return (
-            <span
-              key={it.id}
-              className="fl2"
-              style={{
-                left: 'calc(' + x + 'cqw - ' + sz / 2 + 'cqw)',
-                top: 'calc(' + y + 'cqw - ' + sz / 2 + 'cqw)',
-                width: sz + 'cqw',
-                height: sz + 'cqw',
-                zIndex: k ? 2 : 1,
-                '--ix': 1.5 + (q % 5) * 0.5 + 'cqw',
-                '--iy': 1.5 + (q % 4) * 0.5 + 'cqw',
-                '--ir': (q % 2 ? 1 : -1) * (1 + (q % 2)) + 'deg',
-                '--id': 10 + (q % 8) + 's',
-                animationDelay: '-' + (q % 11) + 's',
-              }}
-            >
-              <i style={bg(it)} />
-            </span>
-          )
-        })}
-      </div>
-      <div className="open">
-        <span className="mu">
-          {c.items.length} {c.items.length === 1 ? 'item' : 'items'}
-        </span>
-        <b>Open</b>
-      </div>
-    </article>
+      {on && (
+        <form onSubmit={submit}>
+          <input type="text" placeholder="title" aria-label="cluster title" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
+          <input type="file" accept="image/*" aria-label="first image" onChange={(e) => setFile(e.target.files[0] || null)} />
+          <button className="q4go" disabled={busy}>
+            {busy ? 'adding…' : 'start'}
+          </button>
+          {hint && <p role="status">{hint}</p>}
+        </form>
+      )}
+    </div>
   )
 }
 
 export default function Home() {
-  const { drop, clusters: all, progress, hasOrder, myClaim, status } = useMoodboard()
+  const { drop, clusters: all, progress, hasOrder, myClaim, status, vote } = useMoodboard()
   const clusters = all.filter((c) => !c.won)
-  const top = clusters.slice(0, 3)
-  const rest = clusters.slice(3)
-  const topRef = useRef(null)
-  const boardRef = useRef(null)
-  useFlip(topRef)
-  useFlip(boardRef)
-  const siftRef = useRef(null)
-  useSift(siftRef)
+  const [pick, setPick] = useState(null)
+  const [hov, setHov] = useState(null)
+  const lit = hov || pick
 
-  const idx = !drop ? 0 : drop.status === 'shipped' ? PHASES.length : Math.max(0, ORDER.indexOf(drop.status))
   const goal = progress.goal || 20
   const claimed = progress.claimed || 0
-  const pct = Math.min(100, (claimed / goal) * 100)
-  const price = drop ? '$' + Math.round(drop.price_cents / 100) : ''
+  const cta = hasOrder
+    ? 'pre-ordered'
+    : myClaim && myClaim.status === 'claimed'
+      ? 'your shirt is claimed'
+      : myClaim && myClaim.status === 'waitlist'
+        ? "you're on the waitlist"
+        : 'claim a shirt'
 
-  const chosen = !!drop && drop.status !== 'moodboard'
-
-  const pre = (
-    <Link className="pill" href="/preorder">
-      {hasOrder ? 'Pre-ordered' : myClaim && myClaim.status === 'claimed' ? 'Shirt claimed' : myClaim && myClaim.status === 'waitlist' ? 'On the waitlist' : 'Claim a shirt'}
-    </Link>
+  const wall = useMemo(
+    () => clusters.flatMap((c, i) => c.items.map((it) => ({ it, c, rank: i + 1 }))),
+    [all] // eslint-disable-line react-hooks/exhaustive-deps
   )
 
   return (
-    <>
-      <div className="hero3">
+    <main className="q4">
+      <section className="q4intro">
         <TeeHero />
-        <div className="h3m">
-          <p className="mu">
-            [drop {String(drop ? drop.number : 0).padStart(2, '0')}: {drop ? drop.theme : 'genesis'}]
-          </p>
+        <div className="q4clk">
           <HeroClock target={drop ? drop.next_iteration_at : null} />
-          <p className="mu">until clusters are chosen</p>
-          <div className="cta g one">{pre}</div>
-        </div>
-        <a className="dn mu" href="#board" aria-label="Jump to the moodboard">
-          choose a direction ↓
-        </a>
-      </div>
-
-      <section id="board">
-        <div className="w" ref={siftRef}>
-          <div className="hd">
-            <h2 style={{ margin: 0 }}>choose a direction</h2>
-            <p className="mu" style={{ margin: 0 }}>
-              one of these will guide the tee. vote for your favorites, add to a cluster, or start your own.
-            </p>
-          </div>
-          <Notice />
-          {top.length > 0 && (
-            <div className={'top3 n' + top.length} ref={topRef}>
-              {top.map((c, i) => (
-                <ClusterCard key={c.id} c={c} rank={i + 1} />
-              ))}
-            </div>
-          )}
-          {status === 'loading' && <p className="mu">Loading the moodboard…</p>}
-          {status === 'ready' && clusters.length === 0 && (
-            <p className="mu">No clusters yet. Sign in and start the first one below.</p>
-          )}
-          <div className="mb">
-            <aside className="mba">
-              <NewCluster />
-            </aside>
-            <div className="board" ref={boardRef}>
-              {rest.map((c) => (
-                <ClusterCard key={c.id} c={c} />
-              ))}
-            </div>
-          </div>
+          <p>until clusters are chosen</p>
         </div>
       </section>
 
-      <section>
-        <div className="w">
-          <h2>
-            crowdsourced art direction
-            <br />
-            on a graphic tee.
-          </h2>
-          <HowItWorks />
-          <div className="trk g">
-            <div className="ph">
-              {PHASES.map((p, i) => (
-                <div key={p} className={i < idx ? 'on' : i === idx ? 'now' : ''}>
-                  <span>{p}</span>
-                </div>
-              ))}
-            </div>
-            <div className="row">
-              <b>Shirts claimed</b>
-              <span className="mu">
-                {claimed} of {goal} claimed
-              </span>
-            </div>
-            <div
-              className="bar"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(pct)}
-              aria-label="Shirts claimed"
-            >
-              <i style={{ width: pct + '%' }} />
-            </div>
-            <div className="row mu">
-              <span>Phase 0</span>
-              <span>
-                {hasOrder
-                  ? 'Pre-order bonus on your votes'
-                  : myClaim && myClaim.status === 'claimed'
-                    ? 'Your shirt is claimed'
-                    : myClaim && myClaim.status === 'waitlist'
-                      ? "You're on the waitlist"
-                      : 'Claim a spot, it\'s free'}
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="about">
-        <div className="w">
-          <h2 style={{ maxWidth: '18ch' }}>Bridging the gap in taste between artist and audience.</h2>
-          <div className="g bio">
-            <Link href="/" className="sqf" aria-label="back to top of home page">
-              <i />
-              <i />
-              <i />
+      <section id="board" className="q4w">
+        <aside className="q4a">
+          <p className="q4m">
+            drop {q(drop ? drop.number : 0)}
+            {drop && drop.theme ? ' / ' + drop.theme : ''}
+          </p>
+          <p>
+            <Link href="/preorder" className="q4cta">
+              {cta} →
             </Link>
-            <p>
-              i am ian, a freelance artist and multidisciplinary creative 🤓. this brand is my passion
-              project. peep more of my work at{' '}
-              <a href="https://threeletters.net" target="_blank" rel="noopener noreferrer">
-                threeletters.net
-              </a>
-            </p>
-            <p className="ai">
-              i used ai to make the site but <b>NEVER</b> the t-shirt. i do not support generative artwork!
-            </p>
-          </div>
+            <span className="q4m">
+              {q(claimed)} of {q(goal)} claimed
+            </span>
+          </p>
+
+          <Notice />
+          <ol className="q4cl" onMouseLeave={() => setHov(null)}>
+            <li className={!pick ? 'on' : ''}>
+              <button onClick={() => setPick(null)}>all</button>
+            </li>
+            {clusters.map((c, i) => (
+              <li key={c.id} className={pick === c.id ? 'on' : ''} onMouseEnter={() => setHov(c.id)}>
+                <button onClick={() => setPick(pick === c.id ? null : c.id)}>
+                  <i>{q(i + 1)}</i>
+                  {c.name}
+                  <em>{c.items.length}</em>
+                </button>
+                <VoteBox score={c.score} mine={c.mine} onVote={(d) => vote('cluster', c.id, d)} />
+              </li>
+            ))}
+          </ol>
+          {status === 'loading' && <p className="q4m">loading…</p>}
+          {status === 'ready' && clusters.length === 0 && <p className="q4m">no clusters yet.</p>}
+          <NewCluster />
+
+          <details className="q4how">
+            <summary>how it works</summary>
+            <ol>
+              {STEPS.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ol>
+            <p>the person behind the winning cluster gets a free shirt.</p>
+          </details>
+          <p className="q4m q4by">
+            by ian. more at{' '}
+            <a href="https://threeletters.net" target="_blank" rel="noopener noreferrer">
+              threeletters.net
+            </a>
+            . i used ai for the site, never for the shirt.
+          </p>
+        </aside>
+
+        <div className="q4m2" data-f={lit ? '1' : undefined}>
+          {wall.map(({ it, c, rank }) => (
+            <Link
+              key={it.id}
+              href={'/cluster/' + c.id}
+              className={'q4it' + (lit === c.id ? ' on' : '')}
+              onMouseEnter={() => setHov(c.id)}
+              onMouseLeave={() => setHov(null)}
+            >
+              {it.img ? (
+                <img src={thumbUrl(it.img, 640)} alt={it.caption || c.name} loading="lazy" decoding="async" />
+              ) : (
+                <span style={{ background: it.color }} />
+              )}
+              <b>
+                {q(rank)} {c.name}
+              </b>
+            </Link>
+          ))}
         </div>
       </section>
-    </>
+    </main>
   )
 }
