@@ -1015,3 +1015,6 @@ input,textarea,select,.cmf textarea,.cform textarea{border-radius:14px}
 :root[data-theme="light"] .mib .v button::after,:root[data-theme="light"] .mib .v button:hover::after{background:#fff}
 .v button.on::after,.v button[data-d="down"].on::after,.it .v button.on::after,.mib .v button.on::after{background:#F24D11}
 :root[data-theme="light"] .v button.on::after,:root[data-theme="light"] .v button[data-d="down"].on::after{background:#F24D11}
+
+/* hero shirt text: no frame or shadow in either scheme (the light-mode rule was bringing the box back) */
+.cens,:root[data-theme="light"] .cens{box-shadow:none!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
