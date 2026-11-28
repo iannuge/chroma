@@ -1185,3 +1185,14 @@ background:linear-gradient(180deg,transparent 0,transparent 55%,color-mix(in srg
 body:after{mix-blend-mode:normal!important;opacity:1!important;transform:translateZ(0);
 background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)!important}
 :root[data-theme="light"] body:after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)!important}
+
+/* ticker + marquee: no scrolling, just static rows */
+.tk-track,.mq-track{animation:none!important;width:auto;transform:none}
+.tk-track{justify-content:center}
+.tk-row[aria-hidden="true"],.mq-row[aria-hidden="true"]{display:none}
+.tk{overflow:hidden}
+.tk-row{flex-wrap:nowrap}
+@media(max-width:700px){.tk-row span:nth-child(2),.tk-row span:nth-child(3){display:none}}
+.mq{overflow:visible}
+.mq-track{display:block}
+.mq-row{flex-wrap:wrap;justify-content:flex-start;row-gap:6px;padding:0 24px;max-width:1280px;margin:0 auto}
