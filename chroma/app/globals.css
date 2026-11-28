@@ -1101,3 +1101,7 @@ footer.w{border-top:1px solid var(--gb);padding-top:14px;font-size:11px}
 .h3m h1,.h3m h1 *,.pill,nav a,nav .pill,.add button,.szb,.qty button,input,textarea,.ch h3,.ch h3 a,.ch .rk,.open b,.h3m p:first-child,.clm b,.hiw b,.hiw li:before,.hiw li::marker,.v b,h3,.pc h2,.poc h2{font-family:var(--sysmono)}
 .sbar,.boot pre,.mu,dt,.by,.by2,footer,.badge,.lbm,.chip,.note,h2.sh,.cdw span,.ph div span,.thm,.ncl,.sb-m,.open .mu,.bar+.mu{font-family:"OCR-A",var(--sysmono)}
 .mu.sub,.mu.lede{font-family:inherit}
+
+/* helvetica a touch heavier; the wordmark goes back to helvetica */
+body{font-weight:600}
+nav a.brand,.brand{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.06em}
