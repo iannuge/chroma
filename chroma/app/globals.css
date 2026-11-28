@@ -1063,3 +1063,7 @@ input:focus,textarea:focus{border-color:var(--ac);outline:0}
 a:hover{text-decoration-color:var(--ac)}
 ::selection{background:var(--ac);color:#0a0b09}
 /* orange stays rare: only the accent */
+/* ================= squared ui again (the theme switch keeps its pill) ================= */
+*,*::before,*::after{border-radius:0!important}
+.thm .sw,.thm .sw *{border-radius:99px!important}
+.mi,.mib{clip-path:none}
