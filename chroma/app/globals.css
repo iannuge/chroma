@@ -1017,7 +1017,6 @@ input,textarea,select,.cmf textarea,.cform textarea{border-radius:14px}
 .v button.on::after,.v button[data-d="down"].on::after,.it .v button.on::after,.mib .v button.on::after{background:#F24D11}
 :root[data-theme="light"] .v button.on::after,:root[data-theme="light"] .v button[data-d="down"].on::after{background:#F24D11}
 
-<<<<<<< HEAD
 /* ================= field terminal: older digital hardware, flat, hairline, mono ================= */
 :root{--mono:"OCR-A",ui-monospace,"SF Mono",Menlo,monospace;
 --bg:#0a0b09;--ink:#dcdfd2;--mu:#7c8174;--gb:rgba(220,223,210,.2);--gl:rgba(220,223,210,.025);--sh:transparent;--hl:rgba(220,223,210,.1)}
@@ -1094,10 +1093,8 @@ footer.w{border-top:1px solid var(--gb);padding-top:14px;font-size:11px}
 /* the claim button's wrapper and the add-box don't need their own frame */
 .cta.g,.cta{background-image:none;border:0;background-color:transparent}
 .h3m h1 .cl{border:0;background:none}
-=======
 /* hero shirt text: no frame or shadow in either scheme (the light-mode rule was bringing the box back) */
 .cens,:root[data-theme="light"] .cens{box-shadow:none!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
->>>>>>> origin/main
 
 /* ---- three type levels: helvetica (words), system mono (the things you act on or read first), ocr-a (labels, readouts, machinery) ---- */
 :root{--sysmono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
