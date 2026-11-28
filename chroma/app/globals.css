@@ -1015,3 +1015,8 @@ input,textarea,select,.cmf textarea,.cform textarea{border-radius:14px}
 :root[data-theme="light"] .mib .v button::after,:root[data-theme="light"] .mib .v button:hover::after{background:#fff}
 .v button.on::after,.v button[data-d="down"].on::after,.it .v button.on::after,.mib .v button.on::after{background:#F24D11}
 :root[data-theme="light"] .v button.on::after,:root[data-theme="light"] .v button[data-d="down"].on::after{background:#F24D11}
+
+/* ================= squared ui again (the theme switch keeps its pill) ================= */
+*,*::before,*::after{border-radius:0!important}
+.thm .sw,.thm .sw *{border-radius:99px!important}
+.mi,.mib{clip-path:none}
