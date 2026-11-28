@@ -1,3 +1,4 @@
+@font-face{font-family:"OCR-A";src:url(/fonts/ocr-a.woff) format("woff");font-weight:100 900;font-display:swap}
 
 :root{color-scheme:light;--bg:#e7e3db;--gl:rgba(255,255,255,.42);--gb:rgba(255,255,255,.7);--sh:rgba(70,55,30,.15);--ink:#15130f;--mu:#6a655b;--ac:#F24D11;--b1:#f7f4ee;--b2:#e6cdb8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -257,7 +258,7 @@ nav .sqm{display:none}
 /* square everything, keep the glass */
 
 /* archival caption type for small utility text */
-.mu,dt,.by,.by2,footer,.badge,.note,.lbm,.cdw span,.ph div span,.chip{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;letter-spacing:-.03em}
+.mu,dt,.by,.by2,footer,.badge,.note,.lbm,.cdw span,.ph div span,.chip{font-family:"OCR-A",ui-monospace,"SF Mono",Menlo,monospace;font-weight:500;letter-spacing:-.03em}
 .mu.sub,.mu.lede{font-family:inherit;font-weight:500;letter-spacing:-.04em}
 
 /* paper grain */
@@ -284,7 +285,7 @@ h1,h2,h3,.brand b,.cdw b{text-shadow:-.018em 0 rgba(255,45,70,.55),.018em 0 rgba
 .cens{left:13%;top:13%;width:74%;height:54%;background:rgba(255,255,255,.1);color:inherit;-webkit-backdrop-filter:blur(30px) saturate(1.3);backdrop-filter:blur(30px) saturate(1.3);border:1px solid var(--gb);box-shadow:0 18px 40px rgba(70,55,30,.18),inset 0 1px 0 rgba(255,255,255,.65)}
 .tb{position:absolute;left:25%;top:22%;width:50%;height:36%;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--gb)}
 
-.hl p{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;font-size:clamp(18px,3vw,38px);letter-spacing:-.04em;opacity:.34;margin-top:22px;text-shadow:calc(var(--cx,1)*-.008em) 0 0 rgba(255,45,70,.8),calc(var(--cx,1)*.008em) 0 0 rgba(30,200,255,.8)}
+.hl p{font-family:"OCR-A",ui-monospace,"SF Mono",Menlo,monospace;font-weight:500;font-size:clamp(18px,3vw,38px);letter-spacing:-.04em;opacity:.34;margin-top:22px;text-shadow:calc(var(--cx,1)*-.008em) 0 0 rgba(255,45,70,.8),calc(var(--cx,1)*.008em) 0 0 rgba(30,200,255,.8)}
 
 /* headline fringes now follow the pointer and scroll speed (--cx, --cy are set by the Aberration component) */
 h1,h2,h3,.brand b,.cdw b{text-shadow:calc(var(--cx,1)*-.012em) calc(var(--cy,0)*.008em) 0 rgba(255,45,70,.55),calc(var(--cx,1)*.012em) calc(var(--cy,0)*-.008em) 0 rgba(30,200,255,.55)}
@@ -446,7 +447,7 @@ h2{margin-bottom:22px}
 .top3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(24px,4vw,40px);text-align:left;align-items:start;position:relative}
 .cl.big{grid-column:auto;padding:clamp(14px,1.6vw,22px);border-color:var(--ac)}
 .cl.big .ch h3{font-size:clamp(24px,2.6vw,36px)}
-.rk{display:block;color:var(--ac);font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;font-size:13px;margin-bottom:4px}
+.rk{display:block;color:var(--ac);font-family:"OCR-A",ui-monospace,"SF Mono",Menlo,monospace;font-weight:500;font-size:13px;margin-bottom:4px}
 .restlabel{margin:clamp(48px,7vw,88px) 0 0;text-align:left;font-size:13px}
 .restlabel:before{content:"";display:block;border-top:1px solid var(--gb);margin-bottom:14px}
 .top3 + .restlabel,.restlabel + .mb{margin-top:0}
@@ -534,7 +535,7 @@ footer .sqf i{display:block;width:11px;height:11px;background:var(--ink)}
 .cens,.tb{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none;color:#000}
 .cens{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;text-align:center}
 .cens span{color:#000}
-.cens small,.tb small{display:block;font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;font-size:2.6cqw;letter-spacing:-.02em;text-transform:none;color:#000;opacity:.7;line-height:1}
+.cens small,.tb small{display:block;font-family:"OCR-A",ui-monospace,"SF Mono",Menlo,monospace;font-weight:500;font-size:2.6cqw;letter-spacing:-.02em;text-transform:none;color:#000;opacity:.7;line-height:1}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;text-align:center}
 .tb span{font-weight:800;font-size:6.2cqw;letter-spacing:-.06em;line-height:.95;text-transform:none}
 
@@ -548,7 +549,7 @@ footer .sqf i{display:block;width:11px;height:11px;background:var(--ink)}
 /* big TO BE DETERMINED stretching past the shirt edges; white + difference reads black on the tee, white on the dark page */
 .cens{left:-6%;top:23%;width:112%;height:42%;color:#fff;mix-blend-mode:difference;transform-origin:center}
 .hero3 .cens span,.cens span{font-size:19.5cqw;line-height:.88;letter-spacing:-.07em;color:#fff;font-weight:800}
-.byu{position:absolute;left:61%;top:66%;display:block;font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;font-size:2.8cqw;letter-spacing:-.02em;text-transform:none;white-space:nowrap;color:#fff;mix-blend-mode:difference;line-height:1;pointer-events:none;will-change:transform}
+.byu{position:absolute;left:61%;top:66%;display:block;font-family:"OCR-A",ui-monospace,"SF Mono",Menlo,monospace;font-weight:500;font-size:2.8cqw;letter-spacing:-.02em;text-transform:none;white-space:nowrap;color:#fff;mix-blend-mode:difference;line-height:1;pointer-events:none;will-change:transform}
 .tb{left:-6%;top:24%;width:112%;height:42%;color:#fff;mix-blend-mode:difference}
 .tb span{font-size:19.5cqw;line-height:.88;letter-spacing:-.07em;color:#fff;font-weight:800}
 .tb small{position:absolute;left:61%;top:78%;font-size:2.8cqw;color:#fff;opacity:1}
@@ -572,7 +573,7 @@ footer .sqf i{display:block;width:11px;height:11px;background:var(--ink)}
 .wk img[src$="/becoming.webp"],.wkt img[src$="/becoming.webp"],.wvi img[src$="/becoming.webp"]{filter:drop-shadow(0 0 1px rgba(255,255,255,.4)) drop-shadow(0 18px 24px rgba(0,0,0,.5))}
 
 /* ---- report / delete: quiet text, no frame ---- */
-.lbr{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:0;background:none;border:0;box-shadow:none;font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:-.02em}
+.lbr{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:0;background:none;border:0;box-shadow:none;font-family:"OCR-A",ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:-.02em}
 .lbr button{background:none;border:0;padding:2px 4px;font:inherit;color:var(--mu);opacity:.65;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lbr button:hover{opacity:1;color:var(--ink)}
 .lbr button:disabled{opacity:.4;cursor:default}
@@ -701,11 +702,11 @@ nav .mm.open a:nth-child(4){transition-delay:.17s}
 .phead{display:flex;flex-direction:column;align-items:center;gap:12px}
 .pnm{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
 .pnm h1{margin:0}
-.mult{position:relative;display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 8px;border:1px solid var(--gb);background:var(--gl);font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;cursor:default;outline:none;border-radius:50%!important}
+.mult{position:relative;display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 8px;border:1px solid var(--gb);background:var(--gl);font-family:"OCR-A",ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;cursor:default;outline:none;border-radius:50%!important}
 .mult .tip{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%) translateY(-4px);white-space:nowrap;padding:6px 10px;background:var(--ink);color:var(--bg);font-size:12px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:5}
 .mult:hover .tip,.mult:focus .tip{opacity:1;transform:translateX(-50%)}
 .roles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.role{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1.5px solid var(--rc,var(--gb));color:var(--rc,var(--mu));background:rgba(255,255,255,.03);font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:-.02em;border-radius:99px!important}
+.role{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1.5px solid var(--rc,var(--gb));color:var(--rc,var(--mu));background:rgba(255,255,255,.03);font-family:"OCR-A",ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:-.02em;border-radius:99px!important}
 .role i{width:8px;height:8px;background:var(--rc);display:block;border-radius:50%!important}
 .role.stat{color:var(--mu);border-color:var(--gb)}
 
@@ -954,7 +955,7 @@ input,textarea,select,.cmf textarea,.cform textarea{border-radius:14px}
 :root[data-theme="light"] .tm img{filter:drop-shadow(0 20px 22px rgba(70,55,30,.18))}
 :root[data-theme="light"] .cens{box-shadow:0 18px 40px rgba(70,55,30,.22),inset 0 1px 0 rgba(255,255,255,.35)}
 .navw{--tt:0}
-.thm{position:absolute;left:22px;top:calc(100% - 28px);display:inline-flex;gap:8px;align-items:center;font:500 11px/1 ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.02em;text-transform:lowercase;color:var(--mu)}
+.thm{position:absolute;left:22px;top:calc(100% - 28px);display:inline-flex;gap:8px;align-items:center;font:500 11px/1 "OCR-A",ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:-.02em;text-transform:lowercase;color:var(--mu)}
 .thm .thl{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;opacity:.5;transition:opacity .2s ease,color .2s ease}
 .thm .thl.on{opacity:1;color:var(--ink)}
 .thm .thl:hover{opacity:.9}
@@ -1016,5 +1017,162 @@ input,textarea,select,.cmf textarea,.cform textarea{border-radius:14px}
 .v button.on::after,.v button[data-d="down"].on::after,.it .v button.on::after,.mib .v button.on::after{background:#F24D11}
 :root[data-theme="light"] .v button.on::after,:root[data-theme="light"] .v button[data-d="down"].on::after{background:#F24D11}
 
+/* ================= field terminal: older digital hardware, flat, hairline, mono ================= */
+:root{--mono:"OCR-A",ui-monospace,"SF Mono",Menlo,monospace;
+--bg:#0a0b09;--ink:#dcdfd2;--mu:#7c8174;--gb:rgba(220,223,210,.2);--gl:rgba(220,223,210,.025);--sh:transparent;--hl:rgba(220,223,210,.1)}
+:root[data-theme="light"]{--bg:#e4e1d8;--ink:#14150f;--mu:#6c6e62;--gb:rgba(20,21,15,.28);--gl:rgba(20,21,15,.03);--hl:rgba(20,21,15,.1)}
+body{background:var(--bg);font-weight:500;letter-spacing:-.03em}
+body:before{background:none}
+/* scanlines + film grain over everything, never blocking clicks */
+body:after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.3;mix-blend-mode:overlay;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme="light"] body:after{opacity:.22}
+@media(prefers-reduced-motion:reduce){body:after{opacity:.25}}
+/* the glows go; the spec grid stays */
+.bd .bd-c{display:none!important}
+.bd-vig{background:radial-gradient(120% 100% at 50% 45%,transparent 60%,rgba(0,0,0,.55))}
+/* glass becomes a flat panel with hairline border and corner ticks */
+.g,.cta,.add,.pc,.cdw,.clm,.clf,.note,.chip,.im,.mm,.pop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.g,.pc,.cta,.add{background-color:var(--gl);border:1px solid var(--gb);
+background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));
+background-size:9px 1px,1px 9px,9px 1px,1px 9px,9px 1px,1px 9px,9px 1px,1px 9px;
+background-position:left top,left top,right top,right top,left bottom,left bottom,right bottom,right bottom;background-repeat:no-repeat}
+/* type: mono for the machinery, helvetica stays for the big words */
+nav,nav a,.pill,button,.mu,dt,.by,.by2,footer,.badge,.lbm,.chip,.note,.szb,.cdw,input,textarea,label,.sh{font-family:var(--mono);font-weight:500;letter-spacing:-.04em}
+nav a,.pill,button:not(.thm *),.chip,.szb{font-size:12px}
+.mu.sub,.mu.lede{font-family:inherit;font-size:inherit}
+h1{font-weight:700;letter-spacing:-.07em}
+h2.sh{font-size:12px;color:var(--mu);font-weight:500;border-top:1px solid var(--gb);padding-top:10px}
+h2.sh:before{content:"[ "}h2.sh:after{content:" ]"}
+/* buttons: bracketed, outlined, invert on hover */
+.pill{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:10px 16px;transition:background .12s,color .12s}
+.pill:before{content:"[ "}.pill:after{content:" ]"}
+.pill:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.pill.sub{border-color:var(--gb);color:var(--mu)}
+.pill:disabled{opacity:.45}
+nav .pill,.add button{background:var(--ink);color:var(--bg)}
+nav .pill:before,nav .pill:after,.add button:before,.add button:after{content:none}
+input[type=text],input[type=email],textarea{background:transparent;border:1px solid var(--gb);color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--ac);outline:0}
+/* progress: a row of ticks, not a pill */
+.bar{height:10px;background:repeating-linear-gradient(90deg,var(--gb) 0 2px,transparent 2px 6px);border:0}
+.bar i{background:repeating-linear-gradient(90deg,var(--ac) 0 2px,transparent 2px 6px)}
+/* cards and tiles: hairline, no lift */
+.cl,.cw.cd,.cc,.wkt,.mi{box-shadow:none!important}
+.wkt:hover,.wkt:focus-visible{transform:none;box-shadow:none!important}
+a:hover{text-decoration-color:var(--ac)}
+::selection{background:var(--ac);color:#0a0b09}
+/* orange stays rare: only the accent */
+/* ================= squared ui again (the theme switch keeps its pill) ================= */
+*,*::before,*::after{border-radius:0!important}
+.thm .sw,.thm .sw *{border-radius:99px!important}
+.mi,.mib{clip-path:none}
+
+/* ---- boot screen + status line ---- */
+.boot{position:fixed;inset:0;z-index:2147483500;background:var(--bg);display:grid;align-content:start;padding:8vh 6vw;cursor:pointer}
+.boot pre{margin:0;font:500 13px/1.7 var(--mono);color:var(--ink);letter-spacing:-.02em;white-space:pre-wrap}
+.boot .cur{color:var(--ac);animation:blink 1s steps(1) infinite}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:400;display:flex;gap:22px;align-items:center;height:26px;padding:0 16px;background:var(--bg);border-top:1px solid var(--gb);font:500 10px/1 var(--mono);letter-spacing:0;color:var(--mu);white-space:nowrap;overflow:hidden}
+.sbar span:first-child{color:var(--ac)}
+.sbar .sb-r{margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.sbar .sb-m{display:none}}
+body{padding-bottom:26px}
+
+/* ---- numbered nav, mono clock, images that start as raw monochrome ---- */
+.h3m h1{font-family:var(--mono);font-weight:500;letter-spacing:-.1em;opacity:1;color:var(--ink)}
+.h3m h1 .cl{color:var(--ac)}
+.ch h3{font-family:var(--mono);font-weight:500;letter-spacing:-.04em;font-size:15px}
+.ch .rk{font-family:var(--mono);color:var(--ac);margin-right:8px}
+.open b{font-family:var(--mono);font-weight:500}
+.open b:before{content:"[ "}.open b:after{content:" ]"}
+footer.w{border-top:1px solid var(--gb);padding-top:14px;font-size:11px}
+
+/* clusters, popups and captions had their own !important radii: square them too */
+.cw.cd,.cw.cd *,.cc,.cc *,.cap,.ncw .ncp,.ncw .ncp *,.fl2,.fl2 i,.cen,.oii{border-radius:0!important}
+
+/* the claim button's wrapper and the add-box don't need their own frame */
+.cta.g,.cta{background-image:none;border:0;background-color:transparent}
+.h3m h1 .cl{border:0;background:none}
 /* hero shirt text: no frame or shadow in either scheme (the light-mode rule was bringing the box back) */
 .cens,:root[data-theme="light"] .cens{box-shadow:none!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ---- three type levels: helvetica (words), system mono (the things you act on or read first), ocr-a (labels, readouts, machinery) ---- */
+:root{--sysmono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+.h3m h1,.h3m h1 *,.pill,nav a,nav .pill,.add button,.szb,.qty button,input,textarea,.ch h3,.ch h3 a,.ch .rk,.open b,.h3m p:first-child,.clm b,.hiw b,.hiw li:before,.hiw li::marker,.v b,h3,.pc h2,.poc h2{font-family:var(--sysmono)}
+.sbar,.boot pre,.mu,dt,.by,.by2,footer,.badge,.lbm,.chip,.note,h2.sh,.cdw span,.ph div span,.thm,.ncl,.sb-m,.open .mu,.bar+.mu{font-family:"OCR-A",var(--sysmono)}
+.mu.sub,.mu.lede{font-family:inherit}
+
+/* helvetica a touch heavier; the wordmark goes back to helvetica */
+body{font-weight:600}
+nav a.brand,.brand{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.06em}
+
+/* scanlines live in the page itself (behind everything), so cards' images and the moodboard stay clean */
+:root{--scan:repeating-linear-gradient(0deg,rgba(220,223,210,.07) 0 1px,transparent 1px 4px)}
+:root[data-theme="light"]{--scan:repeating-linear-gradient(0deg,rgba(20,21,15,.08) 0 1px,transparent 1px 4px)}
+body{background-image:var(--scan);background-attachment:fixed}
+.sbar,.boot{background-image:var(--scan)}
+
+/* scanlines back over the whole page; the moodboard (cluster cards, tiles, lightbox) is lifted above them */
+body{background-image:none}
+.sbar,.boot{background-image:none}
+body:after{z-index:350;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.5}
+:root[data-theme="light"] body:after{opacity:.22}
+.sbar{z-index:340}
+.cw,.mi{z-index:360}
+
+/* =====================================================================
+   v2 "chroma/os": ticker, windowed hero, marquee, unframed moodboard
+   ===================================================================== */
+/* ticker strip */
+.tk{position:relative;z-index:500;overflow:hidden;background:var(--ac);color:#0a0b09;height:28px;border-bottom:1px solid rgba(0,0,0,.4)}
+.tk-track{display:flex;width:max-content;animation:tkmove 38s linear infinite}
+.tk-row{display:flex;align-items:center;gap:0;flex:none}
+.tk-row span,.tk-row a{font:500 11px/28px "OCR-A",var(--sysmono);letter-spacing:0;text-transform:none;color:#0a0b09;text-decoration:none;white-space:nowrap}
+.tk-row a{text-decoration:underline;text-underline-offset:3px}
+.tk-row i{display:inline-block;width:6px;height:6px;margin:0 28px;background:#0a0b09;vertical-align:middle}
+.tk-row span i{margin:0 0 0 28px}
+@keyframes tkmove{to{transform:translateX(-33.333%)}}
+@media(prefers-reduced-motion:reduce){.tk-track{animation:none}}
+/* chrome: flat nav bar, no pill */
+.navw{margin-top:0}
+nav.g{margin-top:12px;background-color:rgba(10,11,9,.7)}
+:root[data-theme="light"] nav.g{background-color:rgba(228,225,216,.8)}
+/* page background: black with a warm floor, like the doron/stripe gradients */
+body{background:linear-gradient(180deg,var(--bg) 0,var(--bg) 55%,color-mix(in srgb,var(--ac) 16%,var(--bg)) 100%) fixed,var(--bg)}
+:root[data-theme="light"] body{background:linear-gradient(180deg,var(--bg) 0,var(--bg) 55%,color-mix(in srgb,var(--ac) 18%,var(--bg)) 100%) fixed,var(--bg)}
+/* the hero lives in a software window */
+.hero3{min-height:0;padding:36px 16px 40px;justify-content:flex-start}
+.hwin{width:min(720px,94vw);border:1px solid var(--gb);background:color-mix(in srgb,var(--bg) 82%,transparent);text-align:left}
+.hwt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:9px 14px;border-bottom:1px solid var(--gb);font:500 11px/1 "OCR-A",var(--sysmono);color:var(--ink)}
+.hwt span:nth-child(2){text-align:center}
+.hwt span:last-child{text-align:right;color:var(--mu)}
+.hwtabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--gb)}
+.hwtabs span{display:flex;align-items:center;gap:8px;padding:10px 14px;font:500 11px/1 "OCR-A",var(--sysmono);color:var(--mu);border-right:1px solid var(--gb)}
+.hwtabs span:last-child{border-right:0}
+.hwtabs i{width:7px;height:7px;background:var(--gb)}
+.hwtabs i.on{background:var(--ac)}
+.hwtabs b{margin-left:auto;font-weight:500;color:var(--ink)}
+.hwb{display:grid;place-items:center;padding:clamp(18px,3vw,34px) 0 0;background-image:linear-gradient(var(--hl) 1px,transparent 1px),linear-gradient(90deg,var(--hl) 1px,transparent 1px);background-size:32px 32px}
+.hwin .tw{width:min(500px,76vw,52svh)}
+.hwin .h3m{padding:6px 16px 26px;border-top:1px solid var(--gb);margin-top:-1px;background:var(--bg)}
+.hwin .h3m h1{font-size:clamp(26px,6vw,64px);max-width:100%}
+.hwin .h3m .cta.one{margin-top:14px}
+.hero3 .dn{margin-top:20px}
+/* marquee of cluster names */
+.mq{overflow:hidden;border-top:1px solid var(--gb);border-bottom:1px solid var(--gb);margin:8px 0 0;padding:18px 0}
+.mq-track{display:flex;width:max-content;animation:mqmove 60s linear infinite}
+.mq-row{display:flex;flex:none;gap:clamp(36px,5vw,72px);padding-right:clamp(36px,5vw,72px)}
+.mq-row span{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(34px,6.4vw,92px);letter-spacing:-.07em;line-height:1;white-space:nowrap;color:var(--ink)}
+.mq-row sup{font:500 11px/1 "OCR-A",var(--sysmono);letter-spacing:0;margin-left:6px;vertical-align:top;color:var(--mu)}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mqmove{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mq-track{animation:none}}
+/* moodboard: no frames around clusters, the work floats on black */
+.cw.cd,.cw.cd.g,.top3 .cw,.mb .cw{background:none!important;background-image:none!important;border:0!important}
+.cw.cd:hover{outline:1px solid var(--gb);outline-offset:6px}
+.top3,.mb .board{gap:clamp(28px,4vw,56px)}
+.ch h3{font:700 clamp(20px,2.2vw,30px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.06em}
+.restlabel:before,.restlabel{display:none}
+/* section titles: oversized helvetica, small ocr-a captions */
+section h2{font-size:clamp(38px,6.6vw,96px);line-height:.92;letter-spacing:-.075em;font-weight:700}
+.hd p.mu{font-family:"OCR-A",var(--sysmono);font-size:12px;max-width:44ch}

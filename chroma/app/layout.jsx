@@ -6,6 +6,9 @@ import AuthPrompt from '../components/AuthPrompt'
 import Aberration from '../components/Aberration'
 import Backdrop from '../components/Backdrop'
 import PageReveal from '../components/PageReveal'
+import BootScreen from '../components/BootScreen'
+import Ticker from '../components/Ticker'
+import StatusBar from '../components/StatusBar'
 import Link from 'next/link'
 
 export const metadata = {
@@ -33,8 +36,10 @@ export default function RootLayout({ children }) {
       <body>
         <AuthProvider>
           <MoodboardProvider>
+            <BootScreen />
             <Backdrop />
             <Aberration />
+            <Ticker />
             <Nav />
             <AuthPrompt />
             <PageReveal>{children}</PageReveal>
@@ -43,6 +48,7 @@ export default function RootLayout({ children }) {
               <Link href="/privacy">privacy</Link> <Link href="/copyright">copyright</Link>{' '}
               <Link href="/design-tool">super secret design tool</Link>
             </footer>
+            <StatusBar />
           </MoodboardProvider>
         </AuthProvider>
       </body>
