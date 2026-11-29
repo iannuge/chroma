@@ -187,6 +187,9 @@ export default function Home() {
   const first = useRef(true)
 
   const idx = !drop ? 0 : drop.status === 'shipped' ? PHASES.length : Math.max(0, ORDER.indexOf(drop.status))
+  // which of the five steps the drop is on right now
+  const STEP_OF = { moodboard: 1, approval: 2, design: 3, sold_out: 3, printing: 4, shipped: 4 }
+  const curStep = drop && STEP_OF[drop.status] != null ? STEP_OF[drop.status] : 1
   const goal = progress.goal || 20
   const claimed = progress.claimed || 0
   const price = drop ? '$' + Math.round(drop.price_cents / 100) : '$--'
@@ -243,27 +246,7 @@ export default function Home() {
           <div className="hwb">
             <TeeHero />
           </div>
-          <div className="hwf">
-            <HeroClock target={drop ? drop.next_iteration_at : null} />
-            <p className="mu">until clusters are chosen</p>
-            <Link href="/preorder" className="hbtn">
-              [ {cta} ]
-            </Link>
-          </div>
-        </div>
-        <a className="dn5" href="#board">
-          choose a direction ↓
-        </a>
-      </section>
-
-      <section id="board" className="idx">
-        <header className="sh3">
-          <span>01</span>
-          <h2>choose a direction</h2>
-          <p>one of these will guide the tee. vote for your favorites, add to a cluster, or start your own.</p>
-        </header>
-
-        <dl className="spec">
+          <dl className="spec">
           <div>
             <dt>no.</dt>
             <dd>chr-{q(drop ? drop.number : 0)}</dd>
@@ -287,6 +270,30 @@ export default function Home() {
             <dd>{PHASES[Math.min(idx, PHASES.length - 1)]}</dd>
           </div>
         </dl>
+          <div className="hwf">
+            <HeroClock target={drop ? drop.next_iteration_at : null} />
+            <p className="mu">until clusters are chosen</p>
+            <Link href="/preorder" className="hbtn">
+              [ {cta} ]
+            </Link>
+          </div>
+        </div>
+        <a className="dn5" href="#board">
+          choose a direction ↓
+        </a>
+      </section>
+
+      <section id="board" className="idx win">
+        <div className="hwt">
+          <span>01_clusters.idx</span>
+          <span className="mu">{q(clusters.length)} clusters</span>
+          <span aria-hidden="true">[x]</span>
+        </div>
+        <header className="sh3">
+          <h2>choose a direction</h2>
+          <p>one of these will guide the tee. vote for your favorites, add to a cluster, or start your own.</p>
+        </header>
+
 
         <Notice />
         <NewCluster />
@@ -308,9 +315,13 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className="how">
+      <section className="how win">
+        <div className="hwt">
+          <span>02_how_it_works.txt</span>
+          <span className="mu">step {String(curStep + 1).padStart(2, '0')} of 05</span>
+          <span aria-hidden="true">[x]</span>
+        </div>
         <header className="sh3">
-          <span>02</span>
           <h2>
             how it works{' '}
             <button
@@ -329,7 +340,7 @@ export default function Home() {
           <>
             <ol className="steps">
               {STEPS.map(([t, d], i) => (
-                <li key={t}>
+                <li key={t} className={i === curStep ? 'now' : ''} aria-current={i === curStep ? 'step' : undefined}>
                   <b>{i + 1}</b>
                   <h4>{t}</h4>
                   <p>{d}</p>
@@ -341,9 +352,13 @@ export default function Home() {
         )}
       </section>
 
-      <section id="about" className="abt">
+      <section id="about" className="abt win">
+        <div className="hwt">
+          <span>03_about.txt</span>
+          <span className="mu">ian</span>
+          <span aria-hidden="true">[x]</span>
+        </div>
         <header className="sh3">
-          <span>03</span>
           <h2>about</h2>
           <p>bridging the gap in taste between artist and audience.</p>
         </header>

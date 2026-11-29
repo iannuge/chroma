@@ -1301,3 +1301,43 @@ body{background:var(--bg)!important}
 *,*::before,*::after{border-radius:0!important}
 .thm .sw,.thm .sw *{border-radius:99px!important}
 .mi,.mib{clip-path:none}
+
+/* ---- v5 round 2: one graphic language (windows), left-justified, transparent ---- */
+.v5 section,.v5 .win{margin-top:0;padding-top:0;padding-bottom:0;text-align:left}
+.v5 h2,.v5 .sh3 h2{max-width:none;margin:0;margin-inline:0;text-align:left}
+.v5 .rh,.v5 .rt,.v5 .steps li,.v5 .abb,.v5 .abb p{text-align:left}
+.v5 .rt h3{margin:0 0 8px;text-align:left}
+/* only the number and the left edge are orange; titles stay white */
+.v5 .row.lead .rt h3{color:var(--ink)}
+/* sections are windows: same frame, title bar and grid as the t-shirt window */
+.v5 .win{margin:0 clamp(12px,2vw,28px) clamp(36px,6vw,72px);border:1px solid var(--rule);background:none!important}
+.v5 .idx{border-top:1px solid var(--rule)}
+.v5 .win .hwt{border-bottom:1px solid var(--rule)}
+.v5 .sh3{grid-template-columns:minmax(0,1fr) minmax(0,38ch);padding:clamp(28px,4vw,52px) 22px 22px;align-items:end}
+.v5 .sh3 h2{font-size:clamp(36px,6vw,88px)}
+@media(max-width:860px){.v5 .sh3{grid-template-columns:1fr}}
+.v5 .rows{border-top:1px solid var(--rule)}
+.v5 .row:first-child{border-top:0}
+.v5 .newc{border-top:1px solid var(--rule)}
+/* details grid lives in the shirt window */
+.hwin .spec{border-top:1px solid var(--rule);border-bottom:0;margin:0}
+.hwin .spec div{padding:11px 14px 13px}
+.hwin .spec dt{margin-bottom:8px}
+.hwin .spec dd{font-size:13px}
+@media(max-width:700px){.hwin .spec{grid-template-columns:repeat(2,1fr)}.hwin .spec div:nth-child(2n){border-right:0}.hwin .spec div{border-bottom:1px solid var(--rule)}}
+/* how it works: left-aligned cells, the current step boxed in orange, the rest white */
+.v5 .steps{border-top:1px solid var(--rule)}
+.v5 .steps li{position:relative;padding:20px 22px 30px;border-right:1px solid var(--rule)}
+.v5 .steps b{color:var(--ink)}
+.v5 .steps h4,.v5 .steps p{color:var(--ink)}
+.v5 .steps p{opacity:.72}
+.v5 .steps li.now{outline:2px solid var(--ac);outline-offset:-2px;z-index:1}
+.v5 .steps li.now b,.v5 .steps li.now h4{color:var(--ac)}
+.v5 .steps li.now p{opacity:1}
+.v5 .gift{padding:16px 22px;border-top:1px solid var(--rule)}
+/* about: left-aligned, squares tucked in beside the words */
+.v5 .abb{display:grid;grid-template-columns:auto minmax(0,64ch);gap:18px 36px;justify-content:start;padding:0 22px 34px;align-items:start}
+.v5 .abb .sq3{grid-column:1;grid-row:1;padding-top:8px}
+.v5 .abb p{grid-column:2;margin:0 0 16px}
+.v5 .abb .sq3 + p{grid-row:1}
+@media(max-width:860px){.v5 .abb{grid-template-columns:1fr}.v5 .abb .sq3,.v5 .abb p{grid-column:1;grid-row:auto}}
