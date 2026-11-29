@@ -1558,3 +1558,23 @@ body{background:var(--bg)!important}
 .v5 .abb .sq3{grid-row:1;grid-column:1;order:-1;padding:0 0 14px}
 .v5 .abb{justify-content:center;gap:0}
 .v5 .abb .sq3+p,.v5 .abb p{grid-row:auto;margin:0 0 16px}
+
+/* past drops: the tees live in the same shared hairline grid as the clusters */
+.early .wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;max-width:none;border-top:1px solid var(--rule);border-right:1px solid var(--rule);background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}
+:root[data-theme="light"] .early .wk{background:rgba(255,255,255,.34)}
+.early .wkt{border:0!important;border-radius:0!important;background:none!important;aspect-ratio:1;padding:clamp(14px,2.4vw,34px);box-shadow:inset 1px 0 0 var(--rule),inset 0 -1px 0 var(--rule)!important;transition:background .15s;transform:none!important}
+.early .wkt:hover,.early .wkt:focus-visible{background:var(--gl)!important;transform:none!important}
+.early .wkt img{transition:transform .4s cubic-bezier(.2,.75,.2,1)}
+.early .wkt:hover img{transform:scale(1.04)}
+@media(max-width:860px){.early .wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* how it works plus: a drawn plus/minus, centered on the heading */
+.v5 .how .sh3 h2{display:flex;align-items:center;justify-content:center;gap:.28em}
+.hx{position:relative;display:block;flex:none;width:clamp(34px,3.4vw,48px);height:clamp(34px,3.4vw,48px);min-width:0;min-height:0;margin:0;padding:0;vertical-align:baseline;font-size:0;line-height:0;color:var(--ink);background:none;border:1px solid var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.hx::before,.hx::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%);transition:transform .3s cubic-bezier(.2,.75,.2,1),opacity .2s}
+.hx::before{width:42%;height:2px}
+.hx::after{width:2px;height:42%}
+.hx[aria-expanded="true"]::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.hx:hover{background:var(--ink);color:var(--bg)}
+.hx[aria-expanded="true"]{border-color:var(--ac);color:var(--ac)}
+.hx[aria-expanded="true"]:hover{background:var(--ac);color:var(--bg)}
