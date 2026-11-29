@@ -89,35 +89,41 @@ function NewCluster() {
   )
 }
 
-// Size the cell so every image of the open cluster fits in the viewport at once.
-function useFit(ref, n, active) {
-  const [cell, setCell] = useState(0)
-  const fit = useCallback(() => {
+// Masonry columns for the open cluster: start from the viewport's shape, then add columns until it all fits on screen.
+function useCols(ref, n, active) {
+  const [cols, setCols] = useState(0)
+  const start = useCallback(() => {
     const el = ref.current
-    if (!el || !n) return
-    const gap = 10
+    if (!el || !n) return 1
     const W = el.clientWidth
-    const H = Math.max(240, window.innerHeight - 52 - 120)
-    const cols = Math.max(1, Math.min(n, Math.ceil(Math.sqrt((n * W) / H))))
-    const rows = Math.ceil(n / cols)
-    const c = Math.floor(Math.min((W - gap * (cols - 1)) / cols, (H - gap * (rows - 1)) / rows))
-    setCell(Math.max(72, c))
-    el.style.setProperty('--cols', cols)
+    const H = Math.max(240, window.innerHeight - 52 - 110)
+    return Math.max(1, Math.min(n, 8, Math.ceil(Math.sqrt((n * W) / H))))
+  }, [ref, n])
+  const grow = useCallback(() => {
+    const el = ref.current
+    if (!el) return
+    const H = Math.max(240, window.innerHeight - 52 - 110)
+    setCols((c) => (el.scrollHeight > H + 4 && c < Math.min(n, 8) ? c + 1 : c))
   }, [ref, n])
   useEffect(() => {
     if (!active) return
-    fit()
-    window.addEventListener('resize', fit)
-    return () => window.removeEventListener('resize', fit)
-  }, [active, fit])
-  return cell
+    setCols(start())
+    const on = () => setCols(start())
+    window.addEventListener('resize', on)
+    return () => window.removeEventListener('resize', on)
+  }, [active, start])
+  return [cols, grow]
 }
 
 function Row({ c, n, lead, open, onToggle }) {
   const { vote } = useMoodboard()
   const thumbs = c.items.slice(0, 4)
   const pan = useRef(null)
-  const cell = useFit(pan, c.items.length, open)
+  const [seen, setSeen] = useState(false)
+  const [cols, grow] = useCols(pan, c.items.length, open)
+  useEffect(() => {
+    if (open) setSeen(true)
+  }, [open])
   return (
     <li className={'row' + (lead ? ' lead' : '') + (open ? ' open' : '')} id={'c-' + c.id} data-flip={c.id}>
       <div
@@ -157,24 +163,31 @@ function Row({ c, n, lead, open, onToggle }) {
           {open ? '↑' : '↓'}
         </span>
       </div>
-      {open && (
-        <div className="rp">
-          <div className="rg" ref={pan} style={cell ? { '--cell': cell + 'px' } : undefined}>
-            {c.items.map((it) => (
-              <Link key={it.id} href={'/cluster/' + c.id} className="rc" title={it.caption || c.name}>
-                {it.img ? (
-                  <i style={{ backgroundImage: 'url("' + thumbUrl(it.img, 640) + '")' }} />
-                ) : (
-                  <i style={{ backgroundColor: it.color }} />
-                )}
-              </Link>
-            ))}
-          </div>
-          <p className="rf">
-            <Link href={'/cluster/' + c.id}>open the cluster, comment and add →</Link>
-          </p>
+      <div className="rp" aria-hidden={!open}>
+        <div className="rpi">
+          {seen && (
+            <>
+              <div className="rm" ref={pan} style={cols ? { '--cols': cols } : undefined}>
+                {c.items.map((it) => (
+                  <Link key={it.id} href={'/cluster/' + c.id} className="rc" title={it.caption || c.name} tabIndex={open ? 0 : -1}>
+                    {it.img ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={thumbUrl(it.img, 720)} alt={it.caption || c.name} onLoad={grow} decoding="async" />
+                    ) : (
+                      <span style={{ background: it.color }} />
+                    )}
+                  </Link>
+                ))}
+              </div>
+              <p className="rf">
+                <Link href={'/cluster/' + c.id} tabIndex={open ? 0 : -1}>
+                  open the cluster, comment and add →
+                </Link>
+              </p>
+            </>
+          )}
         </div>
-      )}
+      </div>
     </li>
   )
 }
@@ -201,20 +214,37 @@ export default function Home() {
         ? 'on the waitlist'
         : 'claim a shirt'
 
-  // opening a cluster closes the last one and frames the page on the new one
+  // opening a cluster closes the last one; the page glides to frame the new one while the rows animate
   useEffect(() => {
     if (first.current) {
       first.current = false
       return
     }
     if (!openId) return
-    const t = setTimeout(() => {
+    let raf = 0
+    let stop = false
+    const t0 = performance.now()
+    const cancel = () => {
+      stop = true
+    }
+    window.addEventListener('wheel', cancel, { passive: true })
+    window.addEventListener('touchstart', cancel, { passive: true })
+    window.addEventListener('keydown', cancel)
+    const step = (now) => {
       const el = document.getElementById('c-' + openId)
-      if (!el) return
-      const y = el.getBoundingClientRect().top + window.scrollY - 52
-      window.scrollTo({ top: y, behavior: 'smooth' })
-    }, 60)
-    return () => clearTimeout(t)
+      if (stop || !el || now - t0 > 900) return
+      const target = el.getBoundingClientRect().top + window.scrollY - 52
+      const d = target - window.scrollY
+      window.scrollTo(0, window.scrollY + (Math.abs(d) < 1 ? d : d * 0.16))
+      raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('wheel', cancel)
+      window.removeEventListener('touchstart', cancel)
+      window.removeEventListener('keydown', cancel)
+    }
   }, [openId])
 
   return (

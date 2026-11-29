@@ -1341,3 +1341,22 @@ body{background:var(--bg)!important}
 .v5 .abb p{grid-column:2;margin:0 0 16px}
 .v5 .abb .sq3 + p{grid-row:1}
 @media(max-width:860px){.v5 .abb{grid-template-columns:1fr}.v5 .abb .sq3,.v5 .abb p{grid-column:1;grid-row:auto}}
+
+/* ---- cluster expand: smooth, masonry, no frames ---- */
+.v5 .rp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.75,.2,1);padding:0}
+.v5 .row.open .rp{grid-template-rows:1fr}
+.v5 .rpi{overflow:hidden;min-height:0;padding:0 22px 0 104px}
+.v5 .row.open .rpi{padding-bottom:26px}
+.v5 .rm{columns:var(--cols,3);column-gap:12px;opacity:0;transform:translateY(14px);transition:opacity .4s ease .1s,transform .55s cubic-bezier(.2,.75,.2,1) .05s}
+.v5 .row.open .rm{opacity:1;transform:none}
+.v5 .rc{display:block;break-inside:avoid;margin:0 0 12px;width:auto;height:auto;background:none;border:0}
+.v5 .rc img,.v5 .rc span{display:block;width:100%;height:auto}
+.v5 .rc span{aspect-ratio:1}
+.v5 .rf{margin:2px 0 0;opacity:0;transition:opacity .3s ease .25s}
+.v5 .row.open .rf{opacity:1}
+/* the thumbnails step aside while the full elements are showing */
+.v5 .rth{transition:opacity .3s ease,transform .45s cubic-bezier(.2,.75,.2,1)}
+.v5 .row.open .rth{opacity:0;transform:translateX(14px);pointer-events:none}
+.v5 .rh{transition:background .2s}
+@media(max-width:700px){.v5 .rpi{padding:0 16px}.v5 .rm{columns:2}}
+@media(prefers-reduced-motion:reduce){.v5 .rp,.v5 .rm,.v5 .rf,.v5 .rth{transition:none}}
