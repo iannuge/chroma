@@ -1670,3 +1670,4 @@ body{background:var(--bg)!important}
   .gc .gh button{min-width:44px;min-height:44px;width:44px;height:44px}
   .v5 .idx.win>p,.v5 .idx.win .blurb,.v5 .idx.win p{font-size:11px;letter-spacing:.01em;text-wrap:balance}
 }
+@media (max-width:700px){.cgrid{grid-template-columns:minmax(0,1fr)}.gc,.gx,.rm{min-width:0;max-width:100%}.rm{column-gap:8px}}
