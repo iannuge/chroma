@@ -3,6 +3,7 @@ import AuthProvider from '../components/AuthProvider'
 import MoodboardProvider from '../components/MoodboardProvider'
 import Nav from '../components/Nav'
 import AuthPrompt from '../components/AuthPrompt'
+import Backdrop from '../components/Backdrop'
 import Aberration from '../components/Aberration'
 import PageReveal from '../components/PageReveal'
 import Link from 'next/link'
@@ -32,6 +33,7 @@ export default function RootLayout({ children }) {
       <body>
         <AuthProvider>
           <MoodboardProvider>
+            <Backdrop />
             <Aberration />
             <Nav />
             <AuthPrompt />

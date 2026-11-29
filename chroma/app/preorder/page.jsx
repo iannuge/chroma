@@ -150,6 +150,11 @@ export default function ClaimShirt() {
         </div>
 
         <div className="g pop">
+          <div className="hwt wbar">
+            <span>claim.exe</span>
+            <span className="mu">drop {pad(drop ? drop.number : 0)}</span>
+            <span aria-hidden="true">[x]</span>
+          </div>
           <div className="pop-price">
             <b>{price}</b>
             <span className="mu">limited run of {goal}</span>
