@@ -412,12 +412,12 @@ export default function Home() {
             <HeroClock target={drop ? drop.next_iteration_at : null} />
             <p className="mu">until the top three get mockups</p>
             <Link href="/preorder" className="hbtn">
-              [ {cta} ]
+              {cta} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
         <a className="dn5" href="#board">
-          choose a direction ↓
+          choose a direction <span aria-hidden="true">↓</span>
         </a>
       </section>
 
