@@ -1427,3 +1427,18 @@ body{background:var(--bg)!important}
 .trk5 .bar i{border-radius:0}
 .trk5 .trr.mu{padding-top:0;color:var(--mu)}
 @media(max-width:860px){.phs{grid-template-columns:repeat(2,1fr)}.phs div{border-bottom:1px solid var(--rule)}}
+
+/* start a cluster: a tab that slides open */
+.v5 .newc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.v5 .newb{padding:18px 20px}
+.v5 .newc.on .newb{background:var(--gl)}
+.v5 .newc.on .newb span{border-color:var(--ac);color:var(--ac)}
+.newx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.75,.2,1);background:var(--gl)}
+.newc.on .newx{grid-template-rows:1fr}
+.newi{overflow:hidden;min-height:0}
+.newx .newf{padding:6px 20px 22px;opacity:0;transform:translateY(10px);transition:opacity .35s ease .1s,transform .5s cubic-bezier(.2,.75,.2,1) .05s;grid-template-columns:140px minmax(0,420px) auto;justify-content:start;align-items:end}
+.newc.on .newx .newf{opacity:1;transform:none}
+.newx .nfp{width:140px;height:140px;cursor:pointer;background-size:contain;background-color:none}
+.newx .newf input[type=text]{background:none;border:1px solid var(--rule);color:var(--ink);font:500 14px/1 var(--sysmono)}
+@media(max-width:700px){.newx .newf{grid-template-columns:1fr}.newx .nfp{width:100%}}
+@media(prefers-reduced-motion:reduce){.newx,.newx .newf{transition:none}}

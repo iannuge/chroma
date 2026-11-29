@@ -59,32 +59,35 @@ function NewCluster() {
   return (
     <div className={'newc' + (openF ? ' on' : '')}>
       <button type="button" className="newb" onClick={toggle} aria-expanded={openF}>
-        <span>+</span> start a cluster
+        <span>{openF ? '−' : '+'}</span> start a cluster
       </button>
-      {openF && (
-        <form className="newf" onSubmit={submit}>
-          <label className="nfp" style={preview ? { backgroundImage: 'url("' + preview + '")' } : undefined}>
-            {!preview && <span className="mu">first image</span>}
-            <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files[0] || null)} />
-          </label>
-          <input
-            type="text"
-            placeholder="cluster title"
-            aria-label="cluster title"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            maxLength={60}
-          />
-          <button className="go" disabled={busy}>
-            {busy ? 'adding…' : 'start cluster →'}
-          </button>
-          {hint && (
-            <p className="mu" role="status">
-              {hint}
-            </p>
-          )}
-        </form>
-      )}
+      <div className="newx" aria-hidden={!openF}>
+        <div className="newi">
+          <form className="newf" onSubmit={submit}>
+            <label className="nfp" style={preview ? { backgroundImage: 'url("' + preview + '")' } : undefined}>
+              {!preview && <span className="mu">first image</span>}
+              <input type="file" accept="image/*" tabIndex={openF ? 0 : -1} onChange={(e) => setFile(e.target.files[0] || null)} />
+            </label>
+            <input
+              type="text"
+              placeholder="cluster title"
+              aria-label="cluster title"
+              tabIndex={openF ? 0 : -1}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              maxLength={60}
+            />
+            <button className="go" disabled={busy} tabIndex={openF ? 0 : -1}>
+              {busy ? 'adding…' : 'start cluster →'}
+            </button>
+            {hint && (
+              <p className="mu" role="status">
+                {hint}
+              </p>
+            )}
+          </form>
+        </div>
+      </div>
     </div>
   )
 }
