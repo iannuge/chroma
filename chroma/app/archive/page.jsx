@@ -38,11 +38,6 @@ function PastDrop({ drop, cluster, onOpen }) {
       </div>
 
       <div className="g pdt">
-        <div className="hwt wbar">
-          <span>drop_{pad(drop.number)}.pxl</span>
-          <span className="mu">shipped</span>
-          <span aria-hidden="true">[x]</span>
-        </div>
         <h3>
           Drop {pad(drop.number)}: {drop.theme}
         </h3>
@@ -87,9 +82,6 @@ export default function Archive() {
 
   return (
     <main className="w page early">
-      <Link className="bk g" href="/">
-        Back home
-      </Link>
 
       {past.length > 0 ? (
         <>

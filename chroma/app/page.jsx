@@ -252,14 +252,6 @@ export default function Home() {
     <main className="v5">
       <section className="hwrap">
         <div className="hwin">
-          <div className="hwt">
-            <span>chroma_tee.pxl</span>
-            <span className="mu">
-              drop {q(drop ? drop.number : 0)}
-              {drop && drop.theme ? ' · ' + drop.theme : ''}
-            </span>
-            <span aria-hidden="true">[x]</span>
-          </div>
           <div className="hwtabs">
             <span>
               <i className="on" />
@@ -315,11 +307,6 @@ export default function Home() {
       </section>
 
       <section id="board" className="idx win">
-        <div className="hwt">
-          <span>01_clusters.idx</span>
-          <span className="mu">{q(clusters.length)} clusters</span>
-          <span aria-hidden="true">[x]</span>
-        </div>
         <header className="sh3">
           <h2>choose a direction</h2>
           <p>one of these will guide the tee. vote for your favorites, add to a cluster, or start your own.</p>
@@ -353,11 +340,6 @@ export default function Home() {
       </section>
 
       <section className="how win">
-        <div className="hwt">
-          <span>02_how_it_works.txt</span>
-          <span className="mu">step {String(curStep + 1).padStart(2, '0')} of 05</span>
-          <span aria-hidden="true">[x]</span>
-        </div>
         <header className="sh3">
           <h2>
             how it works{' '}
@@ -390,11 +372,6 @@ export default function Home() {
       </section>
 
       <section id="about" className="abt win">
-        <div className="hwt">
-          <span>03_about.txt</span>
-          <span className="mu">ian</span>
-          <span aria-hidden="true">[x]</span>
-        </div>
         <header className="sh3">
           <h2>about</h2>
           <p>bridging the gap in taste between artist and audience.</p>
@@ -417,6 +394,10 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <div className="foot fwhome">
+        <div className="fw">chroma</div>
+      </div>
     </main>
   )
 }

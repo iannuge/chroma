@@ -1360,3 +1360,12 @@ body{background:var(--bg)!important}
 .v5 .rh{transition:background .2s}
 @media(max-width:700px){.v5 .rpi{padding:0 16px}.v5 .rm{columns:2}}
 @media(prefers-reduced-motion:reduce){.v5 .rp,.v5 .rm,.v5 .rf,.v5 .rth{transition:none}}
+
+/* ---- simplify: no fake window bars, wordmark on home only, left-aligned inner pages ---- */
+.fwhome{border-top:0;padding-bottom:0}
+.foot{padding-top:18px}
+.po .pop{padding:22px 0}
+.po .pocs{max-width:none;margin-inline:0;grid-template-columns:minmax(0,520px)}
+.po .pof{text-align:left;margin:0;padding:0 22px}
+.early .wk{max-width:none;margin-inline:0;justify-content:start}
+.v5 .win>.sh3:first-child{padding-top:clamp(28px,4vw,52px)}

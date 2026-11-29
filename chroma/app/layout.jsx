@@ -39,7 +39,6 @@ export default function RootLayout({ children }) {
             <AuthPrompt />
             <PageReveal>{children}</PageReveal>
             <footer className="foot">
-              <div className="fw">chroma</div>
               <div className="fl">
                 <span>crowdsourced art direction on a graphic tee.</span>
                 <span>

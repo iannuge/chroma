@@ -139,14 +139,11 @@ export default function ClaimShirt() {
 
   return (
     <main className="w page po">
-      <Link className="bk g" href="/">
-        Back home
-      </Link>
 
       <div className="cvh">
         <h1>Claim a shirt</h1>
         <p className="mu">
-          [drop {pad(drop ? drop.number : 0)}: {drop ? drop.theme : 'genesis'}]
+          drop {pad(drop ? drop.number : 0)}: {drop ? drop.theme : 'genesis'}
         </p>
       </div>
 
@@ -156,11 +153,6 @@ export default function ClaimShirt() {
         </div>
 
         <div className="g pop">
-          <div className="hwt wbar">
-            <span>claim.exe</span>
-            <span className="mu">drop {pad(drop ? drop.number : 0)}</span>
-            <span aria-hidden="true">[x]</span>
-          </div>
           <div className="pop-price">
             <b>{price}</b>
             <span className="mu">limited run of {goal}</span>
