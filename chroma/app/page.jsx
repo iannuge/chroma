@@ -365,20 +365,6 @@ export default function Home() {
     <main className="v5">
       <section className="hwrap">
         <div className="hwin">
-          <div className="hwtabs">
-            <span>
-              <i className="on" />
-              claimed <b>{q(claimed)}</b>
-            </span>
-            <span>
-              <i />
-              open <b>{q(Math.max(0, goal - claimed))}</b>
-            </span>
-            <span>
-              <i />
-              clusters <b>{q(clusters.length)}</b>
-            </span>
-          </div>
           <div className="hwb">
             <TeeHero />
           </div>
@@ -475,7 +461,6 @@ export default function Home() {
               {how ? '−' : '+'}
             </button>
           </h2>
-          <p>crowdsourced art direction on a graphic tee.</p>
         </header>
         {how && (
           <>

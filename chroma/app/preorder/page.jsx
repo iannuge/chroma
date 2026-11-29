@@ -138,7 +138,7 @@ export default function ClaimShirt() {
   const pickSize = !st && !hasOrder && (!user || claimsReady)
 
   return (
-    <main className="w page po">
+    <main className="w page po claimp">
 
       <div className="cvh">
         <h1>Claim a shirt</h1>

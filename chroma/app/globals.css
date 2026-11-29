@@ -1490,3 +1490,48 @@ body{background:var(--bg)!important}
 .gc .gadd input{display:none}
 /* an old global .open rule (the live cards' "open" label) was adding margin to the expanded cell */
 .gc.open{display:flex;justify-content:flex-start;margin:0}
+
+/* ================= polish pass: one margin, calmer type, fewer boxes ================= */
+:root{--gut:clamp(18px,5.5vw,84px)}
+/* every inner page uses the same side margin as the framed sections on the home page */
+.w.page{padding:92px var(--gut) 72px;max-width:none}
+.page .cvh{gap:10px;margin:0 0 clamp(28px,4vw,48px);padding-bottom:20px}
+.page .cvh h1{font-size:clamp(40px,6.4vw,96px);line-height:.9}
+.page .cvh .mu{font-size:12px;line-height:1.5}
+/* home section headings were shouting: bring them down a notch */
+.v5 .sh3 h2{font-size:clamp(30px,4.6vw,64px)}
+.v5 .sh3{padding:clamp(22px,3vw,36px) 22px 20px}
+.v5 .how .sh3{grid-template-columns:1fr}
+/* the hero window keeps one set of numbers (the details grid), no tab strip */
+.hwb{border-top:0}
+/* background marks: half as loud */
+.bd-marks{opacity:.5}
+/* footer lines up with the frames */
+.foot{padding-left:var(--gut);padding-right:var(--gut)}
+.foot .fl{justify-content:flex-end}
+.fwhome .fw{margin-left:-.05em}
+/* legal pages and claim copy: one calm column, no boxes */
+.po .pocs{display:grid;grid-template-columns:minmax(0,70ch);gap:0;margin:0}
+.po .poc{padding:26px 0 28px;border:0!important;border-top:1px solid var(--rule)!important;background:none!important}
+.po .poc:first-child{border-top:0!important;padding-top:0}
+.po .poc h2{font-size:clamp(20px,2.2vw,28px);margin:0 0 12px}
+.po .poc p{font-size:15px;line-height:1.5;margin:0 0 10px}
+.po .pof{padding:22px 0 0;border-top:1px solid var(--rule);margin:0}
+/* claim: the four steps run across the page */
+.claimp .pocs{grid-template-columns:1fr;margin-top:clamp(36px,5vw,64px)}
+.claimp .poc{border-top:0!important;padding:0 0 8px}
+.claimp .poc h2{font-size:clamp(26px,3.2vw,44px);margin-bottom:22px}
+.claimp .hiw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 20px;border-top:1px solid var(--rule);list-style:none;padding:0}
+.claimp .hiw li{padding:18px 22px 22px 0;margin:0;font-size:14px;line-height:1.45}
+.claimp .hiw li+li{padding-left:22px;border-left:1px solid var(--rule)}
+.claimp .hiw li:before{position:static;display:block;margin-bottom:10px;font-size:12px}
+.claimp .poc>p{max-width:64ch;font-size:14px}
+@media(max-width:860px){.claimp .hiw{grid-template-columns:1fr 1fr}.claimp .hiw li:nth-child(odd){border-left:0;padding-left:0}.claimp .hiw li{border-top:1px solid var(--rule)}.claimp .hiw li:nth-child(-n+2){border-top:0}}
+@media(max-width:560px){.claimp .hiw{grid-template-columns:1fr}.claimp .hiw li{border-left:0!important;padding-left:0!important;border-top:1px solid var(--rule)}.claimp .hiw li:first-child{border-top:0}}
+/* past drops: tees sit on the page, no frame per tee */
+.early .wk{gap:clamp(8px,2vw,28px);margin-top:0}
+.early .wkt{border:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.early .wkt:hover{box-shadow:none!important}
+.early .cvh{margin-bottom:clamp(28px,4vw,48px)}
+.early .cvh .sub{margin:0;max-width:52ch;font-size:15px;line-height:1.45}
+.early .cvh .pill{margin-top:6px}

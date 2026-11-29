@@ -41,7 +41,6 @@ export default function RootLayout({ children }) {
             <PageReveal>{children}</PageReveal>
             <footer className="foot">
               <div className="fl">
-                <span>crowdsourced art direction on a graphic tee.</span>
                 <span>
                   <Link href="/terms">terms</Link> <Link href="/privacy">privacy</Link>{' '}
                   <Link href="/copyright">copyright</Link>{' '}
