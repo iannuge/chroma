@@ -1535,3 +1535,8 @@ body{background:var(--bg)!important}
 .early .cvh{margin-bottom:clamp(28px,4vw,48px)}
 .early .cvh .sub{margin:0;max-width:52ch;font-size:15px;line-height:1.45}
 .early .cvh .pill{margin-top:6px}
+/* a global section{margin-top} was stacking 140px between every legal section */
+.po .poc,.po section{margin-top:0}
+.po .pof{font-size:12px;line-height:1.5}
+.page .cvh h1{margin-bottom:2px}
+.early .cvh .sub{margin-top:6px}
