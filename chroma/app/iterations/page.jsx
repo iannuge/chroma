@@ -7,9 +7,6 @@ export const metadata = { title: 'Previous iterations – CHROMA' }
 export default function Iterations() {
   return (
     <main className="w page">
-      <Link className="bk g" href="/">
-        Back home
-      </Link>
       <div className="cvh">
         <h1>Previous iterations</h1>
         <span className="mu">A new iteration lands every week.</span>

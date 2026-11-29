@@ -11,9 +11,6 @@ export default function PublicProfile() {
   const { user } = useAuth()
   return (
     <main className="w page">
-      <Link className="bk g" href="/">
-        Back home
-      </Link>
       {id ? <ProfileView key={id} uid={id} isMe={!!user && user.id === id} /> : null}
     </main>
   )
