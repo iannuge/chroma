@@ -1591,3 +1591,83 @@ body{background:var(--bg)!important}
 .expl{display:grid;gap:16px;justify-items:center;padding:4px 22px 34px;text-align:center}
 .expl p{margin:0;max-width:62ch;font:500 14px/1.6 var(--sysmono);letter-spacing:-.03em;color:var(--ink)}
 .expl p+p{color:var(--ink)}
+
+/* hero hierarchy: choose a direction + claim a shirt are loudest, then the countdown, the details grid last */
+.dn5{display:block;margin:clamp(22px,3.4vw,44px) auto 0;font:700 clamp(38px,min(7.6vw,11svh),112px)/.92 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.07em;color:var(--ink);text-align:center;text-decoration:none;transition:color .15s}
+.dn5 span{color:var(--ac);display:inline-block;transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+.dn5:hover{color:var(--ac)}
+.dn5:hover span{transform:translateY(.08em)}
+.hwf{padding:16px 0 0;gap:6px}
+.hwf h1{font-size:clamp(20px,2.6vw,26px);color:var(--ink);opacity:.9}
+.hwf p{padding:0 16px;margin-bottom:6px}
+.hwf .hbtn{display:flex;justify-content:center;align-items:center;gap:.4em;width:100%;margin:10px 0 0;padding:clamp(16px,2vw,22px) 16px;background:var(--ac);color:#0b0b0b;border:0;border-radius:0;font:700 clamp(22px,2.6vw,32px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.05em;text-decoration:none;transition:background .15s,color .15s}
+.hwf .hbtn:hover{background:var(--ink);color:var(--bg)}
+.hwf .hbtn span{display:inline-block;transition:transform .3s cubic-bezier(.2,.75,.2,1)}
+.hwf .hbtn:hover span{transform:translateX(.15em)}
+.hwin .spec div{padding:9px 14px 10px}
+.hwin .spec dt{font-size:9px;margin-bottom:6px;opacity:.75}
+.hwin .spec dd{font-size:11px;color:var(--mu)}
+.hwb .tw{width:min(400px,70vw,38svh)}
+.hwrap{padding-top:clamp(44px,7svh,72px)}
+
+/* one theme: a brand off-black (the light/dark switch is put aside) */
+:root,:root[data-theme="light"]{color-scheme:dark;--bg:#161412;--gl:rgba(255,255,255,.06);--gb:rgba(255,255,255,.16);--sh:rgba(0,0,0,.55);--ink:#f2eee6;--mu:#9b958a;--b1:#2a1c13;--b2:#4a2312}
+.v5d{background:var(--bg)}
+/* clusters heading: smaller, with its explanation under it */
+#board .sh3 h2{font-size:clamp(28px,3.6vw,48px)}
+#board .sh3 p{font-size:13px;line-height:1.5}
+/* the tee window is glass, so the backdrop blends through it */
+.hwin{background:rgba(255,255,255,.045)!important;-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 70px rgba(0,0,0,.28)}
+.hwb{background:none!important}
+.hwf{background:none!important}
+
+/* tee window: fully transparent, with the backdrop grid and marks masked out behind it */
+.hwin{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:1px solid var(--rule)}
+.bd-grid,.bd-marks{
+  -webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);
+  mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);
+  -webkit-mask-size:100% 100%,var(--ww,0px) var(--wh,0px);
+  mask-size:100% 100%,var(--ww,0px) var(--wh,0px);
+  -webkit-mask-position:0 0,var(--wx,0px) var(--wy,0px);
+  mask-position:0 0,var(--wx,0px) var(--wy,0px);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-composite:xor;mask-composite:exclude}
+
+/* clusters frame: same fully transparent cutout as the tee window */
+.v5 .idx.win{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:1px solid var(--rule)}
+:root[data-theme="light"] .v5 .idx.win{background:none!important}
+.bd-grid,.bd-marks{
+  -webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0),linear-gradient(#000 0 0);
+  mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0),linear-gradient(#000 0 0);
+  -webkit-mask-size:100% 100%,var(--ww,0px) var(--wh,0px),var(--bw,0px) var(--bh,0px);
+  mask-size:100% 100%,var(--ww,0px) var(--wh,0px),var(--bw,0px) var(--bh,0px);
+  -webkit-mask-position:0 0,var(--wx,0px) var(--wy,0px),var(--bx,0px) var(--by,0px);
+  mask-position:0 0,var(--wx,0px) var(--wy,0px),var(--bx,0px) var(--by,0px)}
+
+/* ---- mobile ---- */
+@media (max-width:700px),(pointer:coarse){
+  input,textarea,select{font-size:16px!important}
+  /* invisible hit-area growth so small text links and buttons reach ~44px without changing the look */
+  .v5b,.v5m,.btt,.btt a,.dn5,.gby a,.foot a,.fw,.hx,.gf button,.gf a,.rcv button,.rcv a,.gx .ghint,.tags button,.tags a,.cdw a,.sq3{position:relative}
+  .v5b::after,.v5m::after,.btt::after,.gby a::after,.foot a::after,.gf button::after,.gf a::after,.rcv a::after,.hx::after,.tags button::after,.tags a::after,.cdw a::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:44px;transform:translateY(-50%)}
+  .gh button,.gc .vt button,.gc .vb2 button{min-width:44px;min-height:44px}
+  .hx{min-width:44px;min-height:44px}
+  .foot{gap:6px 18px}
+  .foot a{padding:6px 0}
+}
+@media (max-width:700px){
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:hidden}
+  .hwin,.v5 .idx.win{margin-left:var(--gut,12px);margin-right:var(--gut,12px)}
+}
+@supports (padding:max(0px)){
+  .v5n,.foot{padding-left:max(var(--gut,12px),env(safe-area-inset-left));padding-right:max(var(--gut,12px),env(safe-area-inset-right))}
+  .foot{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.vb{display:none}}
+
+@media (max-width:700px){
+  .gc .gh button{min-width:44px;min-height:44px;width:44px;height:44px}
+  .v5 .idx.win>p,.v5 .idx.win .blurb,.v5 .idx.win p{font-size:11px;letter-spacing:.01em;text-wrap:balance}
+}
+@media (max-width:700px){.cgrid{grid-template-columns:minmax(0,1fr)}.gc,.gx,.rm{min-width:0;max-width:100%}.rm{column-gap:8px}}

@@ -328,6 +328,45 @@ export default function Home() {
     }
   }, [focus])
 
+  // the tee window and the clusters frame are fully transparent: cut the backdrop grid and marks out behind them
+  useEffect(() => {
+    const root = document.documentElement
+    const spots = [
+      ['.hwin', ['--wx', '--wy', '--ww', '--wh']],
+      ['#board', ['--bx', '--by', '--bw', '--bh']],
+    ]
+    const els = spots.map(([sel]) => document.querySelector(sel))
+    let raf = 0
+    const put = () => {
+      raf = 0
+      spots.forEach(([, v], i) => {
+        const el = els[i]
+        if (!el) return
+        const r = el.getBoundingClientRect()
+        const on = r.bottom > 0 && r.top < window.innerHeight
+        root.style.setProperty(v[0], (on ? r.left : 0) + 'px')
+        root.style.setProperty(v[1], (on ? r.top : 0) + 'px')
+        root.style.setProperty(v[2], (on ? r.width : 0) + 'px')
+        root.style.setProperty(v[3], (on ? r.height : 0) + 'px')
+      })
+    }
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(put)
+    }
+    put()
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    const ro = new ResizeObserver(queue)
+    els.forEach((el) => el && ro.observe(el))
+    return () => {
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+      ro.disconnect()
+      if (raf) cancelAnimationFrame(raf)
+      spots.forEach(([, v]) => v.forEach((k) => root.style.removeProperty(k)))
+    }
+  }, [])
+
   // FLIP: after the grid reflows, slide and resize every cell from where it was to where it is now
   useLayoutEffect(() => {
     const m = prev.current
@@ -412,18 +451,18 @@ export default function Home() {
             <HeroClock target={drop ? drop.next_iteration_at : null} />
             <p className="mu">until the top three get mockups</p>
             <Link href="/preorder" className="hbtn">
-              [ {cta} ]
+              {cta} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
         <a className="dn5" href="#board">
-          choose a direction ↓
+          choose a direction <span aria-hidden="true">↓</span>
         </a>
       </section>
 
       <section id="board" className="idx win">
         <header className="sh3">
-          <h2>choose a direction</h2>
+          <h2>clusters</h2>
           <p>
             one of these will guide the tee.
             <br />
