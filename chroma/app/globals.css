@@ -1578,3 +1578,12 @@ body{background:var(--bg)!important}
 .hx:hover{background:var(--ink);color:var(--bg)}
 .hx[aria-expanded="true"]{border-color:var(--ac);color:var(--ac)}
 .hx[aria-expanded="true"]:hover{background:var(--ac);color:var(--bg)}
+
+/* clusters drift: elements glide between their places every few seconds */
+.gi{transition:left 1.4s cubic-bezier(.65,0,.25,1),top 1.4s cubic-bezier(.65,0,.25,1),width 1.4s cubic-bezier(.65,0,.25,1),height 1.4s cubic-bezier(.65,0,.25,1),transform .4s cubic-bezier(.2,.75,.2,1)}
+@media(prefers-reduced-motion:reduce){.gi{transition:none}}
+/* four-step timeline */
+.phs{grid-template-columns:repeat(4,1fr)}
+.steps{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}

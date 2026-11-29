@@ -12,17 +12,16 @@ import { useMoodboard } from '../components/MoodboardProvider'
 import { useAuth } from '../components/AuthProvider'
 import { thumbUrl } from '../lib/util'
 
-const PHASES = ['moodboard open', 'design in progress', 'sold out', 'approval vote', 'printing']
-const ORDER = ['moodboard', 'design', 'sold_out', 'approval', 'printing']
 const q = (n) => String(n).padStart(2, '0')
 
+// one timeline, used by the hero, the progress strip and the how-it-works list (and mirrored on the claim page)
 const STEPS = [
-  ['submit', 'start a cluster of images around a theme, or add to one that is already there.'],
-  ['vote', 'plus and minus clusters and images. the top three rise to the top, every cluster can still be voted on.'],
-  ['top three advance', 'when the countdown ends, the three leading clusters each get a mockup. you vote on which becomes the tee.'],
-  ['revise', 'i post a draft, you give feedback, and the design is revised before it goes to print.'],
-  ['production', 'claim a shirt for free. once the design is final you have 48 hours to buy yours, then shirts are printed and sent.'],
+  ['submit + vote', 'users submit clusters and vote on their favorites.'],
+  ['top three get mockups', 'the top three clusters each get a mockup. keep adding to them and keep voting.'],
+  ['one is chosen', 'one cluster is chosen and gets a revised mockup. keep adding to it and leave written feedback.'],
+  ['final version + order', 'a final version is shown, then the order page goes live and shirts go into production. claim a free spot first and you get 48 hours to buy.'],
 ]
+const PHASES = STEPS.map((x) => x[0])
 
 function NewCluster() {
   const { addCluster, setPrompt } = useMoodboard()
@@ -127,6 +126,27 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
   const { user } = useAuth()
   const [adding, setAdding] = useState(false)
   const [talk, setTalk] = useState(false)
+  const [shift, setShift] = useState(0)
+  const li = useRef(null)
+  const live = useRef({ over: false, seen: false })
+  // every few seconds the elements in a closed cluster move to each other's places
+  useEffect(() => {
+    if (open || c.items.length < 2) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = li.current
+    const io = new IntersectionObserver(([e]) => (live.current.seen = e.isIntersecting), { rootMargin: '80px' })
+    if (el) io.observe(el)
+    let t
+    const tick = () => {
+      if (!document.hidden && live.current.seen && !live.current.over) setShift((n) => n + 1)
+      t = setTimeout(tick, 4200 + Math.random() * 3800)
+    }
+    t = setTimeout(tick, 2500 + Math.random() * 4000)
+    return () => {
+      clearTimeout(t)
+      io.disconnect()
+    }
+  }, [open, c.items.length])
   const addFile = async (e) => {
     const f = e.target.files[0]
     e.target.value = ''
@@ -141,6 +161,9 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
     <li
       className={'gc' + (lead ? ' lead' : '') + (open ? ' open' : '')}
       id={'c-' + c.id}
+      ref={li}
+      onMouseEnter={() => (live.current.over = true)}
+      onMouseLeave={() => (live.current.over = false)}
       onClick={(e) => {
         if (open || e.target.closest('a,.v,button')) return
         onToggle()
@@ -165,8 +188,8 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
       </div>
       {!open && (
         <div className="gs">
-          {c.items.slice(0, SLOTS.length).map((it, k) => {
-            const [x, y, sz] = SLOTS[k]
+          {c.items.slice(0, SLOTS.length).map((it, k, arr) => {
+            const [x, y, sz] = SLOTS[(k + shift) % arr.length]
             return (
               <span
                 key={it.id}
@@ -262,9 +285,8 @@ export default function Home() {
   const first = useRef(true)
   const [how, setHow] = useState(false)
 
-  const idx = !drop ? 0 : drop.status === 'shipped' ? PHASES.length : Math.max(0, ORDER.indexOf(drop.status))
   // which of the five steps the drop is on right now
-  const STEP_OF = { moodboard: 1, approval: 2, design: 3, sold_out: 3, printing: 4, shipped: 4 }
+  const STEP_OF = { moodboard: 1, design: 2, sold_out: 2, approval: 3, printing: 4, shipped: 4 }
   const curStep = drop && STEP_OF[drop.status] != null ? STEP_OF[drop.status] : 1
   const goal = progress.goal || 20
   const claimed = progress.claimed || 0
@@ -389,12 +411,12 @@ export default function Home() {
           </div>
           <div>
             <dt>phase</dt>
-            <dd>{PHASES[Math.min(idx, PHASES.length - 1)]}</dd>
+            <dd>{PHASES[curStep - 1]}</dd>
           </div>
         </dl>
           <div className="hwf">
             <HeroClock target={drop ? drop.next_iteration_at : null} />
-            <p className="mu">until clusters are chosen</p>
+            <p className="mu">until the top three get mockups</p>
             <Link href="/preorder" className="hbtn">
               [ {cta} ]
             </Link>
@@ -408,7 +430,11 @@ export default function Home() {
       <section id="board" className="idx win">
         <header className="sh3">
           <h2>choose a direction</h2>
-          <p>one of these will guide the tee. vote for your favorites, add to a cluster, or start your own.</p>
+          <p>
+            one of these will guide the tee.
+            <br />
+            vote for your favorites, add to a cluster, or start your own.
+          </p>
         </header>
 
 
@@ -466,14 +492,14 @@ export default function Home() {
           <>
             <ol className="steps">
               {STEPS.map(([t, d], i) => (
-                <li key={t} className={i === curStep ? 'now' : ''} aria-current={i === curStep ? 'step' : undefined}>
+                <li key={t} className={i + 1 === curStep ? 'now' : ''} aria-current={i + 1 === curStep ? 'step' : undefined}>
                   <b>{i + 1}</b>
                   <h4>{t}</h4>
                   <p>{d}</p>
                 </li>
               ))}
             </ol>
-            <p className="gift">the person behind the winning cluster gets a free shirt.</p>
+            <p className="gift">the person behind the chosen cluster gets a free shirt.</p>
           </>
         )}
       </section>
@@ -481,7 +507,7 @@ export default function Home() {
       <section className="trk5 win">
         <div className="phs">
           {PHASES.map((p, i) => (
-            <div key={p} className={i < idx ? 'done' : i === idx ? 'now' : ''}>
+            <div key={p} className={i + 1 < curStep ? 'done' : i + 1 === curStep ? 'now' : ''}>
               <span>{q(i + 1)}</span>
               {p}
             </div>
@@ -497,7 +523,7 @@ export default function Home() {
           <i style={{ width: pct + '%' }} />
         </div>
         <div className="trr mu">
-          <span>phase {q(idx + 1 > PHASES.length ? PHASES.length : idx + 1)}</span>
+          <span>step {q(curStep)} of {q(PHASES.length)}</span>
           <span>
             {hasOrder
               ? 'pre-order bonus on your votes'

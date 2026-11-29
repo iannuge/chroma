@@ -67,7 +67,7 @@ export default function ClaimShirt() {
           <span className="mu">
             {until
               ? 'purchase window closes ' + untilText + '.'
-              : 'once the design is finalized you\'ll have 48 hours to buy it.'}
+              : 'once the order page goes live you\'ll have 48 hours to buy it.'}
           </span>
         </div>
         {confirmForfeit ? (
@@ -203,12 +203,12 @@ export default function ClaimShirt() {
               <b>Claim.</b> Sign in, pick your size and claim a spot. It&apos;s free, and there are only {goal}.
             </li>
             <li>
-              <b>Wait for the design.</b> The community picks the idea, I design the tee from it, and you can
-              give feedback on the draft.
+              <b>Follow along.</b> Users submit clusters and vote, the top three get mockups, and one is chosen and
+              revised. Keep adding and leave feedback as it takes shape.
             </li>
             <li>
-              <b>Buy within 48 hours.</b> Once the design is finalized, everyone with a claim has 48 hours to
-              purchase their shirt.
+              <b>Buy within 48 hours.</b> When the final version is shown and the order page goes live, everyone
+              with a claim has 48 hours to buy their shirt. Then it goes into production.
             </li>
             <li>
               <b>Or let it go.</b>{' '}
