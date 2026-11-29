@@ -157,6 +157,9 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
           <button type="button" aria-expanded={open} onClick={onToggle}>
             {c.name}
           </button>
+          <span className="gby">
+            by <Link href={'/u/' + c.byId}>{c.by}</Link>
+          </span>
         </h3>
         <VoteBox score={c.score} mine={c.mine} onVote={(d) => vote('cluster', c.id, d)} />
       </div>

@@ -1470,3 +1470,6 @@ body{background:var(--bg)!important}
 /* glass frame behind the clusters */
 .v5 .idx.win{background:rgba(255,255,255,.045)!important;-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.03),0 24px 70px rgba(0,0,0,.28)}
 :root[data-theme="light"] .v5 .idx.win{background:rgba(255,255,255,.34)!important;border-color:rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 24px 60px rgba(70,55,30,.14)}
+.gt .gby{display:block;margin-top:7px;font:500 11px/1 var(--sysmono);letter-spacing:-.03em;color:var(--mu)}
+.gt .gby a{position:relative;z-index:3;color:var(--mu);text-decoration:none}
+.gt .gby a:hover{color:var(--ac)}
