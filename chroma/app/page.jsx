@@ -424,29 +424,25 @@ export default function Home() {
             <TeeHero />
           </div>
           <dl className="spec">
-          <div>
-            <dt>no.</dt>
-            <dd>chr-{q(drop ? drop.number : 0)}</dd>
-          </div>
-          <div>
-            <dt>units</dt>
-            <dd>
-              {q(claimed)}/{q(goal)}
-            </dd>
-          </div>
-          <div>
-            <dt>sizes</dt>
-            <dd>s – xl</dd>
-          </div>
-          <div>
-            <dt>price</dt>
-            <dd>{price}</dd>
-          </div>
-          <div>
-            <dt>phase</dt>
-            <dd>{PHASES[curStep - 1]}</dd>
-          </div>
-        </dl>
+            <div>
+              <dt>drop</dt>
+              <dd>{q(drop ? drop.number : 0)}</dd>
+            </div>
+            <div>
+              <dt>claimed</dt>
+              <dd>
+                {claimed}/{goal}
+              </dd>
+            </div>
+            <div>
+              <dt>price</dt>
+              <dd>{price}</dd>
+            </div>
+            <div>
+              <dt>phase {curStep}</dt>
+              <dd>{PHASES[0 + curStep - 1]}</dd>
+            </div>
+          </dl>
           <div className="hwf">
             <Link href="/preorder" className="hbtn">
               {cta} <span aria-hidden="true">→</span>

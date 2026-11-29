@@ -1695,3 +1695,5 @@ body{background:var(--bg)!important}
   .gc:not(.open) .gt{font-size:clamp(16px,5vw,20px);line-height:1.02;overflow-wrap:break-word}
   .gc:not(.open) .gh .v{margin-top:2px}
 }
+.hwin .spec{grid-template-columns:repeat(4,1fr)}
+@media(max-width:700px){.hwin .spec{grid-template-columns:repeat(2,1fr)}.hwin .spec div:nth-child(2n){border-right:0}.hwin .spec div:nth-child(2n+1){border-right:1px solid var(--rule)}}
