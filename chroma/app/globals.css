@@ -1587,3 +1587,7 @@ body{background:var(--bg)!important}
 .steps{grid-template-columns:repeat(4,1fr)}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
+/* how it works: a short explanation, not a second timeline */
+.expl{display:grid;gap:16px;justify-items:center;padding:4px 22px 34px;text-align:center}
+.expl p{margin:0;max-width:62ch;font:500 14px/1.6 var(--sysmono);letter-spacing:-.03em;color:var(--ink)}
+.expl p+p{color:var(--ink)}

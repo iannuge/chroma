@@ -14,14 +14,8 @@ import { thumbUrl } from '../lib/util'
 
 const q = (n) => String(n).padStart(2, '0')
 
-// one timeline, used by the hero, the progress strip and the how-it-works list (and mirrored on the claim page)
-const STEPS = [
-  ['submit + vote', 'users submit clusters and vote on their favorites.'],
-  ['top three get mockups', 'the top three clusters each get a mockup. keep adding to them and keep voting.'],
-  ['one is chosen', 'one cluster is chosen and gets a revised mockup. keep adding to it and leave written feedback.'],
-  ['final version + order', 'a final version is shown, then the order page goes live and shirts go into production. claim a free spot first and you get 48 hours to buy.'],
-]
-const PHASES = STEPS.map((x) => x[0])
+// the timeline: short labels only. the how-it-works text explains the same four stages.
+const PHASES = ['submit + vote', 'top three get mockups', 'one is chosen', 'final version + order']
 
 function NewCluster() {
   const { addCluster, setPrompt } = useMoodboard()
@@ -490,16 +484,23 @@ export default function Home() {
         </header>
         {how && (
           <>
-            <ol className="steps">
-              {STEPS.map(([t, d], i) => (
-                <li key={t} className={i + 1 === curStep ? 'now' : ''} aria-current={i + 1 === curStep ? 'step' : undefined}>
-                  <b>{i + 1}</b>
-                  <h4>{t}</h4>
-                  <p>{d}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="gift">the person behind the chosen cluster gets a free shirt.</p>
+            <div className="expl">
+              <p>
+                chroma is a tee designed by the people who wear it. anyone can start a cluster, a pile of images
+                around an idea, or add to someone else&apos;s. vote on the clusters and images you like and the best
+                ones rise to the top.
+              </p>
+              <p>
+                when the countdown ends, the top three clusters each get a mockup from me. keep adding and voting
+                while i work. then one cluster is chosen and i revise its mockup. from there you can keep adding to
+                it and leave written feedback.
+              </p>
+              <p>
+                once a final version is shown, the order page goes live and the shirts go into production. claim one
+                of the {goal} spots for free beforehand and you get 48 hours to buy yours when it opens. the person
+                behind the chosen cluster gets a free shirt. the strip below shows where we are.
+              </p>
+            </div>
           </>
         )}
       </section>
