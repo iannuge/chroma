@@ -1484,3 +1484,7 @@ body{background:var(--bg)!important}
 /* the uploader name was inheriting the image-span rules (square, full width), which pushed the vote buttons down */
 .gc .rcv span{display:block;width:auto;height:auto;aspect-ratio:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gc .rcv{align-items:center;min-height:30px}
+/* add an image: one strip across the whole frame, under the elements */
+.gc .gadd{display:grid;place-items:center;margin:6px 0 4px;min-height:64px;border:1px dashed var(--rule);font:500 12px/1 var(--sysmono);letter-spacing:-.03em;color:var(--mu);cursor:pointer;text-align:center;transition:color .15s,border-color .15s,background .15s}
+.gc .gadd:hover{color:var(--ink);border-color:var(--ink);background:var(--gl)}
+.gc .gadd input{display:none}

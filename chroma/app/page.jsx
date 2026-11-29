@@ -206,21 +206,21 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
                 )}
               </figure>
             ))}
-            {!c.won && (
-              <label
-                className="rc rca"
-                onClick={(e) => {
-                  if (!user) {
-                    e.preventDefault()
-                    setPrompt(true)
-                  }
-                }}
-              >
-                {adding ? 'adding…' : '+ add an image'}
-                <input type="file" accept="image/*" onChange={addFile} disabled={adding} />
-              </label>
-            )}
           </div>
+          {!c.won && (
+            <label
+              className="gadd"
+              onClick={(e) => {
+                if (!user) {
+                  e.preventDefault()
+                  setPrompt(true)
+                }
+              }}
+            >
+              {adding ? 'adding…' : '+ add an image'}
+              <input type="file" accept="image/*" onChange={addFile} disabled={adding} />
+            </label>
+          )}
         </div>
       )}
       {open && talk && (
