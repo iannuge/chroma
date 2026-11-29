@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import HeroClock from '../components/HeroClock'
 import TeeHero from '../components/TeeHero'
 import VoteBox from '../components/VoteBox'
@@ -103,50 +103,119 @@ const SLOTS = [
   [88, 50, 20],
 ]
 
-function Cell({ c, n, lead }) {
+function useCols(ref, n, active) {
+  const [cols, setCols] = useState(0)
+  const start = useCallback(() => {
+    const el = ref.current
+    if (!el || !n) return 1
+    const W = el.clientWidth
+    const H = Math.max(240, window.innerHeight - 52 - 110)
+    return Math.max(1, Math.min(n, 8, Math.ceil(Math.sqrt((n * W) / H))))
+  }, [ref, n])
+  const grow = useCallback(() => {
+    const el = ref.current
+    if (!el) return
+    const H = Math.max(240, window.innerHeight - 52 - 110)
+    setCols((c) => (el.scrollHeight > H + 4 && c < Math.min(n, 8) ? c + 1 : c))
+  }, [ref, n])
+  useEffect(() => {
+    if (!active) return
+    setCols(start())
+    const on = () => setCols(start())
+    window.addEventListener('resize', on)
+    return () => window.removeEventListener('resize', on)
+  }, [active, start])
+  return [cols, grow]
+}
+
+function Cell({ c, n, lead, open, onToggle }) {
   const { vote } = useMoodboard()
+  const pan = useRef(null)
+  const [seen, setSeen] = useState(false)
+  const [cols, grow] = useCols(pan, c.items.length, open)
+  useEffect(() => {
+    if (open) setSeen(true)
+  }, [open])
   return (
-    <li className={'gc' + (lead ? ' lead' : '')} id={'c-' + c.id}>
+    <li
+      className={'gc' + (lead ? ' lead' : '') + (open ? ' open' : '')}
+      id={'c-' + c.id}
+      onClick={(e) => {
+        if (e.target.closest('a,.v,button')) return
+        onToggle()
+      }}
+    >
       <div className="gh">
         <span className="rn">{q(n)}</span>
         <h3 className="gt">
-          <Link href={'/cluster/' + c.id}>{c.name}</Link>
+          <button type="button" aria-expanded={open} onClick={onToggle}>
+            {c.name}
+          </button>
         </h3>
         <VoteBox score={c.score} mine={c.mine} onVote={(d) => vote('cluster', c.id, d)} />
       </div>
-      <div className="gs">
-        {c.items.slice(0, SLOTS.length).map((it, k) => {
-          const [x, y, sz] = SLOTS[k]
-          return (
-            <span
-              key={it.id}
-              className="gi"
-              style={{
-                left: 'calc(' + x + 'cqw - ' + sz / 2 + 'cqw)',
-                top: 'calc(' + y + 'cqw - ' + sz / 2 + 'cqw)',
-                width: sz + 'cqw',
-                height: sz + 'cqw',
-              }}
-            >
-              <i style={it.img ? { backgroundImage: 'url("' + thumbUrl(it.img) + '")' } : { backgroundColor: it.color }} />
-            </span>
-          )
-        })}
-      </div>
+      {!open && (
+        <div className="gs">
+          {c.items.slice(0, SLOTS.length).map((it, k) => {
+            const [x, y, sz] = SLOTS[k]
+            return (
+              <span
+                key={it.id}
+                className="gi"
+                style={{
+                  left: 'calc(' + x + 'cqw - ' + sz / 2 + 'cqw)',
+                  top: 'calc(' + y + 'cqw - ' + sz / 2 + 'cqw)',
+                  width: sz + 'cqw',
+                  height: sz + 'cqw',
+                }}
+              >
+                <i style={it.img ? { backgroundImage: 'url("' + thumbUrl(it.img) + '")' } : { backgroundColor: it.color }} />
+              </span>
+            )
+          })}
+        </div>
+      )}
+      {seen && open && (
+        <div className="gx">
+          <div className="rm" ref={pan} style={cols ? { '--cols': cols } : undefined}>
+            {c.items.map((it) => (
+              <Link key={it.id} href={'/cluster/' + c.id} className="rc" title={it.caption || c.name}>
+                {it.img ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={thumbUrl(it.img, 750)} alt={it.caption || c.name} onLoad={grow} decoding="async" />
+                ) : (
+                  <span style={{ background: it.color }} />
+                )}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
       <p className="gf">
         <span>
           {c.items.length} {c.items.length === 1 ? 'item' : 'items'}
         </span>
-        <span>open →</span>
+        {open ? (
+          <span>
+            <Link href={'/cluster/' + c.id}>open the cluster, comment and add →</Link>
+            <button type="button" onClick={onToggle}>
+              close ↑
+            </button>
+          </span>
+        ) : (
+          <span>expand ↓</span>
+        )}
       </p>
     </li>
   )
 }
 
-
 export default function Home() {
   const { drop, clusters: all, progress, hasOrder, myClaim, status } = useMoodboard()
   const clusters = all.filter((c) => !c.won)
+  const [openIds, setOpenIds] = useState([])
+  const [focus, setFocus] = useState(null)
+  const first = useRef(true)
   const [how, setHow] = useState(false)
 
   const idx = !drop ? 0 : drop.status === 'shipped' ? PHASES.length : Math.max(0, ORDER.indexOf(drop.status))
@@ -163,6 +232,39 @@ export default function Home() {
       : myClaim && myClaim.status === 'waitlist'
         ? 'on the waitlist'
         : 'claim a shirt'
+
+  // clusters open independently; the page glides to frame whichever one was just opened
+  useEffect(() => {
+    if (first.current) {
+      first.current = false
+      return
+    }
+    if (!focus) return
+    let raf = 0
+    let stop = false
+    const t0 = performance.now()
+    const cancel = () => {
+      stop = true
+    }
+    window.addEventListener('wheel', cancel, { passive: true })
+    window.addEventListener('touchstart', cancel, { passive: true })
+    window.addEventListener('keydown', cancel)
+    const step = (now) => {
+      const el = document.getElementById('c-' + focus.id)
+      if (stop || !el || now - t0 > 900) return
+      const target = el.getBoundingClientRect().top + window.scrollY - 52
+      const d = target - window.scrollY
+      window.scrollTo(0, window.scrollY + (Math.abs(d) < 1 ? d : d * 0.16))
+      raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('wheel', cancel)
+      window.removeEventListener('touchstart', cancel)
+      window.removeEventListener('keydown', cancel)
+    }
+  }, [focus])
 
   return (
     <main className="v5">
@@ -237,7 +339,20 @@ export default function Home() {
         )}
         <ol className="cgrid">
           {clusters.map((c, i) => (
-            <Cell key={c.id} c={c} n={i + 1} lead={i < 3} />
+            <Cell
+              key={c.id}
+              c={c}
+              n={i + 1}
+              lead={i < 3}
+              open={openIds.includes(c.id)}
+              onToggle={() => {
+                if (openIds.includes(c.id)) setOpenIds(openIds.filter((x) => x !== c.id))
+                else {
+                  setOpenIds([...openIds, c.id])
+                  setFocus({ id: c.id, k: Date.now() })
+                }
+              }}
+            />
           ))}
         </ol>
       </section>
