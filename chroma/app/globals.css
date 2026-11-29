@@ -1481,3 +1481,6 @@ body{background:var(--bg)!important}
 .ghint{margin:0 0 14px;font:500 11px/1.4 var(--sysmono);letter-spacing:-.03em;color:var(--mu);text-align:left}
 /* the glass frame makes a stacking context, so lift the whole frame above the blinds (moodboard stays clean) */
 .v5 .idx.win{position:relative;z-index:360}
+/* the uploader name was inheriting the image-span rules (square, full width), which pushed the vote buttons down */
+.gc .rcv span{display:block;width:auto;height:auto;aspect-ratio:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gc .rcv{align-items:center;min-height:30px}
