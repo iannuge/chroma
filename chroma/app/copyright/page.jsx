@@ -46,9 +46,6 @@ export default function Copyright() {
 
   return (
     <main className="w page po">
-      <Link className="bk g" href="/">
-        Back home
-      </Link>
       <div className="cvh">
         <h1>Copyright complaints</h1>
         <p className="mu">chroma respects the rights of artists and photographers</p>

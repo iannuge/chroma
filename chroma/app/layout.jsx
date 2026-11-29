@@ -3,8 +3,8 @@ import AuthProvider from '../components/AuthProvider'
 import MoodboardProvider from '../components/MoodboardProvider'
 import Nav from '../components/Nav'
 import AuthPrompt from '../components/AuthPrompt'
-import Aberration from '../components/Aberration'
 import Backdrop from '../components/Backdrop'
+import Aberration from '../components/Aberration'
 import PageReveal from '../components/PageReveal'
 import Link from 'next/link'
 
@@ -38,10 +38,15 @@ export default function RootLayout({ children }) {
             <Nav />
             <AuthPrompt />
             <PageReveal>{children}</PageReveal>
-            <footer className="w mu">
-              chroma. crowdsourced art direction on a graphic tee. <Link href="/terms">terms</Link>{' '}
-              <Link href="/privacy">privacy</Link> <Link href="/copyright">copyright</Link>{' '}
-              <Link href="/design-tool">super secret design tool</Link>
+            <footer className="foot">
+              <div className="fl">
+                <span>crowdsourced art direction on a graphic tee.</span>
+                <span>
+                  <Link href="/terms">terms</Link> <Link href="/privacy">privacy</Link>{' '}
+                  <Link href="/copyright">copyright</Link>{' '}
+                  <Link href="/design-tool">super secret design tool</Link>
+                </span>
+              </div>
             </footer>
           </MoodboardProvider>
         </AuthProvider>

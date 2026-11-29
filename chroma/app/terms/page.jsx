@@ -78,9 +78,6 @@ const SECTIONS = [
 export default function Terms() {
   return (
     <main className="w page po">
-      <Link className="bk g" href="/">
-        Back home
-      </Link>
       <div className="cvh">
         <h1>Terms of service</h1>
         <p className="mu">last updated november 20, 2026</p>

@@ -8,9 +8,6 @@ export default function MyProfile() {
   const { user, ready, signIn } = useAuth()
   return (
     <main className="w page">
-      <Link className="bk g" href="/">
-        Back home
-      </Link>
       {!ready ? (
         <p className="mu">Loading…</p>
       ) : user ? (

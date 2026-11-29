@@ -82,9 +82,6 @@ export default function Archive() {
 
   return (
     <main className="w page early">
-      <Link className="bk g" href="/">
-        Back home
-      </Link>
 
       {past.length > 0 ? (
         <>
@@ -97,6 +94,10 @@ export default function Archive() {
               <PastDrop key={d.id} drop={d} cluster={byCluster[d.winning_cluster_id]} onOpen={(x) => setOpen(x.id)} />
             ))}
           </div>
+          <p className="mu sub pdn">
+            i also do this shit freelance and im a tapstitch affiliate so i can get you a good deal if you want to
+            commission me to make your merch.
+          </p>
         </>
       ) : (
         <div className="cvh">

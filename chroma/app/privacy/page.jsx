@@ -71,9 +71,6 @@ const SECTIONS = [
 export default function Privacy() {
   return (
     <main className="w page po">
-      <Link className="bk g" href="/">
-        Back home
-      </Link>
       <div className="cvh">
         <h1>Privacy policy</h1>
         <p className="mu">last updated november 20, 2026</p>
