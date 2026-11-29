@@ -1609,3 +1609,14 @@ body{background:var(--bg)!important}
 .hwin .spec dd{font-size:11px;color:var(--mu)}
 .hwb .tw{width:min(400px,70vw,38svh)}
 .hwrap{padding-top:clamp(44px,7svh,72px)}
+
+/* one theme: a brand off-black (the light/dark switch is put aside) */
+:root,:root[data-theme="light"]{color-scheme:dark;--bg:#161412;--gl:rgba(255,255,255,.06);--gb:rgba(255,255,255,.16);--sh:rgba(0,0,0,.55);--ink:#f2eee6;--mu:#9b958a;--b1:#2a1c13;--b2:#4a2312}
+.v5d{background:var(--bg)}
+/* clusters heading: smaller, with its explanation under it */
+#board .sh3 h2{font-size:clamp(28px,3.6vw,48px)}
+#board .sh3 p{font-size:13px;line-height:1.5}
+/* the tee window is glass, so the backdrop blends through it */
+.hwin{background:rgba(255,255,255,.045)!important;-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 70px rgba(0,0,0,.28)}
+.hwb{background:none!important}
+.hwf{background:none!important}

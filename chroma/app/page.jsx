@@ -423,7 +423,7 @@ export default function Home() {
 
       <section id="board" className="idx win">
         <header className="sh3">
-          <h2>choose a direction</h2>
+          <h2>clusters</h2>
           <p>
             one of these will guide the tee.
             <br />

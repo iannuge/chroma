@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useAuth } from './AuthProvider'
-import ThemeToggle from './ThemeToggle'
 
 // A transparent bar that rides along the top and takes almost no room, plus a back-to-top link once you've scrolled.
 export default function Nav() {
@@ -62,7 +61,6 @@ export default function Nav() {
             ) : (
               <button onClick={signIn}>sign in</button>
             ))}
-          <ThemeToggle />
           <button className="v5m" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             {open ? 'close' : 'menu'}
           </button>
