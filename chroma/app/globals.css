@@ -1607,3 +1607,5 @@ body{background:var(--bg)!important}
 .hwin .spec div{padding:9px 14px 10px}
 .hwin .spec dt{font-size:9px;margin-bottom:6px;opacity:.75}
 .hwin .spec dd{font-size:11px;color:var(--mu)}
+.hwb .tw{width:min(400px,70vw,38svh)}
+.hwrap{padding-top:clamp(44px,7svh,72px)}
