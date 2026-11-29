@@ -1671,3 +1671,20 @@ body{background:var(--bg)!important}
   .v5 .idx.win>p,.v5 .idx.win .blurb,.v5 .idx.win p{font-size:11px;letter-spacing:.01em;text-wrap:balance}
 }
 @media (max-width:700px){.cgrid{grid-template-columns:minmax(0,1fr)}.gc,.gx,.rm{min-width:0;max-width:100%}.rm{column-gap:8px}}
+
+/* countdown now sits above the timeline */
+.hwf.tck{border-top:0;padding:6px 0 22px}
+.hwf.tck p{padding:0}
+.hwf .hbtn{margin-top:0}
+
+/* phones: two clusters wide, votes drop under the title */
+@media (max-width:700px){
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gc:not(.open) .gh{grid-template-columns:auto minmax(0,1fr);gap:4px 8px;padding:12px 10px 2px}
+  .gc:not(.open) .gh .v{grid-column:1/-1;justify-self:start;display:flex;align-items:center;margin-left:-8px}
+  .gc:not(.open) .gt{font-size:clamp(17px,5.2vw,22px)}
+  .gc:not(.open) .gh button{min-width:40px;min-height:40px;width:40px;height:40px}
+  .gc:not(.open) .gs{padding-inline:6px}
+  .gc:not(.open) .gf{padding:8px 10px 12px;font-size:10px}
+  .gc.open .gt{font-size:clamp(20px,6vw,26px)}
+}

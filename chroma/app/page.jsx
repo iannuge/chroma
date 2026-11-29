@@ -448,8 +448,6 @@ export default function Home() {
           </div>
         </dl>
           <div className="hwf">
-            <HeroClock target={drop ? drop.next_iteration_at : null} />
-            <p className="mu">until the top three get mockups</p>
             <Link href="/preorder" className="hbtn">
               {cta} <span aria-hidden="true">→</span>
             </Link>
@@ -545,6 +543,10 @@ export default function Home() {
       </section>
 
       <section className="trk5 win">
+        <div className="hwf tck">
+            <HeroClock target={drop ? drop.next_iteration_at : null} />
+            <p className="mu">until the top three get mockups</p>
+        </div>
         <div className="phs">
           {PHASES.map((p, i) => (
             <div key={p} className={i + 1 < curStep ? 'done' : i + 1 === curStep ? 'now' : ''}>
