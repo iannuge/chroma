@@ -1488,3 +1488,5 @@ body{background:var(--bg)!important}
 .gc .gadd{display:grid;place-items:center;margin:6px 0 4px;min-height:64px;border:1px dashed var(--rule);font:500 12px/1 var(--sysmono);letter-spacing:-.03em;color:var(--mu);cursor:pointer;text-align:center;transition:color .15s,border-color .15s,background .15s}
 .gc .gadd:hover{color:var(--ink);border-color:var(--ink);background:var(--gl)}
 .gc .gadd input{display:none}
+/* an old global .open rule (the live cards' "open" label) was adding margin to the expanded cell */
+.gc.open{display:flex;justify-content:flex-start;margin:0}
