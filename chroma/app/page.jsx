@@ -172,7 +172,7 @@ function Row({ c, n, lead, open, onToggle }) {
                   <Link key={it.id} href={'/cluster/' + c.id} className="rc" title={it.caption || c.name} tabIndex={open ? 0 : -1}>
                     {it.img ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={thumbUrl(it.img, 720)} alt={it.caption || c.name} onLoad={grow} decoding="async" />
+                      <img src={thumbUrl(it.img, 750)} alt={it.caption || c.name} onLoad={grow} decoding="async" />
                     ) : (
                       <span style={{ background: it.color }} />
                     )}
