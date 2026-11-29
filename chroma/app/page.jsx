@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import HeroClock from '../components/HeroClock'
 import TeeHero from '../components/TeeHero'
 import VoteBox from '../components/VoteBox'
@@ -213,7 +213,9 @@ function Cell({ c, n, lead, open, onToggle }) {
 export default function Home() {
   const { drop, clusters: all, progress, hasOrder, myClaim, status } = useMoodboard()
   const clusters = all.filter((c) => !c.won)
-  const [openIds, setOpenIds] = useState([])
+  const [openId, setOpenId] = useState(null) // one cluster open at a time
+  const gridRef = useRef(null)
+  const prev = useRef(null)
   const [focus, setFocus] = useState(null)
   const first = useRef(true)
   const [how, setHow] = useState(false)
@@ -265,6 +267,49 @@ export default function Home() {
       window.removeEventListener('keydown', cancel)
     }
   }, [focus])
+
+  // FLIP: after the grid reflows, slide and resize every cell from where it was to where it is now
+  useLayoutEffect(() => {
+    const m = prev.current
+    prev.current = null
+    const g = gridRef.current
+    if (!m || !g) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const D = '.55s cubic-bezier(.2,.75,.2,1)'
+    const moved = []
+    g.querySelectorAll(':scope > li').forEach((li) => {
+      const a = m.get(li.id)
+      if (!a) return
+      const b = li.getBoundingClientRect()
+      const dx = a.left - b.left
+      const dy = a.top - b.top
+      const rs = Math.abs(a.width - b.width) > 1 || Math.abs(a.height - b.height) > 1
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && !rs) return
+      li.style.transition = 'none'
+      li.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'
+      li.style.overflow = 'hidden'
+      li.style.zIndex = rs ? 2 : ''
+      if (rs) {
+        li.style.width = a.width + 'px'
+        li.style.height = a.height + 'px'
+      }
+      moved.push([li, rs, b])
+    })
+    if (!moved.length) return
+    void g.offsetHeight
+    moved.forEach(([li, rs, b]) => {
+      li.style.transition = 'transform ' + D + (rs ? ', width ' + D + ', height ' + D : '')
+      li.style.transform = ''
+      if (rs) {
+        li.style.width = b.width + 'px'
+        li.style.height = b.height + 'px'
+      }
+      const done = () => {
+        li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = ''
+      }
+      setTimeout(done, 620)
+    })
+  }, [openId])
 
   return (
     <main className="v5">
@@ -337,18 +382,22 @@ export default function Home() {
         {status === 'ready' && clusters.length === 0 && (
           <p className="mu pad">no clusters yet. sign in and start the first one.</p>
         )}
-        <ol className="cgrid">
+        <ol className="cgrid" ref={gridRef}>
           {clusters.map((c, i) => (
             <Cell
               key={c.id}
               c={c}
               n={i + 1}
               lead={i < 3}
-              open={openIds.includes(c.id)}
+              open={openId === c.id}
               onToggle={() => {
-                if (openIds.includes(c.id)) setOpenIds(openIds.filter((x) => x !== c.id))
+                // remember where every cell is now, so the reflow can glide from there
+                const m = new Map()
+                gridRef.current.querySelectorAll(':scope > li').forEach((li) => m.set(li.id, li.getBoundingClientRect()))
+                prev.current = m
+                if (openId === c.id) setOpenId(null)
                 else {
-                  setOpenIds([...openIds, c.id])
+                  setOpenId(c.id)
                   setFocus({ id: c.id, k: Date.now() })
                 }
               }}
