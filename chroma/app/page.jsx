@@ -186,6 +186,7 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
       )}
       {open && (
         <div className="gx">
+          <p className="ghint">click an element to enlarge it. vote on any element with + / −, the best ones rise.</p>
           <div className="rm" ref={pan} style={cols ? { '--cols': cols } : undefined}>
             {c.items.map((it) => (
               <figure key={it.id} className="rc" title={it.caption || c.name}>

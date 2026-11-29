@@ -1473,3 +1473,11 @@ body{background:var(--bg)!important}
 .gt .gby{display:block;margin-top:7px;font:500 11px/1 var(--sysmono);letter-spacing:-.03em;color:var(--mu)}
 .gt .gby a{position:relative;z-index:3;color:var(--mu);text-decoration:none}
 .gt .gby a:hover{color:var(--ac)}
+
+/* element vote strip: always visible, under the image, in normal flow */
+.rcv{position:static;opacity:1;pointer-events:auto;background:none;padding:8px 0 0;color:var(--mu);display:flex;justify-content:space-between;align-items:center}
+.rcv .v{color:var(--ink)}
+@media(hover:none){.rcv{opacity:1}}
+.ghint{margin:0 0 14px;font:500 11px/1.4 var(--sysmono);letter-spacing:-.03em;color:var(--mu);text-align:left}
+/* the glass frame makes a stacking context, so lift the whole frame above the blinds (moodboard stays clean) */
+.v5 .idx.win{position:relative;z-index:360}
