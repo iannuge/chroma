@@ -1442,3 +1442,6 @@ body{background:var(--bg)!important}
 .newx .newf input[type=text]{background:none;border:1px solid var(--rule);color:var(--ink);font:500 14px/1 var(--sysmono)}
 @media(max-width:700px){.newx .newf{grid-template-columns:1fr}.newx .nfp{width:100%}}
 @media(prefers-reduced-motion:reduce){.newx,.newx .newf{transition:none}}
+
+/* a little buffer so the frames don't run to the edges of the screen */
+.v5 .win{margin-left:clamp(18px,5.5vw,84px);margin-right:clamp(18px,5.5vw,84px)}
