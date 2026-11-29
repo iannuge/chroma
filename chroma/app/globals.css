@@ -1665,3 +1665,9 @@ body{background:var(--bg)!important}
   .foot{padding-bottom:max(16px,env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){.vb{display:none}}
+
+@media (max-width:700px){
+  .gc .gh button{min-width:44px;min-height:44px;width:44px;height:44px}
+  .v5n{background:linear-gradient(var(--bg) 55%,transparent)}
+  .v5 .idx.win>p,.v5 .idx.win .blurb,.v5 .idx.win p{font-size:11px;letter-spacing:.01em;text-wrap:balance}
+}
