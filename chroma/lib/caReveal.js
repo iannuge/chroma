@@ -17,10 +17,10 @@ export function caReveal(el, { ms = 850, amount = 16 } = {}) {
       el.style.filter = 'none'
       return
     }
-    const al = (0.75 * Math.min(1, e * 1.6)).toFixed(3)
+    const al = (0.9 * Math.min(1, e * 1.8)).toFixed(3)
     el.style.filter =
-      'drop-shadow(' + (-a).toFixed(2) + 'px ' + (-a * 0.25).toFixed(2) + 'px 0 rgba(255,30,70,' + al + ')) ' +
-      'drop-shadow(' + a.toFixed(2) + 'px ' + (a * 0.25).toFixed(2) + 'px 0 rgba(0,110,255,' + al + '))'
+      'drop-shadow(' + (-a).toFixed(2) + 'px ' + (-a * 0.35).toFixed(2) + 'px 0 rgba(255,30,70,' + al + ')) ' +
+      'drop-shadow(' + a.toFixed(2) + 'px ' + (a * 0.35).toFixed(2) + 'px 0 rgba(0,110,255,' + al + '))'
     raf = requestAnimationFrame(frame)
   }
   el.style.filter = 'none'

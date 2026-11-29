@@ -67,7 +67,7 @@ export default function Lightbox({ item, onClose }) {
   useEffect(() => {
     if (id == null) return
     const el = document.querySelector('.lbc img, .lbc .lbt')
-    return caReveal(el)
+    return caReveal(el, { ms: 1100, amount: 38 })
   }, [id])
 
   if (!item) return null
