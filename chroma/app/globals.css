@@ -1632,3 +1632,14 @@ body{background:var(--bg)!important}
   mask-position:0 0,var(--wx,0px) var(--wy,0px);
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-composite:xor;mask-composite:exclude}
+
+/* clusters frame: same fully transparent cutout as the tee window */
+.v5 .idx.win{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:1px solid var(--rule)}
+:root[data-theme="light"] .v5 .idx.win{background:none!important}
+.bd-grid,.bd-marks{
+  -webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0),linear-gradient(#000 0 0);
+  mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0),linear-gradient(#000 0 0);
+  -webkit-mask-size:100% 100%,var(--ww,0px) var(--wh,0px),var(--cw,0px) var(--ch,0px);
+  mask-size:100% 100%,var(--ww,0px) var(--wh,0px),var(--cw,0px) var(--ch,0px);
+  -webkit-mask-position:0 0,var(--wx,0px) var(--wy,0px),var(--cx,0px) var(--cy,0px);
+  mask-position:0 0,var(--wx,0px) var(--wy,0px),var(--cx,0px) var(--cy,0px)}

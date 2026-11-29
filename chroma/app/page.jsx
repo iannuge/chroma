@@ -328,20 +328,27 @@ export default function Home() {
     }
   }, [focus])
 
-  // the tee window is fully transparent: cut the backdrop grid and registration marks out behind it
+  // the tee window and the clusters frame are fully transparent: cut the backdrop grid and marks out behind them
   useEffect(() => {
-    const el = document.querySelector('.hwin')
-    if (!el) return
     const root = document.documentElement
+    const spots = [
+      ['.hwin', ['--wx', '--wy', '--ww', '--wh']],
+      ['#board', ['--cx', '--cy', '--cw', '--ch']],
+    ]
+    const els = spots.map(([sel]) => document.querySelector(sel))
     let raf = 0
     const put = () => {
       raf = 0
-      const r = el.getBoundingClientRect()
-      const on = r.bottom > 0 && r.top < window.innerHeight
-      root.style.setProperty('--wx', (on ? r.left : 0) + 'px')
-      root.style.setProperty('--wy', (on ? r.top : 0) + 'px')
-      root.style.setProperty('--ww', (on ? r.width : 0) + 'px')
-      root.style.setProperty('--wh', (on ? r.height : 0) + 'px')
+      spots.forEach(([, v], i) => {
+        const el = els[i]
+        if (!el) return
+        const r = el.getBoundingClientRect()
+        const on = r.bottom > 0 && r.top < window.innerHeight
+        root.style.setProperty(v[0], (on ? r.left : 0) + 'px')
+        root.style.setProperty(v[1], (on ? r.top : 0) + 'px')
+        root.style.setProperty(v[2], (on ? r.width : 0) + 'px')
+        root.style.setProperty(v[3], (on ? r.height : 0) + 'px')
+      })
     }
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(put)
@@ -350,13 +357,13 @@ export default function Home() {
     window.addEventListener('scroll', queue, { passive: true })
     window.addEventListener('resize', queue)
     const ro = new ResizeObserver(queue)
-    ro.observe(el)
+    els.forEach((el) => el && ro.observe(el))
     return () => {
       window.removeEventListener('scroll', queue)
       window.removeEventListener('resize', queue)
       ro.disconnect()
       if (raf) cancelAnimationFrame(raf)
-      ;['--wx', '--wy', '--ww', '--wh'].forEach((k) => root.style.removeProperty(k))
+      spots.forEach(([, v]) => v.forEach((k) => root.style.removeProperty(k)))
     }
   }, [])
 
