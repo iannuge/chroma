@@ -226,6 +226,7 @@ export default function Home() {
   const curStep = drop && STEP_OF[drop.status] != null ? STEP_OF[drop.status] : 1
   const goal = progress.goal || 20
   const claimed = progress.claimed || 0
+  const pct = Math.min(100, (claimed / goal) * 100)
   const price = drop ? '$' + Math.round(drop.price_cents / 100) : '$--'
   const cta = hasOrder
     ? 'pre-ordered'
@@ -436,6 +437,38 @@ export default function Home() {
             <p className="gift">the person behind the winning cluster gets a free shirt.</p>
           </>
         )}
+      </section>
+
+      <section className="trk5 win">
+        <div className="phs">
+          {PHASES.map((p, i) => (
+            <div key={p} className={i < idx ? 'done' : i === idx ? 'now' : ''}>
+              <span>{q(i + 1)}</span>
+              {p}
+            </div>
+          ))}
+        </div>
+        <div className="trr">
+          <b>shirts claimed</b>
+          <span>
+            {claimed} of {goal}
+          </span>
+        </div>
+        <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} aria-label="shirts claimed">
+          <i style={{ width: pct + '%' }} />
+        </div>
+        <div className="trr mu">
+          <span>phase {q(idx + 1 > PHASES.length ? PHASES.length : idx + 1)}</span>
+          <span>
+            {hasOrder
+              ? 'pre-order bonus on your votes'
+              : myClaim && myClaim.status === 'claimed'
+                ? 'your shirt is claimed'
+                : myClaim && myClaim.status === 'waitlist'
+                  ? "you're on the waitlist"
+                  : "claim a spot, it's free"}
+          </span>
+        </div>
       </section>
 
       <section id="about" className="abt win">
