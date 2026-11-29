@@ -1296,3 +1296,4 @@ body{background:var(--bg)!important}
 .page .pav,.page .pav-o{width:96px;height:96px}
 .page .phead h1{font:700 clamp(40px,8vw,112px)/.88 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.08em}
 .page .chip,.page .note,.page .pedit,.page .pord{background:none!important;border:1px solid var(--rule)!important}
+.pdn{margin-top:28px;max-width:560px}
