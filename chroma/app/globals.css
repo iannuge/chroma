@@ -1461,3 +1461,8 @@ body{background:var(--bg)!important}
 .gc .rca:hover{color:var(--ink);border-color:var(--ink)}
 .gc .rca input{display:none}
 .gcm{padding:0 18px 12px 56px;text-align:left;cursor:default}
+
+/* venetian blinds: fine horizontal slats over the page; the moodboard (cluster cells, viewer) sits above them */
+.vb{position:fixed;inset:0;z-index:350;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.17) 0 1px,transparent 1px 3px)}
+:root[data-theme="light"] .vb{background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)}
+.gc{z-index:360}

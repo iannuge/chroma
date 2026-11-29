@@ -34,6 +34,7 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           <MoodboardProvider>
             <Backdrop />
+            <div className="vb" aria-hidden="true" />
             <Aberration />
             <Nav />
             <AuthPrompt />

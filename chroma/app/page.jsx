@@ -252,6 +252,7 @@ export default function Home() {
   const [lb, setLb] = useState(null)
   const gridRef = useRef(null)
   const prev = useRef(null)
+  const gen = useRef(0)
   const home = useRef(null) // scroll position from before the first cluster was opened
   const [focus, setFocus] = useState(null)
   const first = useRef(true)
@@ -313,6 +314,11 @@ export default function Home() {
     prev.current = null
     const g = gridRef.current
     if (!m || !g) return
+    // a click mid-animation: drop any half-finished slide before measuring where things really are
+    const my = ++gen.current
+    g.querySelectorAll(':scope > li').forEach((li) => {
+      li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = ''
+    })
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const D = '.55s cubic-bezier(.2,.75,.2,1)'
     const moved = []
@@ -327,7 +333,7 @@ export default function Home() {
       li.style.transition = 'none'
       li.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'
       li.style.overflow = 'hidden'
-      li.style.zIndex = rs ? 3 : 2
+      li.style.zIndex = rs ? 362 : 361
       if (rs) {
         li.style.width = a.width + 'px'
         li.style.height = a.height + 'px'
@@ -344,6 +350,7 @@ export default function Home() {
         li.style.height = b.height + 'px'
       }
       const done = () => {
+        if (gen.current !== my) return
         li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = ''
       }
       setTimeout(done, 620)
