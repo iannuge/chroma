@@ -227,7 +227,7 @@ nav button.sq{background:none;border:0;padding:10px 10px 10px 0;cursor:pointer}
   .nc .im,.nc .pill{flex:1 1 auto;text-align:center}
   .board{gap:18px;margin-top:26px}
   .ch h3{font-size:22px}
-  .cvh h1,.phead h1{overflow-wrap:anywhere}
+  .cvh h1,.phead h1{overflow-wrap:break-word}
   .bk{margin:14px 0}
   .fs{min-height:200px}
   .add{border-radius:28px;justify-content:center}
@@ -597,7 +597,7 @@ footer{padding-bottom:48px}
 
 /* ---- add to a cluster: same box-with-plus as make a cluster ---- */
 .addc{width:min(100%,300px);margin:28px auto 0;text-align:center}
-.addc .ncl{overflow-wrap:anywhere}
+.addc .ncl{overflow-wrap:break-word}
 .addc .ncp{aspect-ratio:1}
 
 /* ---- quantity stepper ---- */
@@ -646,7 +646,7 @@ nav .mm.open a:nth-child(4){transition-delay:.17s}
 @keyframes orbit{to{transform:rotate(360deg)}}
 .cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14%;background:rgba(13,12,11,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease;pointer-events:none}
 .cc:hover .cap,.cc:focus-visible .cap{opacity:1;pointer-events:auto}
-.cap h3{margin:0;font-size:clamp(17px,9cqw,30px);letter-spacing:-.06em;line-height:1;overflow-wrap:anywhere}
+.cap h3{margin:0;font-size:clamp(17px,9cqw,30px);letter-spacing:-.06em;line-height:1;overflow-wrap:break-word}
 .cap h3 a{text-decoration:none}
 .cap .by2,.cap .mu{margin:0;font-size:clamp(11px,4.4cqw,14px)}
 @media(hover:none){.cap{display:none}}
@@ -1667,7 +1667,7 @@ body{background:var(--bg)!important}
 @media (prefers-reduced-motion:reduce){.vb{display:none}}
 
 @media (max-width:700px){
-  .gc .gh button{min-width:44px;min-height:44px;width:44px;height:44px}
+  .gc .gh .v button{min-width:44px;min-height:44px;width:44px;height:44px}
   .v5 .idx.win>p,.v5 .idx.win .blurb,.v5 .idx.win p{font-size:11px;letter-spacing:.01em;text-wrap:balance}
 }
 @media (max-width:700px){.cgrid{grid-template-columns:minmax(0,1fr)}.gc,.gx,.rm{min-width:0;max-width:100%}.rm{column-gap:8px}}
@@ -1683,7 +1683,7 @@ body{background:var(--bg)!important}
   .gc:not(.open) .gh{grid-template-columns:auto minmax(0,1fr);gap:4px 8px;padding:12px 10px 2px}
   .gc:not(.open) .gh .v{grid-column:1/-1;justify-self:start;display:flex;align-items:center;margin-left:-8px}
   .gc:not(.open) .gt{font-size:clamp(17px,5.2vw,22px)}
-  .gc:not(.open) .gh button{min-width:40px;min-height:40px;width:40px;height:40px}
+  .gc:not(.open) .gh .v button{min-width:40px;min-height:40px;width:40px;height:40px}
   .gc:not(.open) .gs{padding-inline:6px}
   .gc:not(.open) .gf{padding:8px 10px 12px;font-size:10px}
   .gc.open .gt{font-size:clamp(20px,6vw,26px)}
@@ -1692,6 +1692,6 @@ body{background:var(--bg)!important}
   .gc:not(.open) .gh{grid-template-columns:minmax(0,1fr);gap:2px}
   .gc:not(.open) .gh .rn{line-height:1}
   .gc:not(.open) .gh>div{min-width:0}
-  .gc:not(.open) .gt{font-size:clamp(16px,5vw,20px);line-height:1.02;overflow-wrap:anywhere}
+  .gc:not(.open) .gt{font-size:clamp(16px,5vw,20px);line-height:1.02;overflow-wrap:break-word}
   .gc:not(.open) .gh .v{margin-top:2px}
 }
