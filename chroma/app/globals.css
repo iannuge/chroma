@@ -1688,3 +1688,10 @@ body{background:var(--bg)!important}
   .gc:not(.open) .gf{padding:8px 10px 12px;font-size:10px}
   .gc.open .gt{font-size:clamp(20px,6vw,26px)}
 }
+@media (max-width:700px){
+  .gc:not(.open) .gh{grid-template-columns:minmax(0,1fr);gap:2px}
+  .gc:not(.open) .gh .rn{line-height:1}
+  .gc:not(.open) .gh>div{min-width:0}
+  .gc:not(.open) .gt{font-size:clamp(16px,5vw,20px);line-height:1.02;overflow-wrap:anywhere}
+  .gc:not(.open) .gh .v{margin-top:2px}
+}
