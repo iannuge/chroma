@@ -195,7 +195,8 @@ function Row({ c, n, lead, open, onToggle }) {
 export default function Home() {
   const { drop, clusters: all, progress, hasOrder, myClaim, status } = useMoodboard()
   const clusters = all.filter((c) => !c.won)
-  const [openId, setOpenId] = useState(null)
+  const [openIds, setOpenIds] = useState([])
+  const [focus, setFocus] = useState(null) // the cluster just opened: { id, k }
   const [how, setHow] = useState(false)
   const first = useRef(true)
 
@@ -214,13 +215,13 @@ export default function Home() {
         ? 'on the waitlist'
         : 'claim a shirt'
 
-  // opening a cluster closes the last one; the page glides to frame the new one while the rows animate
+  // clusters open independently; the page glides to frame whichever one was just opened
   useEffect(() => {
     if (first.current) {
       first.current = false
       return
     }
-    if (!openId) return
+    if (!focus) return
     let raf = 0
     let stop = false
     const t0 = performance.now()
@@ -231,7 +232,7 @@ export default function Home() {
     window.addEventListener('touchstart', cancel, { passive: true })
     window.addEventListener('keydown', cancel)
     const step = (now) => {
-      const el = document.getElementById('c-' + openId)
+      const el = document.getElementById('c-' + focus.id)
       if (stop || !el || now - t0 > 900) return
       const target = el.getBoundingClientRect().top + window.scrollY - 52
       const d = target - window.scrollY
@@ -245,7 +246,7 @@ export default function Home() {
       window.removeEventListener('touchstart', cancel)
       window.removeEventListener('keydown', cancel)
     }
-  }, [openId])
+  }, [focus])
 
   return (
     <main className="v5">
@@ -338,8 +339,14 @@ export default function Home() {
               c={c}
               n={i + 1}
               lead={i < 3}
-              open={openId === c.id}
-              onToggle={() => setOpenId(openId === c.id ? null : c.id)}
+              open={openIds.includes(c.id)}
+              onToggle={() => {
+                if (openIds.includes(c.id)) setOpenIds(openIds.filter((x) => x !== c.id))
+                else {
+                  setOpenIds([...openIds, c.id])
+                  setFocus({ id: c.id, k: Date.now() })
+                }
+              }}
             />
           ))}
         </ol>
