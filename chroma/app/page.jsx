@@ -333,7 +333,7 @@ export default function Home() {
     const root = document.documentElement
     const spots = [
       ['.hwin', ['--wx', '--wy', '--ww', '--wh']],
-      ['#board', ['--cx', '--cy', '--cw', '--ch']],
+      ['#board', ['--bx', '--by', '--bw', '--bh']],
     ]
     const els = spots.map(([sel]) => document.querySelector(sel))
     let raf = 0

@@ -1639,7 +1639,7 @@ body{background:var(--bg)!important}
 .bd-grid,.bd-marks{
   -webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0),linear-gradient(#000 0 0);
   mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0),linear-gradient(#000 0 0);
-  -webkit-mask-size:100% 100%,var(--ww,0px) var(--wh,0px),var(--cw,0px) var(--ch,0px);
-  mask-size:100% 100%,var(--ww,0px) var(--wh,0px),var(--cw,0px) var(--ch,0px);
-  -webkit-mask-position:0 0,var(--wx,0px) var(--wy,0px),var(--cx,0px) var(--cy,0px);
-  mask-position:0 0,var(--wx,0px) var(--wy,0px),var(--cx,0px) var(--cy,0px)}
+  -webkit-mask-size:100% 100%,var(--ww,0px) var(--wh,0px),var(--bw,0px) var(--bh,0px);
+  mask-size:100% 100%,var(--ww,0px) var(--wh,0px),var(--bw,0px) var(--bh,0px);
+  -webkit-mask-position:0 0,var(--wx,0px) var(--wy,0px),var(--bx,0px) var(--by,0px);
+  mask-position:0 0,var(--wx,0px) var(--wy,0px),var(--bx,0px) var(--by,0px)}
