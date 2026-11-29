@@ -1540,3 +1540,18 @@ body{background:var(--bg)!important}
 .po .pof{font-size:12px;line-height:1.5}
 .page .cvh h1{margin-bottom:2px}
 .early .cvh .sub{margin-top:6px}
+
+/* centered again: section headings, how it works, progress, about, the line above the wordmark */
+.v5 .sh3,.v5 .how .sh3{grid-template-columns:1fr;justify-items:center;text-align:center}
+.v5 .sh3 h2{text-align:center}
+.v5 .sh3 p{max-width:54ch;text-align:center;margin-inline:auto}
+.v5 .steps li,.v5 .steps li *{text-align:center}
+.v5 .steps li{justify-items:center}
+.v5 .gift{text-align:center}
+.phs div{text-align:center}
+.trr{justify-content:center;gap:clamp(18px,4vw,56px);text-align:center}
+.v5 .abb{grid-template-columns:1fr;justify-items:center;text-align:center}
+.v5 .abb p,.v5 .abb p.ai{grid-column:1;max-width:58ch;text-align:center;margin-inline:auto}
+.sq3{grid-column:1;justify-content:center}
+.fwhome .bridge{text-align:center}
+@media(max-width:860px){.v5 .abb{grid-template-columns:1fr}}
