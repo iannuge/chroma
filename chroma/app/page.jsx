@@ -107,30 +107,23 @@ const SLOTS = [
 ]
 
 function useCols(ref, n, active) {
-  const [cols, setCols] = useState(0)
-  const calc = useCallback(() => {
-    const grid = document.querySelector('.cgrid')
-    const W = grid ? grid.clientWidth - 80 : 900
-    return Math.max(2, Math.min(n, 6, Math.round(W / 250)))
-  }, [ref, n])
+  const [, tick] = useState(0)
   useEffect(() => {
     if (!active) return
-    setCols(calc())
-    const on = () => setCols(calc())
+    const on = () => tick((t) => t + 1)
     window.addEventListener('resize', on)
     return () => window.removeEventListener('resize', on)
-  }, [active, calc])
-  return [cols, () => {}]
+  }, [active])
+  // worked out during render, so the masonry is laid out the moment the cell opens
+  const grid = active && typeof document !== 'undefined' ? document.querySelector('.cgrid') : null
+  const W = grid ? grid.clientWidth - 80 : 0
+  return [W ? Math.max(2, Math.min(n, 6, Math.round(W / 250))) : 0, () => {}]
 }
 
 function Cell({ c, n, lead, open, onToggle }) {
   const { vote } = useMoodboard()
   const pan = useRef(null)
-  const [seen, setSeen] = useState(false)
   const [cols, grow] = useCols(pan, c.items.length, open)
-  useEffect(() => {
-    if (open) setSeen(true)
-  }, [open])
   return (
     <li
       className={'gc' + (lead ? ' lead' : '') + (open ? ' open' : '')}
@@ -170,7 +163,7 @@ function Cell({ c, n, lead, open, onToggle }) {
           })}
         </div>
       )}
-      {seen && open && (
+      {open && (
         <div className="gx">
           <div className="rm" ref={pan} style={cols ? { '--cols': cols } : undefined}>
             {c.items.map((it) => (
@@ -286,7 +279,7 @@ export default function Home() {
       li.style.transition = 'none'
       li.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'
       li.style.overflow = 'hidden'
-      li.style.zIndex = rs ? 2 : ''
+      li.style.zIndex = rs ? 3 : 2
       if (rs) {
         li.style.width = a.width + 'px'
         li.style.height = a.height + 'px'
