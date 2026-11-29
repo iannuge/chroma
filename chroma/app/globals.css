@@ -1445,3 +1445,5 @@ body{background:var(--bg)!important}
 
 /* a little buffer so the frames don't run to the edges of the screen */
 .v5 .win{margin-left:clamp(18px,5.5vw,84px);margin-right:clamp(18px,5.5vw,84px)}
+.fwhome .bridge{margin:clamp(24px,4vw,48px) 0 0;max-width:none;font:500 clamp(14px,1.6vw,20px)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.04em;color:var(--ink);text-align:left}
+.fwhome .fw{margin-top:clamp(10px,1.6vw,20px)}

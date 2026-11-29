@@ -475,7 +475,6 @@ export default function Home() {
       <section id="about" className="abt win">
         <header className="sh3">
           <h2>about</h2>
-          <p>bridging the gap in taste between artist and audience.</p>
         </header>
         <div className="abb">
           <Link href="/" className="sq3" aria-label="back to top of home page">
@@ -497,6 +496,7 @@ export default function Home() {
       </section>
 
       <div className="foot fwhome">
+        <p className="bridge">bridging the gap in taste between artist and audience.</p>
         <div className="fw">chroma</div>
       </div>
     </main>
