@@ -108,27 +108,19 @@ const SLOTS = [
 
 function useCols(ref, n, active) {
   const [cols, setCols] = useState(0)
-  const start = useCallback(() => {
-    const el = ref.current
-    if (!el || !n) return 1
-    const W = el.clientWidth
-    const H = Math.max(240, window.innerHeight - 52 - 110)
-    return Math.max(1, Math.min(n, 8, Math.ceil(Math.sqrt((n * W) / H))))
-  }, [ref, n])
-  const grow = useCallback(() => {
-    const el = ref.current
-    if (!el) return
-    const H = Math.max(240, window.innerHeight - 52 - 110)
-    setCols((c) => (el.scrollHeight > H + 4 && c < Math.min(n, 8) ? c + 1 : c))
+  const calc = useCallback(() => {
+    const grid = document.querySelector('.cgrid')
+    const W = grid ? grid.clientWidth - 80 : 900
+    return Math.max(2, Math.min(n, 6, Math.round(W / 250)))
   }, [ref, n])
   useEffect(() => {
     if (!active) return
-    setCols(start())
-    const on = () => setCols(start())
+    setCols(calc())
+    const on = () => setCols(calc())
     window.addEventListener('resize', on)
     return () => window.removeEventListener('resize', on)
-  }, [active, start])
-  return [cols, grow]
+  }, [active, calc])
+  return [cols, () => {}]
 }
 
 function Cell({ c, n, lead, open, onToggle }) {
@@ -219,6 +211,7 @@ export default function Home() {
   const [openId, setOpenId] = useState(null) // one cluster open at a time
   const gridRef = useRef(null)
   const prev = useRef(null)
+  const home = useRef(null) // scroll position from before the first cluster was opened
   const [focus, setFocus] = useState(null)
   const first = useRef(true)
   const [how, setHow] = useState(false)
@@ -256,9 +249,10 @@ export default function Home() {
     window.addEventListener('touchstart', cancel, { passive: true })
     window.addEventListener('keydown', cancel)
     const step = (now) => {
-      const el = document.getElementById('c-' + focus.id)
-      if (stop || !el || now - t0 > 900) return
-      const target = el.getBoundingClientRect().top + window.scrollY - 52
+      const el = focus.id ? document.getElementById('c-' + focus.id) : null
+      if (stop || (focus.id && !el) || now - t0 > 1100) return
+      const raw = focus.id ? el.getBoundingClientRect().top + window.scrollY - 52 : focus.y
+      const target = Math.max(0, Math.min(raw, document.documentElement.scrollHeight - window.innerHeight))
       const d = target - window.scrollY
       window.scrollTo(0, window.scrollY + (Math.abs(d) < 1 ? d : d * 0.16))
       raf = requestAnimationFrame(step)
@@ -399,8 +393,12 @@ export default function Home() {
                 const m = new Map()
                 gridRef.current.querySelectorAll(':scope > li').forEach((li) => m.set(li.id, li.getBoundingClientRect()))
                 prev.current = m
-                if (openId === c.id) setOpenId(null)
-                else {
+                if (openId === c.id) {
+                  setOpenId(null)
+                  if (home.current != null) setFocus({ y: home.current, k: Date.now() })
+                  home.current = null
+                } else {
+                  if (openId == null) home.current = window.scrollY
                   setOpenId(c.id)
                   setFocus({ id: c.id, k: Date.now() })
                 }
