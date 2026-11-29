@@ -490,7 +490,7 @@ export default function Home() {
             </a>
           </p>
           <p className="ai">
-            i used ai to make the site but <b>never</b> the t-shirt. i do not support generative artwork!
+            i use ai to develop the site but <b>never</b> the t-shirt. i do not support generative artwork!
           </p>
         </div>
       </section>
