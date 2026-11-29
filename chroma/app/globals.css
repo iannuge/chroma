@@ -1447,3 +1447,17 @@ body{background:var(--bg)!important}
 .v5 .win{margin-left:clamp(18px,5.5vw,84px);margin-right:clamp(18px,5.5vw,84px)}
 .fwhome .bridge{margin:clamp(24px,4vw,48px) 0 0;max-width:none;font:500 clamp(14px,1.6vw,20px)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.04em;color:var(--ink);text-align:left}
 .fwhome .fw{margin-top:clamp(10px,1.6vw,20px)}
+
+/* elements inside an open cluster: click to enlarge, vote, add, comment, all in place */
+.gc .rc{position:relative;margin:0 0 12px}
+.gc .rcb{all:unset;display:block;width:100%;cursor:zoom-in}
+.gc .rcb img,.gc .rcb span{display:block;width:100%;height:auto}
+.gc .rcb span{aspect-ratio:1}
+.rcv{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:26px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font:500 11px/1 var(--sysmono);letter-spacing:-.03em;opacity:0;transition:opacity .2s;pointer-events:none}
+.rcv .v{pointer-events:auto;color:#fff}
+.rc:hover .rcv,.rc:focus-within .rcv{opacity:1}
+@media(hover:none){.rcv{opacity:1}}
+.gc .rca{display:grid;place-items:center;min-height:140px;border:1px dashed var(--rule);font:500 12px/1 var(--sysmono);letter-spacing:-.03em;color:var(--mu);cursor:pointer;text-align:center}
+.gc .rca:hover{color:var(--ink);border-color:var(--ink)}
+.gc .rca input{display:none}
+.gcm{padding:0 18px 12px 56px;text-align:left;cursor:default}

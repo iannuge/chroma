@@ -6,6 +6,8 @@ import HeroClock from '../components/HeroClock'
 import TeeHero from '../components/TeeHero'
 import VoteBox from '../components/VoteBox'
 import Notice from '../components/Notice'
+import Lightbox from '../components/Lightbox'
+import Comments from '../components/Comments'
 import { useMoodboard } from '../components/MoodboardProvider'
 import { useAuth } from '../components/AuthProvider'
 import { thumbUrl } from '../lib/util'
@@ -120,8 +122,19 @@ function useCols(ref, n, active) {
   return [W ? Math.max(2, Math.min(n, 6, Math.round(W / 250))) : 0, () => {}]
 }
 
-function Cell({ c, n, lead, open, onToggle }) {
-  const { vote } = useMoodboard()
+function Cell({ c, n, lead, open, onToggle, onItem }) {
+  const { vote, addItem, setPrompt } = useMoodboard()
+  const { user } = useAuth()
+  const [adding, setAdding] = useState(false)
+  const [talk, setTalk] = useState(false)
+  const addFile = async (e) => {
+    const f = e.target.files[0]
+    e.target.value = ''
+    if (!f) return
+    setAdding(true)
+    await addItem(c.id, f)
+    setAdding(false)
+  }
   const pan = useRef(null)
   const [cols, grow] = useCols(pan, c.items.length, open)
   return (
@@ -129,11 +142,16 @@ function Cell({ c, n, lead, open, onToggle }) {
       className={'gc' + (lead ? ' lead' : '') + (open ? ' open' : '')}
       id={'c-' + c.id}
       onClick={(e) => {
-        if (e.target.closest('a,.v,button')) return
+        if (open || e.target.closest('a,.v,button')) return
         onToggle()
       }}
     >
-      <div className="gh">
+      <div
+        className="gh"
+        onClick={(e) => {
+          if (open && !e.target.closest('a,.v,button')) onToggle()
+        }}
+      >
         <span className="rn">{q(n)}</span>
         <h3 className="gt">
           <button type="button" aria-expanded={open} onClick={onToggle}>
@@ -167,16 +185,43 @@ function Cell({ c, n, lead, open, onToggle }) {
         <div className="gx">
           <div className="rm" ref={pan} style={cols ? { '--cols': cols } : undefined}>
             {c.items.map((it) => (
-              <Link key={it.id} href={'/cluster/' + c.id} className="rc" title={it.caption || c.name}>
-                {it.img ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={thumbUrl(it.img, 750)} alt={it.caption || c.name} onLoad={grow} decoding="async" />
-                ) : (
-                  <span style={{ background: it.color }} />
+              <figure key={it.id} className="rc" title={it.caption || c.name}>
+                <button type="button" className="rcb" onClick={() => onItem(it)} aria-label={'open ' + (it.caption || 'image')}>
+                  {it.img ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={thumbUrl(it.img, 750)} alt={it.caption || c.name} onLoad={grow} decoding="async" />
+                  ) : (
+                    <span style={{ background: it.color }} />
+                  )}
+                </button>
+                {!c.won && (
+                  <figcaption className="rcv">
+                    <span>{it.by}</span>
+                    <VoteBox score={it.score} mine={it.mine} onVote={(d) => vote('item', it.id, d)} />
+                  </figcaption>
                 )}
-              </Link>
+              </figure>
             ))}
+            {!c.won && (
+              <label
+                className="rc rca"
+                onClick={(e) => {
+                  if (!user) {
+                    e.preventDefault()
+                    setPrompt(true)
+                  }
+                }}
+              >
+                {adding ? 'adding…' : '+ add an image'}
+                <input type="file" accept="image/*" onChange={addFile} disabled={adding} />
+              </label>
+            )}
           </div>
+        </div>
+      )}
+      {open && talk && (
+        <div className="gcm">
+          <Comments kind="cluster" id={c.id} />
         </div>
       )}
       <p className="gf">
@@ -185,7 +230,9 @@ function Cell({ c, n, lead, open, onToggle }) {
         </span>
         {open ? (
           <span>
-            <Link href={'/cluster/' + c.id}>open the cluster, comment and add →</Link>
+            <button type="button" onClick={() => setTalk((t) => !t)}>
+              {talk ? 'hide comments' : 'comments'}
+            </button>
             <button type="button" onClick={onToggle}>
               close ↑
             </button>
@@ -202,6 +249,7 @@ export default function Home() {
   const { drop, clusters: all, progress, hasOrder, myClaim, status } = useMoodboard()
   const clusters = all.filter((c) => !c.won)
   const [openId, setOpenId] = useState(null) // one cluster open at a time
+  const [lb, setLb] = useState(null)
   const gridRef = useRef(null)
   const prev = useRef(null)
   const home = useRef(null) // scroll position from before the first cluster was opened
@@ -381,6 +429,7 @@ export default function Home() {
               n={i + 1}
               lead={i < 3}
               open={openId === c.id}
+              onItem={(it) => setLb(it.id)}
               onToggle={() => {
                 // remember where every cell is now, so the reflow can glide from there
                 const m = new Map()
@@ -487,6 +536,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <Lightbox item={clusters.flatMap((c) => c.items).find((i) => i.id === lb) || null} onClose={() => setLb(null)} />
 
       <div className="foot fwhome">
         <p className="bridge">bridging the gap in taste between artist and audience.</p>
