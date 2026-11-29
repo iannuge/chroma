@@ -1555,3 +1555,4 @@ body{background:var(--bg)!important}
 .sq3{grid-column:1;justify-content:center}
 .fwhome .bridge{text-align:center}
 @media(max-width:860px){.v5 .abb{grid-template-columns:1fr}}
+.v5 .abb .sq3{grid-row:1;grid-column:1;order:-1;padding:0 0 14px}
