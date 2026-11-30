@@ -89,6 +89,9 @@ function NewCluster() {
 
 // Masonry columns for the open cluster: start from the viewport's shape, then add columns until it all fits on screen.
 // where each element rests inside a cluster cell: [centerX, centerY, size] in % of the cell
+// clusters open and close instantly (no slide); flip to false to bring the animation back
+const INSTANT_OPEN = true
+
 const SLOTS = [
   [50, 50, 42],
   [24, 25, 30],
@@ -315,14 +318,15 @@ export default function Home() {
     window.addEventListener('wheel', cancel, { passive: true })
     window.addEventListener('touchstart', cancel, { passive: true })
     window.addEventListener('keydown', cancel)
+    let frames = 0
     const step = (now) => {
       const el = focus.id ? document.getElementById('c-' + focus.id) : null
       if (stop || (focus.id && !el) || now - t0 > 1100) return
       const raw = focus.id ? el.getBoundingClientRect().top + window.scrollY - 52 : focus.y
       const target = Math.max(0, Math.min(raw, document.documentElement.scrollHeight - window.innerHeight))
-      const d = target - window.scrollY
-      window.scrollTo(0, window.scrollY + (Math.abs(d) < 1 ? d : d * 0.16))
-      raf = requestAnimationFrame(step)
+      // instant: jump straight to the cluster (a second pass after layout settles)
+      window.scrollTo(0, target)
+      if (++frames < 3) raf = requestAnimationFrame(step)
     }
     raf = requestAnimationFrame(step)
     return () => {
@@ -344,7 +348,7 @@ export default function Home() {
     g.querySelectorAll(':scope > li').forEach((li) => {
       li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = li.style.background = ''
     })
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (INSTANT_OPEN || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const D = '.55s cubic-bezier(.2,.75,.2,1)'
     const moved = []
     g.querySelectorAll(':scope > li').forEach((li) => {
@@ -438,15 +442,9 @@ export default function Home() {
           <p className="mu pad">no clusters yet. sign in and start the first one.</p>
         )}
         <ol className="cgrid" ref={gridRef}>
-          {clusters.flatMap((c, i) => [
-            <Cell
-              key={c.id}
-              c={c}
-              n={i + 1}
-              lead={i < 3}
-              open={openId === c.id}
-              onItem={(it) => setLb(it.id)}
-              onToggle={() => {
+          <NewCluster />
+          {clusters.flatMap((c, i) => {
+            const toggle = () => {
                 // remember where every cell is now, so the reflow can glide from there
                 const m = new Map()
                 gridRef.current.querySelectorAll(':scope > li').forEach((li) => m.set(li.id, li.getBoundingClientRect()))
@@ -460,11 +458,26 @@ export default function Home() {
                   setOpenId(c.id)
                   setFocus({ id: c.id, k: Date.now() })
                 }
-              }}
-            />,
-            ...(i === Math.min(2, clusters.length - 1) ? [<NewCluster key="newc" />] : []),
-          ])}
-          {clusters.length === 0 && <NewCluster />}
+            }
+            return [
+              openId === c.id && (
+                <li key={'ph-' + c.id} className="gc gph">
+                  <button type="button" onClick={toggle}>
+                    collapse
+                  </button>
+                </li>
+              ),
+              <Cell
+                key={c.id}
+                c={c}
+                n={i + 1}
+                lead={i < 3}
+                open={openId === c.id}
+                onItem={(it) => setLb(it.id)}
+                onToggle={toggle}
+              />,
+            ]
+          })}
         </ol>
       </section>
 

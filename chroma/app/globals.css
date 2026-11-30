@@ -1813,3 +1813,52 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .early .arcw .wkt{padding:clamp(26px,4vw,64px)}
 .early .page,.page.early{padding-top:clamp(72px,9vw,112px)}
 .early .win{margin:0 0 clamp(20px,3vw,36px);border:1px solid var(--rule);background:none}
+
+/* start a cluster is the first tile of the grid; opening it spans the row */
+.cgrid>.newli.newc{grid-column:auto;display:flex;flex-direction:column;box-shadow:inset 1px 0 0 var(--rule),inset 0 -1px 0 var(--rule)}
+.cgrid>.newli.newc.on{grid-column:1/-1}
+.cgrid>.newli .newb{flex:1;display:grid;place-items:center;align-content:center;gap:16px;width:100%;min-height:clamp(220px,22vw,300px);padding:20px;font:700 clamp(20px,2vw,28px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.06em;color:var(--ink);background:none;border:0;cursor:pointer;text-align:center;outline:1px dashed var(--rule);outline-offset:-14px;transition:background .15s}
+.cgrid>.newli .newb:hover{background:var(--gl)}
+.cgrid>.newli .newb span{display:grid;place-items:center;width:clamp(40px,4vw,56px);height:clamp(40px,4vw,56px);border:1px solid currentColor;font:500 clamp(20px,2vw,28px)/1 var(--sysmono);letter-spacing:0;transition:color .15s,border-color .15s}
+.cgrid>.newli .newb:hover span{color:var(--ac);border-color:var(--ac)}
+.cgrid>.newli.on .newb{flex:none;display:flex;justify-content:center;align-items:center;gap:14px;min-height:0;padding:22px 20px;outline:0;font-size:clamp(18px,1.8vw,24px)}
+.cgrid>.newli.on .newb span{width:34px;height:34px;font-size:18px;border-color:var(--ac);color:var(--ac)}
+@media(max-width:700px){.cgrid>.newli .newb{min-height:200px;font-size:19px}.cgrid>.newli.on .newb{min-height:0}}
+
+/* desktop: four clusters wide (the start tile plus the top three make the first row) */
+@media(min-width:1200px){.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* cluster votes: compact, vertical column at the right of the header */
+.gc .gh .v,.gc:not(.open) .gh .v{flex-direction:column;align-items:center;gap:0;justify-self:end;align-self:start;margin:-4px -6px 0 0;grid-column:auto}
+.gc .gh .v b{min-width:0;font-size:14px;line-height:1;padding:1px 0}
+.gc .gh .v button,.gc:not(.open) .gh .v button{min-width:0;min-height:0;width:34px;height:30px;position:relative}
+.gc .gh .v button::before{content:"";position:absolute;left:-4px;right:-4px;top:-3px;bottom:-3px}
+@media(max-width:700px){
+  .gc:not(.open) .gh{grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}
+  .gc:not(.open) .gh .rn{grid-column:1;grid-row:1}
+  .gc:not(.open) .gh .gt{grid-column:1;grid-row:2}
+  .gc:not(.open) .gh .v{grid-column:2;grid-row:1 / span 2;margin:-2px -6px 0 0}
+  .gc .gh .v button,.gc:not(.open) .gh .v button{width:36px;height:34px}
+}
+/* instant open: no entrance animation on an expanded cluster */
+.gx{animation:none!important}
+
+/* blank block left in a cluster's slot while it is open; click to collapse */
+.cgrid>.gph{cursor:default;background:none}
+.cgrid>.gph button{flex:1;display:grid;place-items:center;width:100%;min-height:clamp(220px,22vw,300px);background:none;border:0;outline:1px dashed var(--rule);outline-offset:-14px;color:var(--ink);font:700 clamp(18px,1.8vw,24px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.06em;text-transform:lowercase;cursor:pointer;transition:background .15s}
+.cgrid>.gph button:hover{background:var(--gl);color:var(--ac)}
+
+/* each cluster is its own framed window with a buffer between, not a ruled grid */
+.cgrid{gap:clamp(10px,1.4vw,18px);padding:clamp(10px,1.4vw,18px);border:0}
+.cgrid>.gc,.cgrid>.newli.newc{box-shadow:none;border:1px solid var(--rule)}
+.cgrid>.gc.lead{box-shadow:inset 0 3px 0 var(--ac)}
+.cgrid>.newli,.cgrid>.newli.newc,.v5 .newli.newc{border:1px solid var(--rule)}
+
+/* open cluster: square grid, every image shown whole inside its square */
+.cgrid .gc .rm{display:grid;columns:auto;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.cgrid .gc .rc{margin:0;aspect-ratio:auto;break-inside:auto;border:1px solid var(--rule);display:flex;flex-direction:column}
+.cgrid .gc .rcb{aspect-ratio:1;height:auto;flex:none}
+.cgrid .gc .rcb img,.cgrid .gc .rcb span{width:100%;height:100%;object-fit:contain;aspect-ratio:auto}
+.cgrid .gc .rcb img{padding:8%;box-sizing:border-box}
+.cgrid .gc .rcb{position:relative;overflow:hidden;width:100%;height:auto;aspect-ratio:1/1}
+.cgrid .gc .rcb img,.cgrid .gc .rcb span{position:absolute;inset:0;width:100%;height:100%;max-width:none}
