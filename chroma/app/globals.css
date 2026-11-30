@@ -1812,3 +1812,4 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .early .arcw .wk{margin:0 -1px -1px 0;max-width:none;border:0;background:none}
 .early .arcw .wkt{padding:clamp(26px,4vw,64px)}
 .early .page,.page.early{padding-top:clamp(72px,9vw,112px)}
+.early .win{margin:0 0 clamp(20px,3vw,36px);border:1px solid var(--rule);background:none}
