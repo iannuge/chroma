@@ -27,7 +27,7 @@ function PastDrop({ drop, cluster, onOpen }) {
   ].filter((r) => r[1] != null)
 
   return (
-    <article className="pdrop">
+    <article className="pdrop wmask">
       <div className="pdd">
         {drop.design_image ? (
           // eslint-disable-next-line @next/next/no-img-element

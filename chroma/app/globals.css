@@ -1742,3 +1742,20 @@ body{background:var(--bg)!important}
 .v5 .how .sh3 h2{flex-direction:column;gap:14px}
 .hwf.tck h1{font-size:clamp(30px,4.4vw,48px)}
 .hwf.tck p{font-size:12px}
+
+/* claim + past drops: fully transparent windows, backdrop cut out behind them (see WindowMask) */
+.po .pob{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.po .pot{background-image:none}
+.early .wk{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pdrop{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* past drops: centered header, slightly smaller tees */
+.early .cvh,.page.early .cvh{justify-items:center;text-align:center}
+.early .cvh .sub,.early .cvh .mu{margin-inline:auto;text-align:center}
+.early .cvh h1{text-align:center}
+.early .wk{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1180px;margin-inline:auto}
+.early .wkt{padding:clamp(18px,3vw,44px)}
+@media(max-width:1100px){.early .wk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.early .wk{grid-template-columns:repeat(2,minmax(0,1fr))}.early .wkt{padding:14px}}
+.early .sh,.early .pdn{text-align:center;margin-inline:auto}
+.early .pdl{max-width:1180px;margin-inline:auto}

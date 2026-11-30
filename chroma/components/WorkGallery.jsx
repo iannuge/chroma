@@ -29,7 +29,7 @@ export default function WorkGallery() {
 
   return (
     <>
-      <div className="wk">
+      <div className="wk wmask">
         {WORK.map((x, k) => (
           <button key={x.src} className="wkt g" onClick={() => setI(k)} aria-label={'Open ' + x.title}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
