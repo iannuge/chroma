@@ -333,27 +333,22 @@ export default function Home() {
     }
   }, [focus])
 
-  // the tee window and the clusters frame are fully transparent: cut the backdrop grid and marks out behind them
+  // every window on the page (tee, moodboard, how it works, timeline, about) is fully transparent:
+  // cut the backdrop grid and marks out behind each of them
   useEffect(() => {
     const root = document.documentElement
-    const spots = [
-      ['.hwin', ['--wx', '--wy', '--ww', '--wh']],
-      ['#board', ['--bx', '--by', '--bw', '--bh']],
-    ]
-    const els = spots.map(([sel]) => document.querySelector(sel))
+    const els = [...document.querySelectorAll('.hwin, .win')]
     let raf = 0
     const put = () => {
       raf = 0
-      spots.forEach(([, v], i) => {
-        const el = els[i]
-        if (!el) return
-        const r = el.getBoundingClientRect()
-        const on = r.bottom > 0 && r.top < window.innerHeight
-        root.style.setProperty(v[0], (on ? r.left : 0) + 'px')
-        root.style.setProperty(v[1], (on ? r.top : 0) + 'px')
-        root.style.setProperty(v[2], (on ? r.width : 0) + 'px')
-        root.style.setProperty(v[3], (on ? r.height : 0) + 'px')
-      })
+      const vh = window.innerHeight
+      const rs = els.map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.bottom > 0 && r.top < vh)
+      const lay = ['linear-gradient(#000 0 0)', ...rs.map(() => 'linear-gradient(#000 0 0)')].join(',')
+      const size = ['100% 100%', ...rs.map((r) => r.width + 'px ' + r.height + 'px')].join(',')
+      const pos = ['0 0', ...rs.map((r) => r.left + 'px ' + r.top + 'px')].join(',')
+      root.style.setProperty('--mk-img', lay)
+      root.style.setProperty('--mk-size', size)
+      root.style.setProperty('--mk-pos', pos)
     }
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(put)
@@ -362,13 +357,13 @@ export default function Home() {
     window.addEventListener('scroll', queue, { passive: true })
     window.addEventListener('resize', queue)
     const ro = new ResizeObserver(queue)
-    els.forEach((el) => el && ro.observe(el))
+    els.forEach((el) => ro.observe(el))
     return () => {
       window.removeEventListener('scroll', queue)
       window.removeEventListener('resize', queue)
       ro.disconnect()
       if (raf) cancelAnimationFrame(raf)
-      spots.forEach(([, v]) => v.forEach((k) => root.style.removeProperty(k)))
+      ;['--mk-img', '--mk-size', '--mk-pos'].forEach((k) => root.style.removeProperty(k))
     }
   }, [])
 

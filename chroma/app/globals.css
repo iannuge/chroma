@@ -1731,3 +1731,11 @@ body{background:var(--bg)!important}
 @media(max-width:700px){.gc .cmf{flex-direction:column}.gc .cmf .pill{align-self:stretch}.gc .cm{padding:10px 12px 14px}}
 .v5 .newli .newb{padding:30px 20px}
 @media(max-width:700px){.v5 .newli .newb{padding:24px 16px}}
+
+/* one mask for every window: the page sets --mk-img/--mk-size/--mk-pos from each window's rect */
+.bd-grid,.bd-marks{
+  -webkit-mask-image:var(--mk-img,linear-gradient(#000 0 0));mask-image:var(--mk-img,linear-gradient(#000 0 0));
+  -webkit-mask-size:var(--mk-size,100% 100%);mask-size:var(--mk-size,100% 100%);
+  -webkit-mask-position:var(--mk-pos,0 0);mask-position:var(--mk-pos,0 0);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-composite:xor;mask-composite:exclude}
