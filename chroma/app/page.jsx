@@ -550,7 +550,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="abt win">
+      <section id="about" className="abt">
         <header className="sh3">
           <h2>about</h2>
         </header>

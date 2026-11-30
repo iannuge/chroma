@@ -1880,3 +1880,6 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 /* how it works: gray body, key phrases in white */
 .how.win .hwl .expl p,.how.win .hwl .expl p+p{color:var(--mu)}
 .how.win .hwl .expl b{color:var(--ink);font-weight:500}
+
+/* about sits unframed on the page */
+.v5 .abt{border:0;margin:0 clamp(18px,5.5vw,84px) clamp(36px,6vw,72px);background:none}
