@@ -1831,3 +1831,8 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
   .hwin .spec div:nth-child(2n+1){border-right:1px solid var(--rule)}
   .hwin .spec div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
 }
+@media (min-width:1100px){
+  main.v5>.hwrap{justify-content:flex-start;padding-top:64px}
+  main.v5>#board{margin-top:64px!important}
+  main.v5>.hwrap .hwin{margin-top:0}
+}
