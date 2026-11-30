@@ -1917,3 +1917,5 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
   .page .pwin2.win{grid-template-columns:1fr}
   .page .pcell+.pcell{border-left:0!important;border-top:1px solid var(--rule)!important}
 }
+.page .phead.win,.page .pwin2.win{border:1px solid var(--rule);background:none}
+.page .chips{justify-content:flex-start}
