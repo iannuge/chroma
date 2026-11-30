@@ -1862,3 +1862,24 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .cgrid .gc .rcb img{padding:8%;box-sizing:border-box}
 .cgrid .gc .rcb{position:relative;overflow:hidden;width:100%;height:auto;aspect-ratio:1/1}
 .cgrid .gc .rcb img,.cgrid .gc .rcb span{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+
+/* how it works (left) + timeline and countdown (right) share one window */
+.how.win .hsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:stretch}
+.how.win .hwl{padding:0 0 clamp(24px,3vw,40px)}
+.how.win .hwl .sh3,.v5 .how.win .hwl .sh3{justify-items:start;text-align:left;padding-bottom:12px}
+.how.win .hwl .sh3 h2,.v5 .how.win .hwl .sh3 h2{justify-content:flex-start;align-items:flex-start;text-align:left;flex-direction:row;font-size:clamp(28px,3.6vw,48px)}
+.how.win .hwl .expl{padding:0 clamp(18px,2.4vw,30px);text-align:left}
+.how.win .hwl .expl p{text-align:left;margin-inline:0;max-width:none}
+.how.win .trk5{border-left:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vw,44px) 0}
+@media(max-width:860px){
+  .how.win .hsplit{grid-template-columns:minmax(0,1fr)}
+  .how.win .trk5{border-left:0;border-top:1px solid var(--rule)}
+}
+.how.win .hwl .sh3,.v5 .how.win .hwl .sh3{padding-bottom:clamp(16px,2vw,26px)}
+
+/* how it works: gray body, key phrases in white */
+.how.win .hwl .expl p,.how.win .hwl .expl p+p{color:var(--mu)}
+.how.win .hwl .expl b{color:var(--ink);font-weight:500}
+
+/* about sits unframed on the page */
+.v5 .abt{border:0;margin:0 clamp(18px,5.5vw,84px) clamp(36px,6vw,72px);background:none}

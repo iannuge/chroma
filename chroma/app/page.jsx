@@ -285,7 +285,6 @@ export default function Home() {
   const home = useRef(null) // scroll position from before the first cluster was opened
   const [focus, setFocus] = useState(null)
   const first = useRef(true)
-  const [how, setHow] = useState(false)
 
   // which of the five steps the drop is on right now
   const STEP_OF = { moodboard: 1, design: 2, sold_out: 2, approval: 3, printing: 4, shipped: 4 }
@@ -482,44 +481,38 @@ export default function Home() {
       </section>
 
       <section className="how win">
+        <div className="hsplit">
+      <div className="hwl">
         <header className="sh3">
           <h2>
-            how it works{' '}
-            <button
-              type="button"
-              className="hx"
-              aria-expanded={how}
-              aria-label={how ? 'hide how it works' : 'show how it works'}
-              onClick={() => setHow((h) => !h)}
-            >
-              {how ? '−' : '+'}
-            </button>
+            how it works
           </h2>
         </header>
-        {how && (
+        {(
           <>
             <div className="expl">
               <p>
-                chroma is a tee designed by the people who wear it. anyone can start a cluster, a pile of images
-                around an idea, or add to someone else&apos;s. vote on the clusters and images you like and the best
-                ones rise to the top.
+                chroma is a tee <b>designed by the people who wear it</b>. anyone can <b>start a cluster</b>, a pile of
+                images around an idea, or add to someone else&apos;s. <b>vote</b> on the clusters and images you like and
+                the best ones rise to the top.
               </p>
               <p>
-                when the countdown ends, the top three clusters each get a mockup from me. keep adding and voting
-                while i work. then one cluster is chosen and i revise its mockup. from there you can keep adding to
-                it and leave written feedback.
+                when the countdown ends, the <b>top three clusters each get a mockup</b> from me. keep adding and voting
+                while i work. then <b>one cluster is chosen</b> and i revise its mockup. from there you can keep adding
+                to it and leave written feedback.
               </p>
               <p>
-                once a final version is shown, the order page goes live and the shirts go into production. claim one
-                of the {goal} spots for free beforehand and you get 48 hours to buy yours when it opens. the person
-                behind the chosen cluster gets a free shirt. the strip below shows where we are.
+                once a final version is shown, the order page goes live and the shirts go into production.{' '}
+                <b>claim one of the {goal} spots for free</b> beforehand and you get <b>48 hours to buy yours</b> when it
+                opens. the person behind the chosen cluster gets a free shirt. the timeline shows where we are.
               </p>
             </div>
           </>
         )}
-      </section>
+      </div>
 
-      <section className="trk5 win">
+
+      <div className="trk5">
         <div className="hwf tck">
             <HeroClock target={drop ? drop.next_iteration_at : null} />
             <p className="mu">until the top three get mockups</p>
@@ -553,9 +546,11 @@ export default function Home() {
                   : "claim a spot, it's free"}
           </span>
         </div>
+      </div>
+        </div>
       </section>
 
-      <section id="about" className="abt win">
+      <section id="about" className="abt">
         <header className="sh3">
           <h2>about</h2>
         </header>
