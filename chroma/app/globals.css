@@ -1766,3 +1766,13 @@ body{background:var(--bg)!important}
 .early .cvh{width:100%}
 .early .cvh h1,.early .cvh .sub{justify-self:center;width:auto;max-width:100%}
 @media(max-width:900px){.early .wk{grid-template-columns:repeat(2,minmax(0,1fr))}.early .wkt{padding:clamp(18px,5vw,40px)}}
+
+/* breathing room: timeline window */
+.hwf.tck{padding:clamp(40px,5vw,64px) 0 clamp(36px,4.5vw,56px);gap:16px}
+.phs div{padding:clamp(24px,3vw,38px) clamp(14px,2vw,28px)}
+.phs span{margin-bottom:16px}
+.trr{padding:clamp(30px,4vw,48px) clamp(16px,3vw,36px) 0}
+.trk5 .bar{height:16px;margin:clamp(18px,2.4vw,28px) clamp(18px,3vw,36px)}
+.trk5 .trr.mu{padding-bottom:0}
+.v5 .trk5{padding-bottom:clamp(30px,4vw,48px)}
+@media(max-width:700px){.phs div{padding:20px 12px}.trr{flex-direction:column;align-items:center;gap:8px}}
