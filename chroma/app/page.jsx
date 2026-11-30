@@ -287,7 +287,6 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
 export default function Home() {
   const { drop, clusters: all, progress, hasOrder, myClaim, status } = useMoodboard()
   const clusters = all.filter((c) => !c.won)
-  const split = useSplit()
   const [openId, setOpenId] = useState(null) // one cluster open at a time
   const [lb, setLb] = useState(null)
   const gridRef = useRef(null)
@@ -431,7 +430,6 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        {split && <NewCluster side />}
         <a className="dn5" href="#board">
           choose a direction <span aria-hidden="true">↓</span>
         </a>
@@ -455,6 +453,7 @@ export default function Home() {
           <p className="mu pad">no clusters yet. sign in and start the first one.</p>
         )}
         <ol className="cgrid" ref={gridRef}>
+          <NewCluster />
           {clusters.flatMap((c, i) => [
             <Cell
               key={c.id}
@@ -479,9 +478,7 @@ export default function Home() {
                 }
               }}
             />,
-            ...(!split && i === Math.min(2, clusters.length - 1) ? [<NewCluster key="newc" />] : []),
-          ])}
-          {clusters.length === 0 && !split && <NewCluster />}
+                      ])}
         </ol>
       </section>
 
