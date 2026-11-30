@@ -52,7 +52,7 @@ function NewCluster() {
   }
 
   return (
-    <div className={'newc' + (openF ? ' on' : '')}>
+    <li id="newc" className={'newli newc' + (openF ? ' on' : '')}>
       <button type="button" className="newb" onClick={toggle} aria-expanded={openF}>
         <span>{openF ? '−' : '+'}</span> start a cluster
       </button>
@@ -83,7 +83,7 @@ function NewCluster() {
           </form>
         </div>
       </div>
-    </div>
+    </li>
   )
 }
 
@@ -377,7 +377,7 @@ export default function Home() {
     // a click mid-animation: drop any half-finished slide before measuring where things really are
     const my = ++gen.current
     g.querySelectorAll(':scope > li').forEach((li) => {
-      li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = ''
+      li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = li.style.background = ''
     })
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const D = '.55s cubic-bezier(.2,.75,.2,1)'
@@ -394,6 +394,7 @@ export default function Home() {
       li.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'
       li.style.overflow = 'hidden'
       li.style.zIndex = rs ? 362 : 361
+      if (rs) li.style.background = 'linear-gradient(var(--gl),var(--gl)), var(--bg)'
       if (rs) {
         li.style.width = a.width + 'px'
         li.style.height = a.height + 'px'
@@ -411,7 +412,7 @@ export default function Home() {
       }
       const done = () => {
         if (gen.current !== my) return
-        li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = ''
+        li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = li.style.background = ''
       }
       setTimeout(done, 620)
     })
@@ -457,7 +458,7 @@ export default function Home() {
 
       <section id="board" className="idx win">
         <header className="sh3">
-          <h2>clusters</h2>
+          <h2>the moodboard</h2>
           <p>
             one of these will guide the tee.
             <br />
@@ -467,13 +468,12 @@ export default function Home() {
 
 
         <Notice />
-        <NewCluster />
         {status === 'loading' && <p className="mu pad">loading the moodboard…</p>}
         {status === 'ready' && clusters.length === 0 && (
           <p className="mu pad">no clusters yet. sign in and start the first one.</p>
         )}
         <ol className="cgrid" ref={gridRef}>
-          {clusters.map((c, i) => (
+          {clusters.flatMap((c, i) => [
             <Cell
               key={c.id}
               c={c}
@@ -496,8 +496,10 @@ export default function Home() {
                   setFocus({ id: c.id, k: Date.now() })
                 }
               }}
-            />
-          ))}
+            />,
+            ...(i === Math.min(2, clusters.length - 1) ? [<NewCluster key="newc" />] : []),
+          ])}
+          {clusters.length === 0 && <NewCluster />}
         </ol>
       </section>
 

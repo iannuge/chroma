@@ -1708,3 +1708,11 @@ body{background:var(--bg)!important}
 /* elements grow slightly on hover so it's clear they can be clicked */
 .gc .rc{transition:transform .25s cubic-bezier(.2,.75,.2,1)}
 @media (hover:hover){.gc .rc:hover{transform:scale(1.035);position:relative;z-index:3}}
+
+/* start a cluster sits in the grid, full width, under the top three */
+.cgrid>.newli{grid-column:1/-1;list-style:none;box-shadow:inset 0 -1px 0 var(--rule);border-top:0;border-bottom:0}
+.v5 .newli.newc{border-top:0;border-bottom:0}
+.newli .newb{display:flex;justify-content:center;align-items:center;gap:12px;width:100%;text-align:center}
+.newli .newx .newf{justify-content:center;justify-items:center;text-align:center}
+.newli .newx .newf .nfp{margin-inline:auto}
+@media(max-width:700px){.newli .newx .newf{grid-template-columns:1fr}}
