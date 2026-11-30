@@ -1740,3 +1740,5 @@ body{background:var(--bg)!important}
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-composite:xor;mask-composite:exclude}
 .v5 .how .sh3 h2{flex-direction:column;gap:14px}
+.hwf.tck h1{font-size:clamp(30px,4.4vw,48px)}
+.hwf.tck p{font-size:12px}
