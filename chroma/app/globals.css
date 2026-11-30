@@ -1813,3 +1813,17 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .early .arcw .wkt{padding:clamp(26px,4vw,64px)}
 .early .page,.page.early{padding-top:clamp(72px,9vw,112px)}
 .early .win{margin:0 0 clamp(20px,3vw,36px);border:1px solid var(--rule);background:none}
+
+/* ---- split home (desktop): the tee stays put on the left while the moodboard scrolls on the right ---- */
+@media (min-width:1100px){
+  main.v5{display:grid;grid-template-columns:minmax(380px,32%) minmax(0,1fr);column-gap:clamp(16px,2vw,32px);align-items:start;padding:0 var(--gut) 0;grid-auto-flow:row}
+  main.v5>*{grid-column:2;min-width:0}
+  main.v5>.hwrap{grid-column:1;grid-row:1 / span 8;position:sticky;top:0;height:100svh;min-height:0;align-self:start;padding:64px 0 28px;justify-content:center}
+  main.v5>.hwrap .hwin{width:100%;margin:0}
+  main.v5>.hwrap .dn5{display:none}
+  main.v5>.win,main.v5>section{margin-left:0;margin-right:0}
+  main.v5>.hwrap~.win{margin-top:0}
+  main.v5>#board{margin-top:64px}
+  main.v5>.foot,main.v5>.fwhome{grid-column:1 / -1;padding-left:0;padding-right:0}
+  .hwb .tw{width:min(400px,100%,44svh)}
+}
