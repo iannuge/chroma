@@ -1793,3 +1793,4 @@ body{background:var(--bg)!important}
 nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .authf .pill{width:100%}
 .pill{box-sizing:border-box;max-width:100%}
+.pop .pill,.po .pop .pill{width:auto;justify-self:stretch;align-self:stretch;margin:0}
