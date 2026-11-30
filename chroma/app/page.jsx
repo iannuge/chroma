@@ -482,6 +482,8 @@ export default function Home() {
       </section>
 
       <section className="how win">
+        <div className="hsplit">
+      <div className="hwl">
         <header className="sh3">
           <h2>
             how it works{' '}
@@ -517,9 +519,10 @@ export default function Home() {
             </div>
           </>
         )}
-      </section>
+      </div>
 
-      <section className="trk5 win">
+
+      <div className="trk5">
         <div className="hwf tck">
             <HeroClock target={drop ? drop.next_iteration_at : null} />
             <p className="mu">until the top three get mockups</p>
@@ -552,6 +555,8 @@ export default function Home() {
                   ? "you're on the waitlist"
                   : "claim a spot, it's free"}
           </span>
+        </div>
+      </div>
         </div>
       </section>
 
