@@ -1918,3 +1918,5 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .page .pcol .pav-b,.page .pcol>.cmav,.page .pcol>.avatar{aspect-ratio:1}
 .page .pcol .pav-l{border-radius:0!important}
 .page .pwin2{border-top:1px solid var(--rule);margin-top:clamp(8px,1vw,14px)}
+/* very dark badge colours (drop claimed) stay readable on the dark theme */
+.page .role:not(.stat){color:color-mix(in srgb,var(--rc,var(--mu)) 45%,var(--ink));border-color:color-mix(in srgb,var(--rc,var(--gb)) 55%,var(--ink) 25%)}
