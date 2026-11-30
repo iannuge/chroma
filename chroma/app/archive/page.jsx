@@ -104,7 +104,8 @@ export default function Archive() {
           <h1>You&apos;re early!</h1>
           <p className="mu sub">
             in the future, this page will showcase each previous drop. in the meantime, you can check out my
-            design work here.
+            design work here.{' '}
+            <span className="dnarr" aria-hidden="true">↓</span>
           </p>
           <a className="pill" href="https://threeletters.net" target="_blank" rel="noopener noreferrer">
             threeletters.net

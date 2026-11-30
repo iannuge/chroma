@@ -1794,3 +1794,6 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .authf .pill{width:100%}
 .pill{box-sizing:border-box;max-width:100%}
 .pop .pill,.po .pop .pill{width:auto;justify-self:stretch;align-self:stretch;margin:0}
+.dnarr{display:inline-block;color:var(--ac);font:700 1.5em/1 "Helvetica Neue",Helvetica,Arial,sans-serif;margin-left:.15em;vertical-align:-.1em;animation:dnb 1.6s ease-in-out infinite}
+@keyframes dnb{0%,100%{transform:translateY(0)}50%{transform:translateY(.18em)}}
+@media(prefers-reduced-motion:reduce){.dnarr{animation:none}}
