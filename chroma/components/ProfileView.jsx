@@ -235,6 +235,7 @@ export default function ProfileView({ uid, isMe }) {
               {b.label}
             </span>
           ))}
+          <span className="rbr" aria-hidden="true" />
           <span className="role stat" title="images added and clusters started">
             {items.length} {items.length === 1 ? 'element' : 'elements'} · {clusters.length}{' '}
             {clusters.length === 1 ? 'cluster' : 'clusters'}
