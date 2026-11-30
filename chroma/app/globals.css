@@ -1797,3 +1797,18 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .dnarr{display:inline-block;color:var(--ac);font:700 1.5em/1 "Helvetica Neue",Helvetica,Arial,sans-serif;margin-left:.15em;vertical-align:-.1em;animation:dnb 1.6s ease-in-out infinite}
 @keyframes dnb{0%,100%{transform:translateY(0)}50%{transform:translateY(.18em)}}
 @media(prefers-reduced-motion:reduce){.dnarr{animation:none}}
+
+/* expand / close footer always sits on the bottom edge of its cell */
+.gc:not(.open){display:flex;flex-direction:column}
+.gc:not(.open) .gf{margin-top:auto}
+
+/* past drops: same framed windows as the home page */
+.early .arch{display:grid;justify-items:center;gap:clamp(14px,2vw,22px);text-align:center;padding:clamp(44px,7vw,104px) clamp(18px,4vw,56px)}
+.early .arch h1{margin:0;font:700 clamp(46px,8.4vw,128px)/.9 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.08em;text-align:center}
+.early .arch p{margin:0;max-width:46ch;font:500 clamp(12px,1.1vw,14px)/1.65 var(--sysmono);letter-spacing:-.02em;text-align:center;color:var(--mu)}
+.early .arch .pill{margin-top:clamp(8px,1.4vw,16px)}
+.early .arch .dnarr{font-size:1.7em}
+.early .arcw{overflow:hidden;padding:0}
+.early .arcw .wk{margin:0 -1px -1px 0;max-width:none;border:0;background:none}
+.early .arcw .wkt{padding:clamp(26px,4vw,64px)}
+.early .page,.page.early{padding-top:clamp(72px,9vw,112px)}

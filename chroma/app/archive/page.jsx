@@ -100,21 +100,22 @@ export default function Archive() {
           </p>
         </>
       ) : (
-        <div className="cvh">
-          <h1>You&apos;re early!</h1>
-          <p className="mu sub">
-            in the future, this page will showcase each previous drop. in the meantime, you can check out my
-            design work here.{' '}
-            <span className="dnarr" aria-hidden="true">↓</span>
+        <section className="win arch">
+          <h1>you&apos;re early!</h1>
+          <p className="mu">
+            in the future, this page will showcase each previous drop. in the meantime, you can check out my design
+            work here <span className="dnarr" aria-hidden="true">↓</span>
           </p>
           <a className="pill" href="https://threeletters.net" target="_blank" rel="noopener noreferrer">
             threeletters.net
           </a>
-        </div>
+        </section>
       )}
 
       {past.length > 0 && <h2 className="sh">more of my own work</h2>}
-      <WorkGallery />
+      <section className="win arcw">
+        <WorkGallery />
+      </section>
       {status === 'loading' && <p className="mu">Loading…</p>}
       <Lightbox item={allItems.find((i) => i.id === open) || null} onClose={() => setOpen(null)} />
     </main>
