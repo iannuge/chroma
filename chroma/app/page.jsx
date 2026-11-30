@@ -183,7 +183,9 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
       {!open && (
         <div className="gs">
           {c.items.slice(0, SLOTS.length).map((it, k, arr) => {
-            const [x, y, sz] = SLOTS[(k + shift) % arr.length]
+            const [x, y0, sz0] = SLOTS[(k + shift) % arr.length]
+            const y = y0 * 0.8
+            const sz = sz0 * 0.92
             return (
               <span
                 key={it.id}
@@ -203,7 +205,6 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
       )}
       {open && (
         <div className="gx">
-          <p className="ghint">click an element to enlarge it. vote on any element with + / −, the best ones rise.</p>
           <div className="rm" ref={pan} style={cols ? { '--cols': cols } : undefined}>
             {c.items.map((it) => (
               <figure key={it.id} className="rc" title={it.caption || c.name}>
