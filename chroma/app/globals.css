@@ -1876,3 +1876,7 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
   .how.win .trk5{border-left:0;border-top:1px solid var(--rule)}
 }
 .how.win .hwl .sh3,.v5 .how.win .hwl .sh3{padding-bottom:clamp(16px,2vw,26px)}
+
+/* how it works: gray body, key phrases in white */
+.how.win .hwl .expl p,.how.win .hwl .expl p+p{color:var(--mu)}
+.how.win .hwl .expl b{color:var(--ink);font-weight:500}

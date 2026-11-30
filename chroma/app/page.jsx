@@ -492,19 +492,19 @@ export default function Home() {
           <>
             <div className="expl">
               <p>
-                chroma is a tee designed by the people who wear it. anyone can start a cluster, a pile of images
-                around an idea, or add to someone else&apos;s. vote on the clusters and images you like and the best
-                ones rise to the top.
+                chroma is a tee <b>designed by the people who wear it</b>. anyone can <b>start a cluster</b>, a pile of
+                images around an idea, or add to someone else&apos;s. <b>vote</b> on the clusters and images you like and
+                the best ones rise to the top.
               </p>
               <p>
-                when the countdown ends, the top three clusters each get a mockup from me. keep adding and voting
-                while i work. then one cluster is chosen and i revise its mockup. from there you can keep adding to
-                it and leave written feedback.
+                when the countdown ends, the <b>top three clusters each get a mockup</b> from me. keep adding and voting
+                while i work. then <b>one cluster is chosen</b> and i revise its mockup. from there you can keep adding
+                to it and leave written feedback.
               </p>
               <p>
-                once a final version is shown, the order page goes live and the shirts go into production. claim one
-                of the {goal} spots for free beforehand and you get 48 hours to buy yours when it opens. the person
-                behind the chosen cluster gets a free shirt. the timeline shows where we are.
+                once a final version is shown, the order page goes live and the shirts go into production.{' '}
+                <b>claim one of the {goal} spots for free</b> beforehand and you get <b>48 hours to buy yours</b> when it
+                opens. the person behind the chosen cluster gets a free shirt. the timeline shows where we are.
               </p>
             </div>
           </>
