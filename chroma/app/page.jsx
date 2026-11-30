@@ -17,7 +17,19 @@ const q = (n) => String(n).padStart(2, '0')
 // the timeline: short labels only. the how-it-works text explains the same four stages.
 const PHASES = ['submit + vote', 'top three get mockups', 'one is chosen', 'final version + order']
 
-function NewCluster() {
+function useSplit() {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const m = window.matchMedia('(min-width: 1100px)')
+    const f = () => setOn(m.matches)
+    f()
+    m.addEventListener('change', f)
+    return () => m.removeEventListener('change', f)
+  }, [])
+  return on
+}
+
+function NewCluster({ side = false }) {
   const { addCluster, setPrompt } = useMoodboard()
   const { user } = useAuth()
   const [openF, setOpenF] = useState(false)
@@ -51,8 +63,9 @@ function NewCluster() {
     }
   }
 
+  const Root = side ? 'div' : 'li'
   return (
-    <li id="newc" className={'newli newc' + (openF ? ' on' : '')}>
+    <Root id="newc" className={(side ? 'newside' : 'newli') + ' newc' + (openF ? ' on' : '')}>
       <button type="button" className="newb" onClick={toggle} aria-expanded={openF}>
         <span>{openF ? '−' : '+'}</span> start a cluster
       </button>
@@ -83,7 +96,7 @@ function NewCluster() {
           </form>
         </div>
       </div>
-    </li>
+    </Root>
   )
 }
 
@@ -274,6 +287,7 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
 export default function Home() {
   const { drop, clusters: all, progress, hasOrder, myClaim, status } = useMoodboard()
   const clusters = all.filter((c) => !c.won)
+  const split = useSplit()
   const [openId, setOpenId] = useState(null) // one cluster open at a time
   const [lb, setLb] = useState(null)
   const gridRef = useRef(null)
@@ -416,6 +430,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        {split && <NewCluster side />}
         <a className="dn5" href="#board">
           choose a direction <span aria-hidden="true">↓</span>
         </a>
@@ -462,9 +477,9 @@ export default function Home() {
                 }
               }}
             />,
-            ...(i === Math.min(2, clusters.length - 1) ? [<NewCluster key="newc" />] : []),
+            ...(!split && i === Math.min(2, clusters.length - 1) ? [<NewCluster key="newc" />] : []),
           ])}
-          {clusters.length === 0 && <NewCluster />}
+          {clusters.length === 0 && !split && <NewCluster />}
         </ol>
       </section>
 
