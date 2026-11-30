@@ -6,15 +6,15 @@ const SECTIONS = [
   {
     h: 'the short version',
     p: [
-      'chroma collects only what it needs to run the moodboard and take pre-orders. we do not sell your personal information, and we do not run ads.',
+      'chroma collects only what it needs to run the moodboard and handle claims and orders. we do not sell your personal information, and we do not run ads.',
     ],
   },
   {
     h: 'what we collect',
     p: [
       'account: when you sign in with google, we receive your name, email address and profile picture from google. your name shows publicly next to clusters and images you submit.',
-      'what you add: images you upload, clusters you start, and your votes. uploads and cluster names are public. your individual votes are not shown to other users.',
-      'orders: payments and shipping details are collected by shopify at checkout, not by this site. we receive order information from shopify (such as your email, size and order status) so we can match your order to your account and give pre-orderers their vote weight.',
+      'what you add: images you upload, clusters you start, your votes, and your claim on a shirt (size, status and waitlist spot). uploads and cluster names are public. your individual votes are not shown to other users.',
+      'orders: payments and shipping details are collected by shopify at checkout, not by this site. we receive order information from shopify (such as your email, size and order status) so we can match your order to your account and your claim.',
       'technical data: our hosting provider records standard server logs such as ip address, browser type and pages requested. your browser stores a sign-in session so you stay logged in.',
     ],
   },
@@ -39,7 +39,7 @@ const SECTIONS = [
   {
     h: 'how long we keep it',
     p: [
-      'we keep your account and submissions while your account is active. order records are kept as long as needed for fulfillment, refunds and taxes. you can ask us to delete your account and the content you uploaded at any time. deleting a pre-order\'s account does not by itself cancel or refund it, so cancel first.',
+      'we keep your account and submissions while your account is active. order records are kept as long as needed for fulfillment, refunds and taxes. you can ask us to delete your account and the content you uploaded at any time. deleting an account does not by itself cancel or refund an order, so cancel first.',
     ],
   },
   {
@@ -73,7 +73,7 @@ export default function Privacy() {
     <main className="w page po">
       <div className="cvh">
         <h1>Privacy policy</h1>
-        <p className="mu">last updated november 20, 2026</p>
+        <p className="mu">last updated november 29, 2026</p>
       </div>
       <div className="pocs">
         {SECTIONS.map((s) => (

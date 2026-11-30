@@ -6,13 +6,13 @@ const SECTIONS = [
   {
     h: 'the short version',
     p: [
-      'chroma is a small, independent project run by ian, a freelance artist. you submit images, vote, and can pre-order shirts. by using the site you agree to these terms. if you do not agree, please do not use it.',
+      'chroma is a small, independent project run by ian, a freelance artist. you submit images, vote, and can claim and buy shirts. by using the site you agree to these terms. if you do not agree, please do not use it.',
     ],
   },
   {
     h: 'accounts',
     p: [
-      'you sign in with google. you are responsible for activity on your account. you must be 13 or older to use the site, and you must be 18 or older, or have a parent or guardian\'s permission, to place an order.',
+      'you sign in with google. you are responsible for activity on your account. you must be 13 or older to use the site, and you must be 18 or older, or have a parent or guardian\'s permission, to claim or buy a shirt.',
       'one account per person. do not use bots, scripts or extra accounts to vote or to manipulate rankings. votes that look manipulated may be removed.',
     ],
   },
@@ -27,17 +27,23 @@ const SECTIONS = [
   {
     h: 'voting and how drops work',
     p: [
-      'users vote on clusters and images. when a drop\'s countdown ends, the top-ranked cluster is chosen as the direction for the next shirt. the winning cluster\'s creator receives a free shirt.',
-      'votes guide the design, but they are not a guarantee of a particular result. ian designs the final shirt, posts drafts for feedback, and may revise it. chroma may count some votes more heavily than others, for example votes from people who have pre-ordered, and does not disclose how. we may adjust or remove votes to keep voting fair.',
-      'once pre-orders for a drop are claimed, buyers vote to approve the final design before it goes to print. drops are limited in number, and dates, quantities and details may change.',
+      'each drop runs in four steps. first, users submit clusters and vote on their favorites. when the countdown ends, the top three clusters each get a mockup from ian, and users can keep adding to them and voting. then one cluster is chosen and gets a revised mockup, and users can keep adding to it and leave written feedback. finally, a finished version is shown, the order page goes live, and shirts go into production.',
+      'votes guide the design, but they are not a guarantee of a particular result. ian designs the final shirt, may revise it along the way, and has the final say. every vote counts the same, and we may adjust or remove votes to keep voting fair. drops are limited in number, and dates, quantities and details may change.',
     ],
   },
   {
-    h: 'pre-orders, cancellation and refunds',
+    h: 'claiming a shirt',
     p: [
-      'a pre-order is a purchase of a shirt that has not been designed or printed yet. payments are handled by shopify. the price is shown before you check out.',
-      'you can cancel and receive a full refund at any time until production begins. to cancel, reply to your order confirmation email. cancelling removes your pre-order\'s extra vote weight. once the design is approved and sent to print, orders are final.',
-      'if a drop does not reach its pre-order goal, or the final design is not approved, you will be refunded in full.',
+      'claiming a shirt reserves one spot in a drop\'s limited run. it is free, and you are not charged anything to claim. you can claim one shirt per account, in the size you pick, and only if you are signed in. if a drop is full, you can join the waitlist, and you get a spot if one opens up.',
+      'a claim is not an order. you can give up your spot at any time, and it goes to the next person on the waitlist. when the order page goes live, you have 48 hours to buy the shirt you claimed. if you do not buy within that time, the spot opens back up for someone else.',
+    ],
+  },
+  {
+    h: 'orders, cancellation and refunds',
+    p: [
+      'when the order page goes live, you buy your claimed shirt through shopify, which handles payments. the price is shown before you check out. by then the design has been shown, so you know what you are buying.',
+      'you can cancel and receive a full refund at any time until production begins. to cancel, reply to your order confirmation email. once the shirts are sent to print, orders are final.',
+      'if a drop does not go into production for any reason, you will be refunded in full.',
       'we ship to addresses in the united states only. shipping cost is shown at checkout. production and shipping dates are estimates, not guarantees. if your shirt arrives damaged or with a printing error, contact us and we will fix it or refund you.',
     ],
   },
@@ -80,7 +86,7 @@ export default function Terms() {
     <main className="w page po">
       <div className="cvh">
         <h1>Terms of service</h1>
-        <p className="mu">last updated november 20, 2026</p>
+        <p className="mu">last updated november 29, 2026</p>
       </div>
       <div className="pocs">
         {SECTIONS.map((s) => (
