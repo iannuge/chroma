@@ -1883,3 +1883,45 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 
 /* about sits unframed on the page */
 .v5 .abt{border:0;margin:0 clamp(18px,5.5vw,84px) clamp(36px,6vw,72px);background:none}
+
+/* ---- profile refresh: framed header (photo | name, roles) + framed edit/pre-orders ---- */
+.page .phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3.4vw,48px);align-items:start;margin:0 0 clamp(16px,2vw,24px);padding:0;text-align:left}
+.page .pcol{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.page .pcol .pav{width:auto;height:auto;align-items:flex-start;gap:10px}
+.page .pcol .pav-b{width:clamp(96px,11vw,148px);height:clamp(96px,11vw,148px);overflow:hidden}
+.page .pcol .pav-b>*{width:100%!important;height:100%!important;object-fit:cover;font-size:clamp(36px,4vw,56px)}
+.page .pcol .pav-o{width:100%;height:100%}
+.page .pcol>.cmav,.page .pcol>.avatar{width:clamp(96px,11vw,148px)!important;height:clamp(96px,11vw,148px)!important}
+.page .pav-l{font:500 11px/1.4 var(--sysmono);letter-spacing:-.02em;text-align:left}
+.page .pinfo{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.6vw,18px);min-width:0}
+.page .pinfo .pnm{justify-content:flex-start;gap:16px;margin:0}
+.page .phead h1{font-size:clamp(44px,7vw,96px)}
+.page .roles{justify-content:flex-start;gap:8px}
+.page .pinfo>.mu{font:500 11px/1 var(--ocr);letter-spacing:0}
+.page .pwin2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0;padding:0;text-align:left}
+.page .pcell{padding:clamp(20px,2.6vw,34px);margin:0!important;max-width:none;border:0!important;text-align:left}
+.page .pcell+.pcell{border-left:1px solid var(--rule)!important}
+.page .pk{display:block;margin:0 0 14px;font:500 11px/1 var(--ocr);letter-spacing:0;color:var(--mu);text-transform:lowercase}
+.page .pcell .pedit{display:flex;gap:10px;margin:0;padding:0;border:0!important;max-width:none}
+.page .pcell .pedit input{flex:1;min-width:0}
+.page .pord p{margin:0;text-align:left}
+@media(max-width:700px){
+  .page .phead{grid-template-columns:1fr}
+  .page .pwin2{grid-template-columns:1fr}
+  .page .pcell+.pcell{border-left:0!important;border-top:1px solid var(--rule)!important}
+}
+.page .chips{justify-content:flex-start}
+
+/* circle photo, original badges */
+.page .pcol .pav-b,.page .pcol .pav-o,.page .pcol .cmav,.page .pcol .avatar,.page .pcol>*{border-radius:50%!important}
+.page .pcol .pav-b>*{border-radius:50%!important}
+.page .pcol .pav-b,.page .pcol>.cmav,.page .pcol>.avatar{aspect-ratio:1}
+.page .pcol .pav-l{border-radius:0!important}
+.page .pwin2{border-top:1px solid var(--rule);margin-top:clamp(8px,1vw,14px)}
+/* very dark badge colours (drop claimed) stay readable on the dark theme */
+.page .role:not(.stat){color:color-mix(in srgb,var(--rc,var(--mu)) 45%,var(--ink));border-color:color-mix(in srgb,var(--rc,var(--gb)) 55%,var(--ink) 25%)}
+
+/* multiplier is a box; elements/clusters on their own line */
+.page .mult{border-radius:0!important}
+.page .mult .tip{border-radius:0}
+.page .rbr{flex-basis:100%;height:0}

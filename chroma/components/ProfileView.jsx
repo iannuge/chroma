@@ -178,7 +178,8 @@ export default function ProfileView({ uid, isMe }) {
 
   return (
     <>
-      <div className="phead">
+      <section className="phead">
+        <div className="pcol">
         {isMe ? (
           <div className="pav">
             <button
@@ -210,6 +211,8 @@ export default function ProfileView({ uid, isMe }) {
         ) : (
           <Avatar url={profile.avatar_url} name={profile.display_name} size={84} />
         )}
+        </div>
+        <div className="pinfo">
         <div className="pnm">
           <h1>{profile.display_name}</h1>
           <span className="mult" tabIndex={0} aria-label="Vote multiplier">
@@ -232,6 +235,7 @@ export default function ProfileView({ uid, isMe }) {
               {b.label}
             </span>
           ))}
+          <span className="rbr" aria-hidden="true" />
           <span className="role stat" title="images added and clusters started">
             {items.length} {items.length === 1 ? 'element' : 'elements'} · {clusters.length}{' '}
             {clusters.length === 1 ? 'cluster' : 'clusters'}
@@ -241,10 +245,13 @@ export default function ProfileView({ uid, isMe }) {
           joined{' '}
           {new Date(profile.created_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }).toLowerCase()}
         </span>
-      </div>
+        </div>
+      </section>
 
       {isMe && (
-        <>
+        <section className="pwin2">
+          <div className="pcell">
+          <b className="pk">display name</b>
           <form className="add g pedit" onSubmit={save}>
             <input
               type="text"
@@ -261,8 +268,9 @@ export default function ProfileView({ uid, isMe }) {
               {note}
             </p>
           )}
-          <div className="g bio pord">
-            <b>Pre-orders</b>
+          </div>
+          <div className="g bio pord pcell">
+            <b className="pk">pre-orders</b>
             {orders.length ? (
               orders.map((o) => (
                 <p key={o.id}>
@@ -274,7 +282,7 @@ export default function ProfileView({ uid, isMe }) {
               <p className="mu">No pre-orders yet.</p>
             )}
           </div>
-        </>
+        </section>
       )}
 
       <h2 className="sh">Clusters</h2>
