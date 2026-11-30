@@ -1792,3 +1792,4 @@ body{background:var(--bg)!important}
 .lbr .pill{padding:10px 16px;font-size:16px}
 nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .authf .pill{width:100%}
+.pill{box-sizing:border-box;max-width:100%}
