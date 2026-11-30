@@ -285,7 +285,6 @@ export default function Home() {
   const home = useRef(null) // scroll position from before the first cluster was opened
   const [focus, setFocus] = useState(null)
   const first = useRef(true)
-  const [how, setHow] = useState(false)
 
   // which of the five steps the drop is on right now
   const STEP_OF = { moodboard: 1, design: 2, sold_out: 2, approval: 3, printing: 4, shipped: 4 }
@@ -486,19 +485,10 @@ export default function Home() {
       <div className="hwl">
         <header className="sh3">
           <h2>
-            how it works{' '}
-            <button
-              type="button"
-              className="hx"
-              aria-expanded={how}
-              aria-label={how ? 'hide how it works' : 'show how it works'}
-              onClick={() => setHow((h) => !h)}
-            >
-              {how ? '−' : '+'}
-            </button>
+            how it works
           </h2>
         </header>
-        {how && (
+        {(
           <>
             <div className="expl">
               <p>
