@@ -399,6 +399,7 @@ export default function Home() {
 
   return (
     <main className="v5">
+      <div className="split">
       <section className="hwrap">
         <div className="hwin">
           <div className="hwb">
@@ -436,6 +437,7 @@ export default function Home() {
         </a>
       </section>
 
+      <div className="splitr">
       <section id="board" className="idx win">
         <header className="sh3">
           <h2>the moodboard</h2>
@@ -579,6 +581,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+      </div>
+      </div>
 
       <Lightbox item={clusters.flatMap((c) => c.items).find((i) => i.id === lb) || null} onClose={() => setLb(null)} />
 

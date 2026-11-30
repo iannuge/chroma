@@ -1815,34 +1815,23 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .early .win{margin:0 0 clamp(20px,3vw,36px);border:1px solid var(--rule);background:none}
 
 /* ---- split home (desktop): the tee stays put on the left while the moodboard scrolls on the right ---- */
+.split,.splitr{display:block}
 @media (min-width:1100px){
-  main.v5{display:grid;grid-template-columns:minmax(380px,32%) minmax(0,1fr);column-gap:clamp(16px,2vw,32px);align-items:start;padding:0 var(--gut) 0;grid-auto-flow:row}
-  main.v5>*{grid-column:2;min-width:0}
-  main.v5>.hwrap{grid-column:1;grid-row:1 / span 8;position:sticky;top:0;height:100svh;min-height:0;align-self:start;padding:64px 0 28px;justify-content:center}
-  main.v5>.hwrap .hwin{width:100%;margin:0}
-  main.v5>.hwrap .dn5{display:none}
-  main.v5>.win,main.v5>section{margin-left:0;margin-right:0}
-  main.v5>.hwrap~.win{margin-top:0}
-  main.v5>#board{margin-top:64px}
-  main.v5>.foot,main.v5>.fwhome{grid-column:1 / -1;padding-left:0;padding-right:0}
+  main.v5{padding:0 var(--gut)}
+  .split{display:grid;grid-template-columns:minmax(380px,32%) minmax(0,1fr);column-gap:clamp(16px,2vw,32px);align-items:start}
+  .split>.hwrap{position:sticky;top:0;height:100svh;min-height:0;padding:64px 0 28px;justify-content:flex-start;gap:14px;overflow-y:auto;scrollbar-width:none}
+  .split>.hwrap::-webkit-scrollbar{display:none}
+  .split>.hwrap .hwin{width:100%;margin:0}
+  .split>.hwrap .dn5{display:none}
+  .splitr{min-width:0;padding-top:64px}
+  .splitr>.win,.splitr>section{margin-left:0;margin-right:0}
+  .splitr>#board{margin-top:0}
   .hwb .tw{width:min(400px,100%,44svh)}
   .hwin .spec{grid-template-columns:repeat(2,1fr)}
   .hwin .spec div:nth-child(2n){border-right:0}
   .hwin .spec div:nth-child(2n+1){border-right:1px solid var(--rule)}
   .hwin .spec div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
-}
-@media (min-width:1100px){
-  main.v5>.hwrap{justify-content:flex-start;padding-top:64px}
-  main.v5>#board{margin-top:64px!important}
-  main.v5>.hwrap .hwin{margin-top:0}
-}
-
-/* split home: fix rows so the footer sits below both columns */
-@media (min-width:1100px){
-  main.v5>.hwrap{grid-row:1 / span 4;overflow-y:auto;scrollbar-width:none;gap:14px}
-  main.v5>.hwrap::-webkit-scrollbar{display:none}
-  main.v5>.foot,main.v5>.fwhome{grid-row:5;margin-top:clamp(48px,6vw,96px)}
-  /* start a cluster lives with the other action, under the tee */
+  main.v5>.foot,main.v5>.fwhome{padding-left:0;padding-right:0;margin-top:clamp(40px,5vw,80px)}
   .newside{width:100%;border:1px solid var(--rule)}
   .newside .newb{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:18px 16px;font:700 clamp(18px,1.6vw,22px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.04em;color:var(--ink);background:none;border:0;cursor:pointer;text-align:center;transition:background .15s,color .15s}
   .newside .newb:hover{background:var(--gl)}
