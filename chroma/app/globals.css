@@ -1813,3 +1813,17 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .early .arcw .wkt{padding:clamp(26px,4vw,64px)}
 .early .page,.page.early{padding-top:clamp(72px,9vw,112px)}
 .early .win{margin:0 0 clamp(20px,3vw,36px);border:1px solid var(--rule);background:none}
+
+/* start a cluster is the first tile of the grid; opening it spans the row */
+.cgrid>.newli.newc{grid-column:auto;display:flex;flex-direction:column;box-shadow:inset 1px 0 0 var(--rule),inset 0 -1px 0 var(--rule)}
+.cgrid>.newli.newc.on{grid-column:1/-1}
+.cgrid>.newli .newb{flex:1;display:grid;place-items:center;align-content:center;gap:16px;width:100%;min-height:clamp(220px,22vw,300px);padding:20px;font:700 clamp(20px,2vw,28px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.06em;color:var(--ink);background:none;border:0;cursor:pointer;text-align:center;outline:1px dashed var(--rule);outline-offset:-14px;transition:background .15s}
+.cgrid>.newli .newb:hover{background:var(--gl)}
+.cgrid>.newli .newb span{display:grid;place-items:center;width:clamp(40px,4vw,56px);height:clamp(40px,4vw,56px);border:1px solid currentColor;font:500 clamp(20px,2vw,28px)/1 var(--sysmono);letter-spacing:0;transition:color .15s,border-color .15s}
+.cgrid>.newli .newb:hover span{color:var(--ac);border-color:var(--ac)}
+.cgrid>.newli.on .newb{flex:none;display:flex;justify-content:center;align-items:center;gap:14px;min-height:0;padding:22px 20px;outline:0;font-size:clamp(18px,1.8vw,24px)}
+.cgrid>.newli.on .newb span{width:34px;height:34px;font-size:18px;border-color:var(--ac);color:var(--ac)}
+@media(max-width:700px){.cgrid>.newli .newb{min-height:200px;font-size:19px}.cgrid>.newli.on .newb{min-height:0}}
+
+/* desktop: four clusters wide (the start tile plus the top three make the first row) */
+@media(min-width:1200px){.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}

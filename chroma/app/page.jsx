@@ -438,6 +438,7 @@ export default function Home() {
           <p className="mu pad">no clusters yet. sign in and start the first one.</p>
         )}
         <ol className="cgrid" ref={gridRef}>
+          <NewCluster />
           {clusters.flatMap((c, i) => [
             <Cell
               key={c.id}
@@ -462,9 +463,7 @@ export default function Home() {
                 }
               }}
             />,
-            ...(i === Math.min(2, clusters.length - 1) ? [<NewCluster key="newc" />] : []),
-          ])}
-          {clusters.length === 0 && <NewCluster />}
+                      ])}
         </ol>
       </section>
 
