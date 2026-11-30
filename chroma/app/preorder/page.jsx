@@ -147,7 +147,7 @@ export default function ClaimShirt() {
         </p>
       </div>
 
-      <div className="pob">
+      <div className="pob wmask">
         <div className="pot">
           <TeeHero />
         </div>

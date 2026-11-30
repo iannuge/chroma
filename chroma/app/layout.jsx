@@ -6,6 +6,7 @@ import AuthPrompt from '../components/AuthPrompt'
 import Backdrop from '../components/Backdrop'
 import Aberration from '../components/Aberration'
 import PageReveal from '../components/PageReveal'
+import WindowMask from '../components/WindowMask'
 import Link from 'next/link'
 
 export const metadata = {
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
             <Backdrop />
             <div className="vb" aria-hidden="true" />
             <Aberration />
+            <WindowMask />
             <Nav />
             <AuthPrompt />
             <PageReveal>{children}</PageReveal>

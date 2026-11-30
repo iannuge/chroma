@@ -227,7 +227,7 @@ nav button.sq{background:none;border:0;padding:10px 10px 10px 0;cursor:pointer}
   .nc .im,.nc .pill{flex:1 1 auto;text-align:center}
   .board{gap:18px;margin-top:26px}
   .ch h3{font-size:22px}
-  .cvh h1,.phead h1{overflow-wrap:anywhere}
+  .cvh h1,.phead h1{overflow-wrap:break-word}
   .bk{margin:14px 0}
   .fs{min-height:200px}
   .add{border-radius:28px;justify-content:center}
@@ -597,7 +597,7 @@ footer{padding-bottom:48px}
 
 /* ---- add to a cluster: same box-with-plus as make a cluster ---- */
 .addc{width:min(100%,300px);margin:28px auto 0;text-align:center}
-.addc .ncl{overflow-wrap:anywhere}
+.addc .ncl{overflow-wrap:break-word}
 .addc .ncp{aspect-ratio:1}
 
 /* ---- quantity stepper ---- */
@@ -646,7 +646,7 @@ nav .mm.open a:nth-child(4){transition-delay:.17s}
 @keyframes orbit{to{transform:rotate(360deg)}}
 .cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14%;background:rgba(13,12,11,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease;pointer-events:none}
 .cc:hover .cap,.cc:focus-visible .cap{opacity:1;pointer-events:auto}
-.cap h3{margin:0;font-size:clamp(17px,9cqw,30px);letter-spacing:-.06em;line-height:1;overflow-wrap:anywhere}
+.cap h3{margin:0;font-size:clamp(17px,9cqw,30px);letter-spacing:-.06em;line-height:1;overflow-wrap:break-word}
 .cap h3 a{text-decoration:none}
 .cap .by2,.cap .mu{margin:0;font-size:clamp(11px,4.4cqw,14px)}
 @media(hover:none){.cap{display:none}}
@@ -1649,7 +1649,7 @@ body{background:var(--bg)!important}
   input,textarea,select{font-size:16px!important}
   /* invisible hit-area growth so small text links and buttons reach ~44px without changing the look */
   .v5b,.v5m,.btt,.btt a,.dn5,.gby a,.foot a,.fw,.hx,.gf button,.gf a,.rcv button,.rcv a,.gx .ghint,.tags button,.tags a,.cdw a,.sq3{position:relative}
-  .v5b::after,.v5m::after,.btt::after,.gby a::after,.foot a::after,.gf button::after,.gf a::after,.rcv a::after,.hx::after,.tags button::after,.tags a::after,.cdw a::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:44px;transform:translateY(-50%)}
+  .v5b::after,.v5m::after,.btt::after,.gby a::after,.foot a::after,.gf button::after,.gf a::after,.rcv a::after,.tags button::after,.tags a::after,.cdw a::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:44px;transform:translateY(-50%)}
   .gh button,.gc .vt button,.gc .vb2 button{min-width:44px;min-height:44px}
   .hx{min-width:44px;min-height:44px}
   .foot{gap:6px 18px}
@@ -1667,7 +1667,149 @@ body{background:var(--bg)!important}
 @media (prefers-reduced-motion:reduce){.vb{display:none}}
 
 @media (max-width:700px){
-  .gc .gh button{min-width:44px;min-height:44px;width:44px;height:44px}
+  .gc .gh .v button{min-width:44px;min-height:44px;width:44px;height:44px}
   .v5 .idx.win>p,.v5 .idx.win .blurb,.v5 .idx.win p{font-size:11px;letter-spacing:.01em;text-wrap:balance}
 }
 @media (max-width:700px){.cgrid{grid-template-columns:minmax(0,1fr)}.gc,.gx,.rm{min-width:0;max-width:100%}.rm{column-gap:8px}}
+
+/* countdown now sits above the timeline */
+.hwf.tck{border-top:0;padding:6px 0 22px}
+.hwf.tck p{padding:0}
+.hwf .hbtn{margin-top:0}
+
+/* phones: two clusters wide, votes drop under the title */
+@media (max-width:700px){
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gc:not(.open) .gh{grid-template-columns:auto minmax(0,1fr);gap:4px 8px;padding:12px 10px 2px}
+  .gc:not(.open) .gh .v{grid-column:1/-1;justify-self:start;display:flex;align-items:center;margin-left:-8px}
+  .gc:not(.open) .gt{font-size:clamp(17px,5.2vw,22px)}
+  .gc:not(.open) .gh .v button{min-width:40px;min-height:40px;width:40px;height:40px}
+  .gc:not(.open) .gs{padding-inline:6px}
+  .gc:not(.open) .gf{padding:8px 10px 12px;font-size:10px}
+  .gc.open .gt{font-size:clamp(20px,6vw,26px)}
+}
+@media (max-width:700px){
+  .gc:not(.open) .gh{grid-template-columns:minmax(0,1fr);gap:2px}
+  .gc:not(.open) .gh .rn{line-height:1}
+  .gc:not(.open) .gh>div{min-width:0}
+  .gc:not(.open) .gt{font-size:clamp(16px,5vw,20px);line-height:1.02;overflow-wrap:break-word}
+  .gc:not(.open) .gh .v{margin-top:2px}
+}
+.hwin .spec{grid-template-columns:repeat(4,1fr)}
+@media(max-width:700px){.hwin .spec{grid-template-columns:repeat(2,1fr)}.hwin .spec div:nth-child(2n){border-right:0}.hwin .spec div:nth-child(2n+1){border-right:1px solid var(--rule)}}
+.hwin .hwf:not(.tck){padding-top:0;border-top:1px solid var(--rule)}
+
+/* tighter closed clusters */
+.gs{aspect-ratio:1/.82;margin-top:2px}
+.gc:not(.open) .gh{padding-top:14px;padding-bottom:0}
+.gc:not(.open) .gf{padding-bottom:12px}
+.gc:not(.open) .gf{padding-top:2px}
+
+/* elements grow slightly on hover so it's clear they can be clicked */
+.gc .rc{transition:transform .25s cubic-bezier(.2,.75,.2,1)}
+@media (hover:hover){.gc .rc:hover{transform:scale(1.035);position:relative;z-index:3}}
+
+/* start a cluster sits in the grid, full width, under the top three */
+.cgrid>.newli{grid-column:1/-1;list-style:none;box-shadow:inset 0 -1px 0 var(--rule);border-top:0;border-bottom:0}
+.v5 .newli.newc{border-top:0;border-bottom:0}
+.newli .newb{display:flex;justify-content:center;align-items:center;gap:12px;width:100%;text-align:center}
+.newli .newx .newf{justify-content:center;justify-items:center;text-align:center}
+.newli .newx .newf .nfp{margin-inline:auto}
+@media(max-width:700px){.newli .newx .newf{grid-template-columns:1fr}}
+
+/* closed clusters: no item count or author; the footer is just the expand cue */
+.gc:not(.open) .gf{justify-content:flex-end}
+
+/* comment box */
+.gc .cm{max-width:none;margin:14px 0 4px;padding:12px 16px 16px;border:1px solid var(--rule);background:none}
+.gc .cmh{padding:4px 0}
+.gc .cmh .mu{font-family:var(--sysmono);margin-left:6px}
+.gc .cmf{align-items:stretch;gap:10px;margin-top:12px}
+.gc .cmf textarea{min-height:72px;padding:12px 14px;display:block}
+.gc .cmf .pill{align-self:flex-end;flex:none;min-height:44px;padding:0 18px}
+.gc .cme{padding:10px 0 4px}
+@media(max-width:700px){.gc .cmf{flex-direction:column}.gc .cmf .pill{align-self:stretch}.gc .cm{padding:10px 12px 14px}}
+.v5 .newli .newb{padding:30px 20px}
+@media(max-width:700px){.v5 .newli .newb{padding:24px 16px}}
+
+/* one mask for every window: the page sets --mk-img/--mk-size/--mk-pos from each window's rect */
+.bd-grid,.bd-marks{
+  -webkit-mask-image:var(--mk-img,linear-gradient(#000 0 0));mask-image:var(--mk-img,linear-gradient(#000 0 0));
+  -webkit-mask-size:var(--mk-size,100% 100%);mask-size:var(--mk-size,100% 100%);
+  -webkit-mask-position:var(--mk-pos,0 0);mask-position:var(--mk-pos,0 0);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-composite:xor;mask-composite:exclude}
+.v5 .how .sh3 h2{flex-direction:column;gap:14px}
+.hwf.tck h1{font-size:clamp(30px,4.4vw,48px)}
+.hwf.tck p{font-size:12px}
+
+/* claim + past drops: fully transparent windows, backdrop cut out behind them (see WindowMask) */
+.po .pob{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.po .pot{background-image:none}
+.early .wk{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pdrop{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* past drops: centered header, slightly smaller tees */
+.early .cvh,.page.early .cvh{justify-items:center;text-align:center}
+.early .cvh .sub,.early .cvh .mu{margin-inline:auto;text-align:center}
+.early .cvh h1{text-align:center}
+.early .wk{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1180px;margin-inline:auto}
+.early .wkt{padding:clamp(18px,3vw,44px)}
+@media(max-width:1100px){.early .wk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.early .wk{grid-template-columns:repeat(2,minmax(0,1fr))}.early .wkt{padding:14px}}
+.early .sh,.early .pdn{text-align:center;margin-inline:auto}
+.early .pdl{max-width:1180px;margin-inline:auto}
+.early .wk{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1100px}
+.early .wkt{padding:clamp(22px,3.6vw,52px)}
+@media(max-width:1100px){.early .wk{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.early .wk{grid-template-columns:repeat(2,minmax(0,1fr))}.early .wkt{padding:16px}}
+.early .cvh{width:100%}
+.early .cvh h1,.early .cvh .sub{justify-self:center;width:auto;max-width:100%}
+@media(max-width:900px){.early .wk{grid-template-columns:repeat(2,minmax(0,1fr))}.early .wkt{padding:clamp(18px,5vw,40px)}}
+
+/* breathing room: timeline window */
+.hwf.tck{padding:clamp(40px,5vw,64px) 0 clamp(36px,4.5vw,56px);gap:16px}
+.phs div{padding:clamp(24px,3vw,38px) clamp(14px,2vw,28px)}
+.phs span{margin-bottom:16px}
+.trr{padding:clamp(30px,4vw,48px) clamp(16px,3vw,36px) 0}
+.trk5 .bar{height:16px;margin:clamp(18px,2.4vw,28px) clamp(18px,3vw,36px)}
+.trk5 .trr.mu{padding-bottom:0}
+.v5 .trk5{padding-bottom:clamp(30px,4vw,48px)}
+@media(max-width:700px){.phs div{padding:20px 12px}.trr{flex-direction:column;align-items:center;gap:8px}}
+.early .cvh{grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:center;text-align:center}
+.early .cvh h1,.early .cvh .sub,.early .cvh .pill{justify-self:center;margin-inline:auto;text-align:center}
+
+/* buttons: solid orange, bold Helvetica, squared (replaces the [ bracketed ] mono look) */
+.pill,a.pill,.lbx.pill{display:inline-flex;align-items:center;justify-content:center;gap:.4em;background:var(--ac);color:#0b0b0b;border:0;border-radius:0;padding:14px 24px;font:700 clamp(17px,1.5vw,20px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.04em;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.pill:before,.pill:after{content:none!important}
+.pill:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.pill:disabled{background:var(--gl);color:var(--mu);cursor:default;border:1px solid var(--rule)}
+.pill.ghost,.pill.sub,.pop .pill.sub{background:none;color:var(--ink);border:1px solid var(--ink);font-weight:500}
+.pill.ghost:hover:not(:disabled),.pill.sub:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.pop .pill,.po .pop .pill{font:700 clamp(20px,2vw,26px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.05em;padding:20px 24px;width:100%}
+.pop .pill.sub{font-weight:500;font-size:16px;padding:14px 20px}
+.cform .pill,.gc .cmf .pill{font-size:17px}
+.lbr .pill{padding:10px 16px;font-size:16px}
+nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
+.authf .pill{width:100%}
+.pill{box-sizing:border-box;max-width:100%}
+.pop .pill,.po .pop .pill{width:auto;justify-self:stretch;align-self:stretch;margin:0}
+.dnarr{display:inline-block;color:var(--ac);font:700 1.5em/1 "Helvetica Neue",Helvetica,Arial,sans-serif;margin-left:.15em;vertical-align:-.1em;animation:dnb 1.6s ease-in-out infinite}
+@keyframes dnb{0%,100%{transform:translateY(0)}50%{transform:translateY(.18em)}}
+@media(prefers-reduced-motion:reduce){.dnarr{animation:none}}
+
+/* expand / close footer always sits on the bottom edge of its cell */
+.gc:not(.open){display:flex;flex-direction:column}
+.gc:not(.open) .gf{margin-top:auto}
+
+/* past drops: same framed windows as the home page */
+.early .arch{display:grid;justify-items:center;gap:clamp(14px,2vw,22px);text-align:center;padding:clamp(44px,7vw,104px) clamp(18px,4vw,56px)}
+.early .arch h1{margin:0;font:700 clamp(46px,8.4vw,128px)/.9 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.08em;text-align:center}
+.early .arch p{margin:0;max-width:46ch;font:500 clamp(12px,1.1vw,14px)/1.65 var(--sysmono);letter-spacing:-.02em;text-align:center;color:var(--mu)}
+.early .arch .pill{margin-top:clamp(8px,1.4vw,16px)}
+.early .arch .dnarr{font-size:1.7em}
+.early .arcw{overflow:hidden;padding:0}
+.early .arcw .wk{margin:0 -1px -1px 0;max-width:none;border:0;background:none}
+.early .arcw .wkt{padding:clamp(26px,4vw,64px)}
+.early .page,.page.early{padding-top:clamp(72px,9vw,112px)}
+.early .win{margin:0 0 clamp(20px,3vw,36px);border:1px solid var(--rule);background:none}

@@ -52,7 +52,7 @@ function NewCluster() {
   }
 
   return (
-    <div className={'newc' + (openF ? ' on' : '')}>
+    <li id="newc" className={'newli newc' + (openF ? ' on' : '')}>
       <button type="button" className="newb" onClick={toggle} aria-expanded={openF}>
         <span>{openF ? '−' : '+'}</span> start a cluster
       </button>
@@ -83,7 +83,7 @@ function NewCluster() {
           </form>
         </div>
       </div>
-    </div>
+    </li>
   )
 }
 
@@ -174,16 +174,20 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
           <button type="button" aria-expanded={open} onClick={onToggle}>
             {c.name}
           </button>
-          <span className="gby">
-            by <Link href={'/u/' + c.byId}>{c.by}</Link>
-          </span>
+          {open && (
+            <span className="gby">
+              by <Link href={'/u/' + c.byId}>{c.by}</Link>
+            </span>
+          )}
         </h3>
         <VoteBox score={c.score} mine={c.mine} onVote={(d) => vote('cluster', c.id, d)} />
       </div>
       {!open && (
         <div className="gs">
           {c.items.slice(0, SLOTS.length).map((it, k, arr) => {
-            const [x, y, sz] = SLOTS[(k + shift) % arr.length]
+            const [x, y0, sz0] = SLOTS[(k + shift) % arr.length]
+            const y = y0 * 0.8
+            const sz = sz0 * 0.92
             return (
               <span
                 key={it.id}
@@ -203,7 +207,6 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
       )}
       {open && (
         <div className="gx">
-          <p className="ghint">click an element to enlarge it. vote on any element with + / −, the best ones rise.</p>
           <div className="rm" ref={pan} style={cols ? { '--cols': cols } : undefined}>
             {c.items.map((it) => (
               <figure key={it.id} className="rc" title={it.caption || c.name}>
@@ -246,9 +249,11 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
         </div>
       )}
       <p className="gf">
-        <span>
-          {c.items.length} {c.items.length === 1 ? 'item' : 'items'}
-        </span>
+        {open && (
+          <span>
+            {c.items.length} {c.items.length === 1 ? 'item' : 'items'}
+          </span>
+        )}
         {open ? (
           <span>
             <button type="button" onClick={() => setTalk((t) => !t)}>
@@ -328,45 +333,6 @@ export default function Home() {
     }
   }, [focus])
 
-  // the tee window and the clusters frame are fully transparent: cut the backdrop grid and marks out behind them
-  useEffect(() => {
-    const root = document.documentElement
-    const spots = [
-      ['.hwin', ['--wx', '--wy', '--ww', '--wh']],
-      ['#board', ['--bx', '--by', '--bw', '--bh']],
-    ]
-    const els = spots.map(([sel]) => document.querySelector(sel))
-    let raf = 0
-    const put = () => {
-      raf = 0
-      spots.forEach(([, v], i) => {
-        const el = els[i]
-        if (!el) return
-        const r = el.getBoundingClientRect()
-        const on = r.bottom > 0 && r.top < window.innerHeight
-        root.style.setProperty(v[0], (on ? r.left : 0) + 'px')
-        root.style.setProperty(v[1], (on ? r.top : 0) + 'px')
-        root.style.setProperty(v[2], (on ? r.width : 0) + 'px')
-        root.style.setProperty(v[3], (on ? r.height : 0) + 'px')
-      })
-    }
-    const queue = () => {
-      if (!raf) raf = requestAnimationFrame(put)
-    }
-    put()
-    window.addEventListener('scroll', queue, { passive: true })
-    window.addEventListener('resize', queue)
-    const ro = new ResizeObserver(queue)
-    els.forEach((el) => el && ro.observe(el))
-    return () => {
-      window.removeEventListener('scroll', queue)
-      window.removeEventListener('resize', queue)
-      ro.disconnect()
-      if (raf) cancelAnimationFrame(raf)
-      spots.forEach(([, v]) => v.forEach((k) => root.style.removeProperty(k)))
-    }
-  }, [])
-
   // FLIP: after the grid reflows, slide and resize every cell from where it was to where it is now
   useLayoutEffect(() => {
     const m = prev.current
@@ -376,7 +342,7 @@ export default function Home() {
     // a click mid-animation: drop any half-finished slide before measuring where things really are
     const my = ++gen.current
     g.querySelectorAll(':scope > li').forEach((li) => {
-      li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = ''
+      li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = li.style.background = ''
     })
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const D = '.55s cubic-bezier(.2,.75,.2,1)'
@@ -393,6 +359,7 @@ export default function Home() {
       li.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'
       li.style.overflow = 'hidden'
       li.style.zIndex = rs ? 362 : 361
+      if (rs) li.style.background = 'linear-gradient(var(--gl),var(--gl)), var(--bg)'
       if (rs) {
         li.style.width = a.width + 'px'
         li.style.height = a.height + 'px'
@@ -410,7 +377,7 @@ export default function Home() {
       }
       const done = () => {
         if (gen.current !== my) return
-        li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = ''
+        li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = li.style.background = ''
       }
       setTimeout(done, 620)
     })
@@ -424,32 +391,26 @@ export default function Home() {
             <TeeHero />
           </div>
           <dl className="spec">
-          <div>
-            <dt>no.</dt>
-            <dd>chr-{q(drop ? drop.number : 0)}</dd>
-          </div>
-          <div>
-            <dt>units</dt>
-            <dd>
-              {q(claimed)}/{q(goal)}
-            </dd>
-          </div>
-          <div>
-            <dt>sizes</dt>
-            <dd>s – xl</dd>
-          </div>
-          <div>
-            <dt>price</dt>
-            <dd>{price}</dd>
-          </div>
-          <div>
-            <dt>phase</dt>
-            <dd>{PHASES[curStep - 1]}</dd>
-          </div>
-        </dl>
+            <div>
+              <dt>drop</dt>
+              <dd>{q(drop ? drop.number : 0)}</dd>
+            </div>
+            <div>
+              <dt>claimed</dt>
+              <dd>
+                {claimed}/{goal}
+              </dd>
+            </div>
+            <div>
+              <dt>price</dt>
+              <dd>{price}</dd>
+            </div>
+            <div>
+              <dt>phase {curStep}</dt>
+              <dd>{PHASES[0 + curStep - 1]}</dd>
+            </div>
+          </dl>
           <div className="hwf">
-            <HeroClock target={drop ? drop.next_iteration_at : null} />
-            <p className="mu">until the top three get mockups</p>
             <Link href="/preorder" className="hbtn">
               {cta} <span aria-hidden="true">→</span>
             </Link>
@@ -462,7 +423,7 @@ export default function Home() {
 
       <section id="board" className="idx win">
         <header className="sh3">
-          <h2>clusters</h2>
+          <h2>the moodboard</h2>
           <p>
             one of these will guide the tee.
             <br />
@@ -472,13 +433,12 @@ export default function Home() {
 
 
         <Notice />
-        <NewCluster />
         {status === 'loading' && <p className="mu pad">loading the moodboard…</p>}
         {status === 'ready' && clusters.length === 0 && (
           <p className="mu pad">no clusters yet. sign in and start the first one.</p>
         )}
         <ol className="cgrid" ref={gridRef}>
-          {clusters.map((c, i) => (
+          {clusters.flatMap((c, i) => [
             <Cell
               key={c.id}
               c={c}
@@ -501,8 +461,10 @@ export default function Home() {
                   setFocus({ id: c.id, k: Date.now() })
                 }
               }}
-            />
-          ))}
+            />,
+            ...(i === Math.min(2, clusters.length - 1) ? [<NewCluster key="newc" />] : []),
+          ])}
+          {clusters.length === 0 && <NewCluster />}
         </ol>
       </section>
 
@@ -545,6 +507,10 @@ export default function Home() {
       </section>
 
       <section className="trk5 win">
+        <div className="hwf tck">
+            <HeroClock target={drop ? drop.next_iteration_at : null} />
+            <p className="mu">until the top three get mockups</p>
+        </div>
         <div className="phs">
           {PHASES.map((p, i) => (
             <div key={p} className={i + 1 < curStep ? 'done' : i + 1 === curStep ? 'now' : ''}>

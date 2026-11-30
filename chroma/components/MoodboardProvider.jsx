@@ -20,7 +20,7 @@ const EMPTY = {
   itemScores: {},
   myClusterVotes: {},
   myItemVotes: {},
-  progress: { claimed: 0, goal: 100, waitlist: 0 },
+  progress: { claimed: 0, goal: 20, waitlist: 0 },
   hasOrder: false,
   myClaim: null,
 }
