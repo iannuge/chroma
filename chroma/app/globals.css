@@ -1649,7 +1649,7 @@ body{background:var(--bg)!important}
   input,textarea,select{font-size:16px!important}
   /* invisible hit-area growth so small text links and buttons reach ~44px without changing the look */
   .v5b,.v5m,.btt,.btt a,.dn5,.gby a,.foot a,.fw,.hx,.gf button,.gf a,.rcv button,.rcv a,.gx .ghint,.tags button,.tags a,.cdw a,.sq3{position:relative}
-  .v5b::after,.v5m::after,.btt::after,.gby a::after,.foot a::after,.gf button::after,.gf a::after,.rcv a::after,.hx::after,.tags button::after,.tags a::after,.cdw a::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:44px;transform:translateY(-50%)}
+  .v5b::after,.v5m::after,.btt::after,.gby a::after,.foot a::after,.gf button::after,.gf a::after,.rcv a::after,.tags button::after,.tags a::after,.cdw a::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:44px;transform:translateY(-50%)}
   .gh button,.gc .vt button,.gc .vb2 button{min-width:44px;min-height:44px}
   .hx{min-width:44px;min-height:44px}
   .foot{gap:6px 18px}
@@ -1739,3 +1739,4 @@ body{background:var(--bg)!important}
   -webkit-mask-position:var(--mk-pos,0 0);mask-position:var(--mk-pos,0 0);
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-composite:xor;mask-composite:exclude}
+.v5 .how .sh3 h2{flex-direction:column;gap:14px}
