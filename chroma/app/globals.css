@@ -1840,3 +1840,5 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
   .gc:not(.open) .gh .v{grid-column:2;grid-row:1 / span 2;margin:-2px -6px 0 0}
   .gc .gh .v button,.gc:not(.open) .gh .v button{width:36px;height:34px}
 }
+/* instant open: no entrance animation on an expanded cluster */
+.gx{animation:none!important}
