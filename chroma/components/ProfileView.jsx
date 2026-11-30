@@ -178,7 +178,7 @@ export default function ProfileView({ uid, isMe }) {
 
   return (
     <>
-      <section className="phead win">
+      <section className="phead">
         <div className="pcol">
         {isMe ? (
           <div className="pav">
@@ -248,7 +248,7 @@ export default function ProfileView({ uid, isMe }) {
       </section>
 
       {isMe && (
-        <section className="pwin2 win">
+        <section className="pwin2">
           <div className="pcell">
           <b className="pk">display name</b>
           <form className="add g pedit" onSubmit={save}>
