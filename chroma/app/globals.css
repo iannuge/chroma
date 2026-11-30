@@ -1765,3 +1765,4 @@ body{background:var(--bg)!important}
 @media(max-width:700px){.early .wk{grid-template-columns:repeat(2,minmax(0,1fr))}.early .wkt{padding:16px}}
 .early .cvh{width:100%}
 .early .cvh h1,.early .cvh .sub{justify-self:center;width:auto;max-width:100%}
+@media(max-width:900px){.early .wk{grid-template-columns:repeat(2,minmax(0,1fr))}.early .wkt{padding:clamp(18px,5vw,40px)}}
