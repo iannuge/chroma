@@ -504,7 +504,7 @@ export default function Home() {
               <p>
                 once a final version is shown, the order page goes live and the shirts go into production. claim one
                 of the {goal} spots for free beforehand and you get 48 hours to buy yours when it opens. the person
-                behind the chosen cluster gets a free shirt. the strip below shows where we are.
+                behind the chosen cluster gets a free shirt. the timeline shows where we are.
               </p>
             </div>
           </>

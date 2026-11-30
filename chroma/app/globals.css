@@ -1875,3 +1875,4 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
   .how.win .hsplit{grid-template-columns:minmax(0,1fr)}
   .how.win .trk5{border-left:0;border-top:1px solid var(--rule)}
 }
+.how.win .hwl .sh3,.v5 .how.win .hwl .sh3{padding-bottom:clamp(16px,2vw,26px)}
