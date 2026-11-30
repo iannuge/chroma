@@ -443,15 +443,8 @@ export default function Home() {
         )}
         <ol className="cgrid" ref={gridRef}>
           <NewCluster />
-          {clusters.flatMap((c, i) => [
-            <Cell
-              key={c.id}
-              c={c}
-              n={i + 1}
-              lead={i < 3}
-              open={openId === c.id}
-              onItem={(it) => setLb(it.id)}
-              onToggle={() => {
+          {clusters.flatMap((c, i) => {
+            const toggle = () => {
                 // remember where every cell is now, so the reflow can glide from there
                 const m = new Map()
                 gridRef.current.querySelectorAll(':scope > li').forEach((li) => m.set(li.id, li.getBoundingClientRect()))
@@ -465,9 +458,26 @@ export default function Home() {
                   setOpenId(c.id)
                   setFocus({ id: c.id, k: Date.now() })
                 }
-              }}
-            />,
-                      ])}
+            }
+            return [
+              openId === c.id && (
+                <li key={'ph-' + c.id} className="gc gph">
+                  <button type="button" onClick={toggle}>
+                    collapse
+                  </button>
+                </li>
+              ),
+              <Cell
+                key={c.id}
+                c={c}
+                n={i + 1}
+                lead={i < 3}
+                open={openId === c.id}
+                onItem={(it) => setLb(it.id)}
+                onToggle={toggle}
+              />,
+            ]
+          })}
         </ol>
       </section>
 

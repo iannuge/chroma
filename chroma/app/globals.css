@@ -1842,3 +1842,8 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 }
 /* instant open: no entrance animation on an expanded cluster */
 .gx{animation:none!important}
+
+/* blank block left in a cluster's slot while it is open; click to collapse */
+.cgrid>.gph{cursor:default;background:none}
+.cgrid>.gph button{flex:1;display:grid;place-items:center;width:100%;min-height:clamp(220px,22vw,300px);background:none;border:0;outline:1px dashed var(--rule);outline-offset:-14px;color:var(--ink);font:700 clamp(18px,1.8vw,24px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.06em;text-transform:lowercase;cursor:pointer;transition:background .15s}
+.cgrid>.gph button:hover{background:var(--gl);color:var(--ac)}
