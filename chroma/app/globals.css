@@ -1847,3 +1847,9 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .cgrid>.gph{cursor:default;background:none}
 .cgrid>.gph button{flex:1;display:grid;place-items:center;width:100%;min-height:clamp(220px,22vw,300px);background:none;border:0;outline:1px dashed var(--rule);outline-offset:-14px;color:var(--ink);font:700 clamp(18px,1.8vw,24px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.06em;text-transform:lowercase;cursor:pointer;transition:background .15s}
 .cgrid>.gph button:hover{background:var(--gl);color:var(--ac)}
+
+/* each cluster is its own framed window with a buffer between, not a ruled grid */
+.cgrid{gap:clamp(10px,1.4vw,18px);padding:clamp(10px,1.4vw,18px);border:0}
+.cgrid>.gc,.cgrid>.newli.newc{box-shadow:none;border:1px solid var(--rule)}
+.cgrid>.gc.lead{box-shadow:inset 0 3px 0 var(--ac)}
+.cgrid>.newli,.cgrid>.newli.newc,.v5 .newli.newc{border:1px solid var(--rule)}
