@@ -214,14 +214,14 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
       {open && (
         <div className="gx">
           <div className="rm" ref={pan} style={cols ? { '--cols': cols } : undefined}>
-            {c.items.map((it, k) => {
+            {[...c.items].sort((a, b) => b.score - a.score).map((it, k) => {
               // bigger when it has more votes, within a gentle range; every piece drifts a little on its own clock
               const sc = c.items.map((x) => x.score)
               const lo = Math.min(...sc)
               const hi = Math.max(...sc)
               const t = hi > lo ? (it.score - lo) / (hi - lo) : 0.5
               const fs = {
-                '--k': (0.72 + t * 0.9).toFixed(3),
+                '--k': (0.62 + t * 1.2).toFixed(3),
                 '--fd': 11 + ((k * 7) % 9) + 's',
                 '--fl': '-' + ((k * 3.7) % 12).toFixed(1) + 's',
                 '--fx': 3 + (k % 4) + 'px',
