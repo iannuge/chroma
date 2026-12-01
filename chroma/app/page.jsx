@@ -535,7 +535,7 @@ export default function Home() {
       <div className="trk5">
         <div className="hwf tck">
             <HeroClock target={drop ? drop.next_iteration_at : null} />
-            <p className="mu">until the top three get mockups</p>
+            <p className="mu">until the top three are locked</p>
         </div>
         <div className="phs">
           {PHASES.map((p, i) => (
