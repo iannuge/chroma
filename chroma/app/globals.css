@@ -1943,3 +1943,7 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 }
 @media(prefers-reduced-motion:reduce){.cgrid .gc .rc{animation:none}}
 @media(max-width:700px){.cgrid .gc .rm{--u:38vw;gap:14px}}
+
+/* more vertical: a narrower column, best-voted at the top, sizes tapering downward */
+.cgrid .gc .rm{max-width:clamp(320px,64%,900px);margin-inline:auto;--u:clamp(140px,15vw,220px);row-gap:clamp(22px,3.4vw,48px)}
+@media(max-width:700px){.cgrid .gc .rm{max-width:100%;--u:40vw}}
