@@ -1925,3 +1925,21 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .page .mult{border-radius:0!important}
 .page .mult .tip{border-radius:0}
 .page .rbr{flex-basis:100%;height:0}
+
+/* open cluster: pieces float loose, sized by votes, with a very slight drift */
+.cgrid .gc .rm{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;columns:auto;gap:clamp(14px,2.4vw,34px);padding:clamp(10px,2vw,28px) 0;--u:clamp(150px,17vw,250px)}
+.cgrid .gc .rc{display:block;position:relative;flex:none;width:calc(var(--u) * var(--k,1));max-width:100%;aspect-ratio:auto;border:0;margin:0;background:none;animation:ifloat var(--fd,13s) ease-in-out var(--fl,0s) infinite;will-change:transform}
+.cgrid .gc .rcb{display:block;position:static;overflow:visible;width:100%;height:auto;aspect-ratio:auto;transition:transform .25s cubic-bezier(.2,.75,.2,1)}
+.cgrid .gc .rcb img,.cgrid .gc .rcb span{position:static;display:block;width:100%;height:auto;padding:0;object-fit:fill;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.cgrid .gc .rcb span{aspect-ratio:1}
+.cgrid .gc .rc:hover{transform:none}
+@media (hover:hover){.cgrid .gc .rcb:hover{transform:scale(1.035)}}
+.cgrid .gc .rc:hover,.cgrid .gc .rc:focus-within{z-index:4;animation-play-state:paused}
+@keyframes ifloat{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  25%{transform:translate(var(--fx),calc(var(--fy) * -1)) rotate(var(--fr))}
+  50%{transform:translate(calc(var(--fx) * -.8),var(--fy)) rotate(calc(var(--fr) * -1))}
+  75%{transform:translate(calc(var(--fx) * .4),calc(var(--fy) * .5)) rotate(calc(var(--fr) * .5))}
+}
+@media(prefers-reduced-motion:reduce){.cgrid .gc .rc{animation:none}}
+@media(max-width:700px){.cgrid .gc .rm{--u:38vw;gap:14px}}
