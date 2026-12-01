@@ -587,6 +587,13 @@ export default function Home() {
               threeletters.net
             </a>
           </p>
+          <p>
+            follow the drops and the process on{' '}
+            <a href="https://www.instagram.com/chroma.graphic/" target="_blank" rel="noopener noreferrer">
+              instagram
+            </a>
+            .
+          </p>
           <p className="ai">
             i use ai to develop the site but <b>never</b> the t-shirt. i do not support generative artwork!
           </p>
