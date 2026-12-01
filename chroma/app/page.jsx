@@ -118,6 +118,9 @@ function useCols(ref, n, active) {
   return [W ? Math.max(2, Math.min(n, 6, Math.round(W / 250))) : 0, () => {}]
 }
 
+// comments are switched off for now; flip to true to bring them back
+const COMMENTS = false
+
 function Cell({ c, n, lead, open, onToggle, onItem }) {
   const { vote, addItem, setPrompt } = useMoodboard()
   const { user } = useAuth()
@@ -261,7 +264,7 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
           )}
         </div>
       )}
-      {open && talk && (
+      {COMMENTS && open && talk && (
         <div className="gcm">
           <Comments kind="cluster" id={c.id} />
         </div>
@@ -274,9 +277,11 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
         )}
         {open ? (
           <span>
-            <button type="button" onClick={() => setTalk((t) => !t)}>
-              {talk ? 'hide comments' : 'comments'}
-            </button>
+            {COMMENTS && (
+              <button type="button" onClick={() => setTalk((t) => !t)}>
+                {talk ? 'hide comments' : 'comments'}
+              </button>
+            )}
             <button type="button" onClick={onToggle}>
               close ↑
             </button>
@@ -514,7 +519,7 @@ export default function Home() {
               <p>
                 when the countdown ends, the <b>top three clusters each get a mockup</b> from me. keep adding and voting
                 while i work. then <b>one cluster is chosen</b> and i revise its mockup. from there you can keep adding
-                to it and leave written feedback.
+                to it.
               </p>
               <p>
                 once a final version is shown, the order page goes live and the shirts go into production.{' '}
