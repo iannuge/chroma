@@ -29,6 +29,7 @@ export default function ClaimShirt() {
 
   const goal = progress.goal || (drop && drop.goal) || 20
   const claimed = progress.claimed || 0
+  const claimedTxt = progress.claimed == null ? '–' : claimed
   const waiting = progress.waitlist || 0
   const full = claimed >= goal
   const pct = Math.min(100, (claimed / goal) * 100)
@@ -163,7 +164,7 @@ export default function ClaimShirt() {
               <i style={{ width: pct + '%' }} />
             </div>
             <span className="mu">
-              {claimed} of {goal} claimed{full && waiting > 0 ? ' · ' + waiting + ' on the waitlist' : ''}
+              {claimedTxt} of {goal} claimed{full && waiting > 0 ? ' · ' + waiting + ' on the waitlist' : ''}
             </span>
           </div>
 

@@ -20,7 +20,7 @@ const EMPTY = {
   itemScores: {},
   myClusterVotes: {},
   myItemVotes: {},
-  progress: { claimed: 0, goal: 20, waitlist: 0 },
+  progress: { claimed: null, goal: 20, waitlist: 0 },
   hasOrder: false,
   myClaim: null,
 }
@@ -88,7 +88,7 @@ export default function MoodboardProvider({ children }) {
         myItemRows = miv.data || []
       }
 
-      setData({
+      setData((prev) => ({
         drop,
         drops,
         rawClusters: clusters,
@@ -97,11 +97,12 @@ export default function MoodboardProvider({ children }) {
         itemScores: toMap(itemScoreRows, 'item_id', 'score'),
         myClusterVotes: toMap(mcv.data, 'cluster_id', 'value'),
         myItemVotes: toMap(myItemRows, 'item_id', 'value'),
-        progress: prog.data || { claimed: 0, goal: drop.goal },
+        // a failed or empty fetch never overwrites the last good count with zero
+        progress: prog.data || (prev && prev.progress && prev.progress.claimed != null ? prev.progress : { claimed: null, goal: drop.goal, waitlist: 0 }),
         hasOrder: !!(ord.data && ord.data.length),
         myClaim: (mine && mine.data) || null,
         claimUid: uid,
-      })
+      }))
       setStatus('ready')
     } catch (e) {
       setStatus('error')

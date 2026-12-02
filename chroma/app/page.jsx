@@ -311,6 +311,7 @@ export default function Home() {
   const curStep = drop && STEP_OF[drop.status] != null ? STEP_OF[drop.status] : 1
   const goal = progress.goal || 20
   const claimed = progress.claimed || 0
+  const claimedTxt = progress.claimed == null ? '–' : claimed
   const pct = Math.min(100, (claimed / goal) * 100)
   const price = drop ? '$' + Math.round(drop.price_cents / 100) : '$--'
   const cta = hasOrder
@@ -421,7 +422,7 @@ export default function Home() {
             <div>
               <dt>claimed</dt>
               <dd>
-                {claimed}/{goal}
+                {claimedTxt}/{goal}
               </dd>
             </div>
             <div>
@@ -548,7 +549,7 @@ export default function Home() {
         <div className="trr">
           <b>shirts claimed</b>
           <span>
-            {claimed} of {goal}
+            {claimedTxt} of {goal}
           </span>
         </div>
         <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} aria-label="shirts claimed">
