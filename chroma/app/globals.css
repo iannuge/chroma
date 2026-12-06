@@ -1976,3 +1976,5 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 @media(prefers-reduced-motion:reduce){.holo-card{transition:none}}
 @media(max-width:700px){.holo{margin-inline:auto}}
 .holo .holo-card,.holo .holo-card img,.holo .holo-card span{border-radius:18px!important}
+.holo-spark{display:none}
+.pcard{margin-top:clamp(56px,8vw,104px)}
