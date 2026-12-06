@@ -1,5 +1,6 @@
 'use client'
 
+import HoloCard from '../../components/HoloCard'
 import Link from 'next/link'
 import { useState } from 'react'
 import TeeHero from '../../components/TeeHero'
@@ -192,6 +193,18 @@ export default function ClaimShirt() {
           </ul>
         </div>
       </div>
+
+      <section className="pcard">
+        <div className="pcard-art">
+          <HoloCard src="/chroma-card.png" width={744} height={1039} alt="chroma drop 00 trading card, design to be determined" />
+        </div>
+        <div className="pcard-tx">
+          <h2>the trading card</h2>
+          <p>
+            claim a shirt early and receive a numbered <b>trading card</b> featuring the chosen design.
+          </p>
+        </div>
+      </section>
 
       {drop && drop.design_image && <Comments kind="design" id={drop.id} title="comments on the design" />}
 
