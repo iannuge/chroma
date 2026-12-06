@@ -1958,3 +1958,5 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .pcard-tx p:first-of-type{color:var(--mu)}
 .pcard-tx b{color:var(--ink);font-weight:500}
 @media(max-width:700px){.pcard.win{grid-template-columns:1fr;text-align:left}.pcard-art img{width:min(70%,260px)}}
+.pcard.win{border:1px solid var(--rule)}
+.pcard-art img{background:#fff}
