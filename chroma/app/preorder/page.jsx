@@ -1,5 +1,6 @@
 'use client'
 
+import HoloCard from '../../components/HoloCard'
 import Link from 'next/link'
 import { useState } from 'react'
 import TeeHero from '../../components/TeeHero'
@@ -193,10 +194,9 @@ export default function ClaimShirt() {
         </div>
       </div>
 
-      <section className="pcard win">
+      <section className="pcard">
         <div className="pcard-art">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/chroma-card.png" width="744" height="1039" alt="chroma drop 00 trading card, design to be determined" />
+          <HoloCard src="/chroma-card.png" width={744} height={1039} alt="chroma drop 00 trading card, design to be determined" />
         </div>
         <div className="pcard-tx">
           <h2>the trading card</h2>
