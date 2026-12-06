@@ -193,6 +193,19 @@ export default function ClaimShirt() {
         </div>
       </div>
 
+      <section className="pcard win">
+        <div className="pcard-art">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/chroma-card.png" width="744" height="1039" alt="chroma drop 00 trading card, design to be determined" />
+        </div>
+        <div className="pcard-tx">
+          <h2>the trading card</h2>
+          <p>
+            claim a shirt early and receive a numbered <b>trading card</b> featuring the chosen design.
+          </p>
+        </div>
+      </section>
+
       {drop && drop.design_image && <Comments kind="design" id={drop.id} title="comments on the design" />}
 
       <div className="pocs">
