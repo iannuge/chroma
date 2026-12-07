@@ -54,9 +54,9 @@ export default function TeeHero() {
   return (
     <div className="tw">
       <div className="tee" ref={tee}>
-        <PixelTee src="/tee.webp" alt="White t-shirt reading TO BE DETERMINED, by you" />
+        <PixelTee src="/tee.webp" alt="White t-shirt reading UNDER CONSTRUCTION, by you" />
         <div className="cens" ref={box}>
-          <span>TO BE<br />DETERMINED</span>
+          <span>UNDER<br />CONSTRUCTION</span>
         </div>
         <small className="byu" ref={by}>
           (by you)

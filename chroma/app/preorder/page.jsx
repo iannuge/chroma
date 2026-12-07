@@ -196,7 +196,7 @@ export default function ClaimShirt() {
 
       <section className="pcard">
         <div className="pcard-art">
-          <HoloCard src="/chroma-card.png" width={744} height={1039} alt="chroma drop 00 trading card, design to be determined" />
+          <HoloCard src="/chroma-card.png" width={744} height={1039} alt="chroma drop 00 trading card, design under construction" />
         </div>
         <div className="pcard-tx">
           <h2>the trading card</h2>

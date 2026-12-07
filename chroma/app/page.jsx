@@ -364,13 +364,13 @@ export default function Home() {
     if (!m || !g) return
     // a click mid-animation: drop any half-finished slide before measuring where things really are
     const my = ++gen.current
-    g.querySelectorAll(':scope > li').forEach((li) => {
+    g.querySelectorAll('.cgrid > li').forEach((li) => {
       li.style.transition = li.style.transform = li.style.overflow = li.style.zIndex = li.style.width = li.style.height = li.style.background = ''
     })
     if (INSTANT_OPEN || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const D = '.55s cubic-bezier(.2,.75,.2,1)'
     const moved = []
-    g.querySelectorAll(':scope > li').forEach((li) => {
+    g.querySelectorAll('.cgrid > li').forEach((li) => {
       const a = m.get(li.id)
       if (!a) return
       const b = li.getBoundingClientRect()
@@ -405,6 +405,44 @@ export default function Home() {
       setTimeout(done, 620)
     })
   }, [openId])
+
+  const top = clusters.slice(0, 3)
+  const rest = clusters.slice(3)
+  const rows = (c, i) => {
+    const toggle = () => {
+      // remember where every cell is now, so the reflow can glide from there
+      const m = new Map()
+      gridRef.current.querySelectorAll('.cgrid > li').forEach((li) => m.set(li.id, li.getBoundingClientRect()))
+      prev.current = m
+      if (openId === c.id) {
+        setOpenId(null)
+        if (home.current != null) setFocus({ y: home.current, k: Date.now() })
+        home.current = null
+      } else {
+        if (openId == null) home.current = window.scrollY
+        setOpenId(c.id)
+        setFocus({ id: c.id, k: Date.now() })
+      }
+    }
+    return [
+      openId === c.id && (
+        <li key={'ph-' + c.id} className="gc gph">
+          <button type="button" onClick={toggle}>
+            collapse
+          </button>
+        </li>
+      ),
+      <Cell
+        key={c.id}
+        c={c}
+        n={i + 1}
+        lead={i < 3}
+        open={openId === c.id}
+        onItem={(it) => setLb(it.id)}
+        onToggle={toggle}
+      />,
+    ]
+  }
 
   return (
     <main className="v5">
@@ -444,61 +482,41 @@ export default function Home() {
         </a>
       </section>
 
-      <section id="board" className="idx win">
-        <header className="sh3">
-          <h2>the moodboard</h2>
-          <p>
-            one of these will guide the tee.
-            <br />
-            vote for your favorites, add to a cluster, or start your own.
-          </p>
-        </header>
+      <div ref={gridRef}>
+        <section id="top3" className="idx win t3">
+          <header className="sh3">
+            <h2>the top three</h2>
+            <p>
+              these clusters got the most votes when the countdown ended, so they&apos;re the three i&apos;m making
+              mockups for.
+              <br />
+              votes were counted from every signed-in account, and ties went to the cluster started first.
+            </p>
+          </header>
+          <ol className="cgrid">{top.flatMap((c, i) => rows(c, i))}</ol>
+        </section>
 
+        <section id="board" className="idx win">
+          <header className="sh3">
+            <h2>the rest of the moodboard</h2>
+            <p>
+              the top three are locked, but there&apos;s still time to vote and add.
+              <br />
+              start your own cluster or add to one of these.
+            </p>
+          </header>
 
-        <Notice />
-        {status === 'loading' && <p className="mu pad">loading the moodboard…</p>}
-        {status === 'ready' && clusters.length === 0 && (
-          <p className="mu pad">no clusters yet. sign in and start the first one.</p>
-        )}
-        <ol className="cgrid" ref={gridRef}>
-          <NewCluster />
-          {clusters.flatMap((c, i) => {
-            const toggle = () => {
-                // remember where every cell is now, so the reflow can glide from there
-                const m = new Map()
-                gridRef.current.querySelectorAll(':scope > li').forEach((li) => m.set(li.id, li.getBoundingClientRect()))
-                prev.current = m
-                if (openId === c.id) {
-                  setOpenId(null)
-                  if (home.current != null) setFocus({ y: home.current, k: Date.now() })
-                  home.current = null
-                } else {
-                  if (openId == null) home.current = window.scrollY
-                  setOpenId(c.id)
-                  setFocus({ id: c.id, k: Date.now() })
-                }
-            }
-            return [
-              openId === c.id && (
-                <li key={'ph-' + c.id} className="gc gph">
-                  <button type="button" onClick={toggle}>
-                    collapse
-                  </button>
-                </li>
-              ),
-              <Cell
-                key={c.id}
-                c={c}
-                n={i + 1}
-                lead={i < 3}
-                open={openId === c.id}
-                onItem={(it) => setLb(it.id)}
-                onToggle={toggle}
-              />,
-            ]
-          })}
-        </ol>
-      </section>
+          <Notice />
+          {status === 'loading' && <p className="mu pad">loading the moodboard…</p>}
+          {status === 'ready' && clusters.length === 0 && (
+            <p className="mu pad">no clusters yet. sign in and start the first one.</p>
+          )}
+          <ol className="cgrid">
+            <NewCluster />
+            {rest.flatMap((c, i) => rows(c, i + 3))}
+          </ol>
+        </section>
+      </div>
 
       <section className="how win">
         <div className="hsplit">

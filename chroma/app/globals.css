@@ -1979,3 +1979,9 @@ nav .nl .pill{font:inherit;font-size:15px;letter-spacing:-.03em}
 .holo-spark{display:none}
 .pcard{margin-top:clamp(56px,8vw,104px)}
 main.claimp .pcard{margin-top:clamp(96px,12vw,160px)!important}
+
+/* under construction: longer words, so a touch smaller on the tee */
+.cens span,.hero3 .cens span{font-size:14.2cqw}
+/* top three get their own window with a buffer above the rest */
+.v5 .idx.win.t3{margin-bottom:clamp(14px,2vw,24px)}
+.v5 .t3 .sh3 p{max-width:60ch}
