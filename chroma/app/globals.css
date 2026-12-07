@@ -1985,3 +1985,9 @@ main.claimp .pcard{margin-top:clamp(96px,12vw,160px)!important}
 /* top three get their own window with a buffer above the rest */
 .v5 .idx.win.t3{margin-bottom:clamp(14px,2vw,24px)}
 .v5 .t3 .sh3 p{max-width:60ch}
+
+/* top three: always three across on desktop, roomier header, previews fill their cells */
+@media(min-width:981px){.t3 .cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.v5 .t3 .sh3{gap:22px;padding-bottom:clamp(26px,3vw,40px)}
+.v5 .t3 .sh3 h2{line-height:1.02;padding-bottom:.06em}
+.v5 .t3 .gs{aspect-ratio:1/.8}
