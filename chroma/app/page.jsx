@@ -191,9 +191,12 @@ function Cell({ c, n, lead, open, onToggle, onItem }) {
       {!open && (
         <div className="gs">
           {c.items.slice(0, SLOTS.length).map((it, k, arr) => {
-            const [x, y0, sz0] = SLOTS[(k + shift) % arr.length]
-            const y = y0 * 0.8
-            const sz = sz0 * 0.92
+            const [x0, y0, sz0] = SLOTS[(k + shift) % arr.length]
+            // the top three have big cells, so spread their previews out to fill the frame
+            const sx = lead ? 1.22 : 1
+            const x = 50 + (x0 - 50) * sx
+            const y = lead ? 41 + (y0 * 0.8 - 40) * 1.14 : y0 * 0.8
+            const sz = sz0 * (lead ? 1.12 : 0.92)
             return (
               <span
                 key={it.id}
